@@ -1,5 +1,5 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=11';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=11';
 
 /* =========================================================
    Definiciones
