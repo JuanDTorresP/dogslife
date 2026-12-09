@@ -528,7 +528,7 @@ function renderSidebar() {
   $('#sidebar').innerHTML = `
     <div class="marca">
       ${PERRO_LINEA}
-      <div><div class="marca-nombre">KLAUS LIFE</div><div class="marca-lema">Versión de prueba</div></div>
+      <div><div class="marca-nombre">DOGS LIFE</div><div class="marca-lema">Versión de prueba</div></div>
     </div>
     <div class="perros" role="group" aria-label="Elegir mascota">
       ${IDS.map(p => `<button class="perro-btn" data-ir="${rutaDe(p, estado.resumen || estado.pagina ? 'dashboard' : estado.seccion)}" aria-pressed="${!estado.resumen && !estado.pagina && p === id}">
@@ -577,7 +577,7 @@ function render() {
 
   const u = estado.usuario;
   if (!u) {
-    main.innerHTML = `<section class="card login">${PERRO_LINEA}<h1>KLAUS LIFE</h1>
+    main.innerHTML = `<section class="card login">${PERRO_LINEA}<h1>DOGS LIFE</h1>
         <p><strong>Versión de prueba.</strong> Entra con tu cuenta de Google.</p>
         <button class="btn btn-primario" data-accion="entrar">Entrar con Google</button></section>`;
     return;
@@ -1175,7 +1175,8 @@ function vistaHogar() {
     : `<p class="vacio">Toca “Comparar” para contar los registros de la app actual y de la versión nueva.</p>`;
   return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">${esc(h.nombre || 'Hogar')}</h1>
       <p class="seccion-sub">Miembros del hogar y comprobación de la copia de datos.</p></div>
-      <button class="btn btn-sec" data-accion="exportar">${ico('descarga')}Descargar respaldo</button></div>
+      <div class="botones">${esAdmin() ? `<button class="btn btn-sec" data-accion="renombrar-hogar">${ico('lapiz')}Cambiar nombre</button>` : ''}
+      <button class="btn btn-sec" data-accion="exportar">${ico('descarga')}Descargar respaldo</button></div></div>
     <div class="raza-grid">
       <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('dos')}Miembros</h2></div>
         <ul class="lista-simple">${estado.miembros.map(m => `<li>${ico('huella')}<span>${esc(m.correo)}</span><span class="cuando">${esc(m.rol || '')}</span></li>`).join('')}</ul>
@@ -1539,6 +1540,14 @@ document.addEventListener('click', async e => {
       break;
     case 'exportar': exportar(); break;
     case 'nueva-mascota': abrirMascota(); break;
+    case 'renombrar-hogar':
+      $('#dlg').innerHTML = `<form id="form-hogar"><h2>Nombre del hogar</h2>
+        <div class="form-grid"><div class="campo campo-ancho"><label for="h-renombre">Nombre</label>
+          <input id="h-renombre" name="nombre" type="text" required maxlength="60" value="${esc(estado.hogarDatos.nombre || '')}"></div></div>
+        <div class="acciones"><button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
+          <button type="submit" class="btn btn-primario">Guardar</button></div></form>`;
+      $('#dlg').showModal(); $('#h-renombre').select();
+      break;
     case 'nuevo-conc': abrirConcentrado(); break;
     case 'editar-conc': abrirConcentrado(estado.catalogo.find(c => c.id === b.dataset.cid)); break;
     case 'nueva-tienda': abrirTienda(); break;
@@ -1584,6 +1593,12 @@ document.addEventListener('submit', async e => {
   } else if (e.target.id === 'form-mascota') { e.preventDefault(); await guardarMascota(e.target); }
   else if (e.target.id === 'form-conc') { e.preventDefault(); await guardarConcentrado(e.target); }
   else if (e.target.id === 'form-tienda') { e.preventDefault(); await guardarTienda(e.target); }
+  else if (e.target.id === 'form-hogar') {
+    e.preventDefault();
+    const nombre = String(new FormData(e.target).get('nombre') || '').trim();
+    if (!nombre) return;
+    try { await store.guardarHogar({ nombre }); $('#dlg').close(); toast('Nombre guardado'); } catch (err) { errorAccion(err); }
+  }
   else if (e.target.id === 'form-preparar') {
     e.preventDefault();
     const nombre = String(new FormData(e.target).get('nombre') || '').trim();
