@@ -1,57 +1,38 @@
-// Capa de datos. Cada perro es un documento independiente en Firestore:
-//   perros/klaus                 → ficha de Klaus
-//   perros/klaus/registros/{id}  → vacunas, desparasitaciones, pesos y visitas de Klaus
-//   perros/limon                 → ficha de Limón
-//   perros/limon/registros/{id}  → registros de Limón
-// Cambiar un documento de un perro nunca toca los del otro.
+// Capa de datos de DOGS LIFE (etapa A: varios hogares).
+//
+// Estructura en Firestore:
+//   usuarios/{correo}                                → a qué hogar pertenece cada persona
+//   hogares/{hogar}                                  → nombre del hogar
+//   hogares/{hogar}/miembros/{correo}                → quién pertenece al hogar
+//   hogares/{hogar}/mascotas/{mascota}               → ficha de cada mascota
+//   hogares/{hogar}/mascotas/{mascota}/registros/{id}→ vacunas, desparasitaciones, mediciones y visitas
+//   catalogo/{concentrado}                           → concentrados (común a todos los hogares)
+//   tiendas/{tienda}                                 → tiendas (común a todos los hogares)
+//
+// La estructura anterior (perros/klaus, perros/limon) solo se LEE para copiarla.
+// Esta versión nunca escribe ni borra nada en perros/.
 
-import { firebaseConfig, correosPermitidos, modoDemo } from './firebase-config.js';
+import { firebaseConfig, correosPermitidos } from './firebase-config.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const PERROS = ['klaus', 'limon'];
+export const PERROS_ANTERIORES = ['klaus', 'limon'];
 
-const CAMPOS_CONFIG = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'];
-const esMarcador = v => typeof v !== 'string' || !v.trim() ||
-  /^(PENDIENTE|TU_|PEGAR)/i.test(v.trim()) || /TU_PROYECTO/i.test(v) || /^[0:]+(web:)?0*$/.test(v.trim());
-
-/** Campos de firebaseConfig que siguen vacíos o con valores de ejemplo. */
-export const camposFaltantes = () => CAMPOS_CONFIG.filter(k => esMarcador(firebaseConfig?.[k]));
-
-/** Lista de administradores normalizada (minúsculas, sin vacíos ni duplicados). */
+/** Administradores de la app (minúsculas). Debe coincidir con firestore.rules. */
 export const administradores = () =>
   [...new Set((Array.isArray(correosPermitidos) ? correosPermitidos : [])
-    .map(c => String(c ?? '').trim().toLowerCase())
-    .filter(c => c.includes('@') && !c.startsWith('tu-correo')))];
+    .map(c => String(c ?? '').trim().toLowerCase()).filter(c => c.includes('@')))];
 
-/**
- * Decide si una sesión de Firebase puede entrar. Devuelve null sin sesión.
- * Reglas: lista no vacía, cuenta de Google, correo verificado y correo en la lista.
- */
-export function evaluarSesion(u, lista = administradores()) {
+/** Datos básicos de la sesión. El acceso real lo decide Firestore (usuarios/{correo}). */
+export function evaluarSesion(u) {
   if (!u) return null;
   const email = String(u.email || '').trim().toLowerCase();
   const conGoogle = (u.providerData || []).some(p => p?.providerId === 'google.com');
   let motivo = null;
-  if (lista.length === 0) motivo = 'lista-vacia';
-  else if (!email) motivo = 'sin-correo';
+  if (!email) motivo = 'sin-correo';
   else if (!conGoogle) motivo = 'proveedor';
   else if (u.emailVerified !== true) motivo = 'no-verificado';
-  else if (!lista.includes(email)) motivo = 'no-autorizado';
-  return { nombre: u.displayName || email, email, permitido: motivo === null, motivo, demo: false };
-}
-
-export class ErrorConfiguracion extends Error {
-  constructor(faltantes) {
-    super('Configuración de Firebase incompleta: ' + faltantes.join(', '));
-    this.faltantes = faltantes;
-  }
-}
-
-export async function crearStore() {
-  if (modoDemo === true) return crearLocal();
-  const faltantes = camposFaltantes();
-  if (faltantes.length) throw new ErrorConfiguracion(faltantes);
-  return crearFirestore();
+  return { nombre: u.displayName || email, email, valida: motivo === null, motivo,
+    adminApp: administradores().includes(email) };
 }
 
 function ordenar(lista) {
@@ -65,18 +46,14 @@ function toMs(v) {
   return 0;
 }
 
-/* ---------- Firebase ---------- */
-async function crearFirestore() {
+export async function crearStore() {
   const [appMod, authMod, fs] = await Promise.all([
     import(FB + 'firebase-app.js'),
     import(FB + 'firebase-auth.js'),
     import(FB + 'firebase-firestore.js'),
   ]);
-  // Una sola app de Firebase: si ya existe (por ejemplo, tras recargar el módulo), se reutiliza.
   const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(firebaseConfig);
   const auth = authMod.getAuth(app);
-  // Copia local en el teléfono: la app abre y muestra los datos aunque no haya señal,
-  // y lo que se guarde sin conexión se sube solo cuando vuelve.
   let db;
   try {
     db = fs.initializeFirestore(app, {
@@ -87,19 +64,19 @@ async function crearFirestore() {
   }
   authMod.getRedirectResult(auth).catch(() => {});
 
+  let hogar = null;
+  const mascota = id => fs.doc(db, 'hogares', hogar, 'mascotas', id);
+  const registros = id => fs.collection(db, 'hogares', hogar, 'mascotas', id, 'registros');
+
   return {
-    modo: 'firebase',
     auth: {
-      observar(cb) {
-        return authMod.onAuthStateChanged(auth, u => cb(evaluarSesion(u)));
-      },
+      observar: cb => authMod.onAuthStateChanged(auth, u => cb(evaluarSesion(u))),
       async entrar() {
         const prov = new authMod.GoogleAuthProvider();
         prov.setCustomParameters({ prompt: 'select_account' });
         try {
           await authMod.signInWithPopup(auth, prov);
         } catch (e) {
-          // Si el teléfono bloquea la ventana emergente, se usa redirección.
           if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(e?.code)) {
             await authMod.signInWithRedirect(auth, prov);
           } else throw e;
@@ -107,76 +84,113 @@ async function crearFirestore() {
       },
       salir: () => authMod.signOut(auth),
     },
-    observarPerfil(id, cb, err) {
-      return fs.onSnapshot(fs.doc(db, 'perros', id), s => cb(s.exists() ? s.data() : {}), err);
+
+    /** Hogar de la persona (o null si no tiene). */
+    async buscarHogar(email) {
+      const s = await fs.getDoc(fs.doc(db, 'usuarios', email));
+      hogar = s.exists() ? s.data().hogar || null : null;
+      return hogar;
     },
-    observarRegistros(id, cb, err) {
-      return fs.onSnapshot(fs.collection(db, 'perros', id, 'registros'),
-        s => cb(ordenar(s.docs.map(d => ({ id: d.id, ...d.data() })))), err);
+    usarHogar(id) { hogar = id; },
+
+    observarHogar(cb, err) {
+      return fs.onSnapshot(fs.doc(db, 'hogares', hogar), s => cb(s.exists() ? s.data() : {}), err);
+    },
+    guardarHogar: campos => fs.setDoc(fs.doc(db, 'hogares', hogar), campos, { merge: true }),
+    observarMiembros(cb, err) {
+      return fs.onSnapshot(fs.collection(db, 'hogares', hogar, 'miembros'),
+        s => cb(s.docs.map(d => ({ correo: d.id, ...d.data() }))), err);
+    },
+
+    // Mascotas: cada documento es la ficha completa.
+    observarMascotas(cb, err) {
+      return fs.onSnapshot(fs.collection(db, 'hogares', hogar, 'mascotas'),
+        s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))), err);
+    },
+    async crearMascota(campos) {
+      const ref = fs.doc(fs.collection(db, 'hogares', hogar, 'mascotas'));
+      await fs.setDoc(ref, { ...campos, creado: fs.serverTimestamp(), actualizado: fs.serverTimestamp() });
+      return ref.id;
     },
     guardarPerfil: (id, campos) =>
-      fs.setDoc(fs.doc(db, 'perros', id), { ...campos, actualizado: fs.serverTimestamp() }, { merge: true }),
-    agregarRegistro: (id, reg) =>
-      fs.addDoc(fs.collection(db, 'perros', id, 'registros'), { ...reg, creado: fs.serverTimestamp() }),
-    actualizarRegistro: (id, rid, campos) =>
-      fs.updateDoc(fs.doc(db, 'perros', id, 'registros', rid), campos),
-    borrarRegistro: (id, rid) =>
-      fs.deleteDoc(fs.doc(db, 'perros', id, 'registros', rid)),
-  };
-}
+      fs.setDoc(mascota(id), { ...campos, actualizado: fs.serverTimestamp() }, { merge: true }),
 
-/* ---------- Modo demo (solo este navegador) ---------- */
-function crearLocal() {
-  const KEY = 'perros-familia-demo';
-  let data = null;
-  try { data = JSON.parse(localStorage.getItem(KEY)); } catch { data = null; }
-  if (!data) data = { perros: { klaus: {}, limon: {} }, registros: { klaus: [], limon: [] } };
-  for (const id of PERROS) {
-    data.perros[id] ??= {};
-    data.registros[id] ??= [];
-  }
+    observarRegistros(id, cb, err) {
+      return fs.onSnapshot(registros(id), s => cb(ordenar(s.docs.map(d => ({ id: d.id, ...d.data() })))), err);
+    },
+    agregarRegistro: (id, reg) => fs.addDoc(registros(id), { ...reg, creado: fs.serverTimestamp() }),
+    actualizarRegistro: (id, rid, campos) => fs.updateDoc(fs.doc(registros(id), rid), campos),
+    borrarRegistro: (id, rid) => fs.deleteDoc(fs.doc(registros(id), rid)),
 
-  const subs = { perfil: { klaus: [], limon: [] }, reg: { klaus: [], limon: [] } };
-  const guardar = () => {
-    try { localStorage.setItem(KEY, JSON.stringify(data)); }
-    catch { throw new Error('El navegador no tiene espacio para guardar más datos.'); }
-  };
-  const emitirPerfil = id => subs.perfil[id].forEach(f => f({ ...data.perros[id] }));
-  const emitirRegs = id => subs.reg[id].forEach(f => f(ordenar(data.registros[id])));
-  const quitar = (lista, f) => () => { const i = lista.indexOf(f); if (i >= 0) lista.splice(i, 1); };
-  const nuevoId = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
-  const usuario = { nombre: 'Modo demo (sin Firebase)', email: '', permitido: true, motivo: null, demo: true };
+    // Catálogo y tiendas (comunes)
+    observarCatalogo(cb, err) {
+      return fs.onSnapshot(fs.collection(db, 'catalogo'), s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))), err);
+    },
+    guardarConcentrado: (id, campos) => id
+      ? fs.setDoc(fs.doc(db, 'catalogo', id), { ...campos, actualizado: fs.serverTimestamp() }, { merge: true })
+      : fs.addDoc(fs.collection(db, 'catalogo'), { ...campos, actualizado: fs.serverTimestamp() }),
+    observarTiendas(cb, err) {
+      return fs.onSnapshot(fs.collection(db, 'tiendas'), s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))), err);
+    },
+    guardarTienda: (id, campos) => id
+      ? fs.setDoc(fs.doc(db, 'tiendas', id), { ...campos, actualizado: fs.serverTimestamp() }, { merge: true })
+      : fs.addDoc(fs.collection(db, 'tiendas'), { ...campos, actualizado: fs.serverTimestamp() }),
 
-  return {
-    modo: 'demo',
-    auth: {
-      observar(cb) { cb(usuario); return () => {}; },
-      entrar: async () => {},
-      salir: async () => {},
+    /** Cuenta los registros de la estructura anterior y de la nueva, por mascota y tipo. */
+    async compararConteos() {
+      const out = {};
+      for (const id of PERROS_ANTERIORES) {
+        const [viejo, nuevo] = await Promise.all([
+          fs.getDocs(fs.collection(db, 'perros', id, 'registros')),
+          fs.getDocs(registros(id)).catch(() => ({ docs: [] })),
+        ]);
+        const contar = docs => docs.reduce((m, d) => { const t = d.data().tipo || '?'; m[t] = (m[t] || 0) + 1; return m; }, {});
+        const idsNuevos = new Set(nuevo.docs.map(d => d.id));
+        out[id] = {
+          viejo: contar(viejo.docs), nuevo: contar(nuevo.docs),
+          faltan: viejo.docs.filter(d => !idsNuevos.has(d.id)).length,
+        };
+      }
+      return out;
     },
-    observarPerfil(id, cb) {
-      subs.perfil[id].push(cb); cb({ ...data.perros[id] });
-      return quitar(subs.perfil[id], cb);
-    },
-    observarRegistros(id, cb) {
-      subs.reg[id].push(cb); cb(ordenar(data.registros[id]));
-      return quitar(subs.reg[id], cb);
-    },
-    async guardarPerfil(id, campos) {
-      data.perros[id] = { ...data.perros[id], ...campos };
-      guardar(); emitirPerfil(id);
-    },
-    async agregarRegistro(id, reg) {
-      data.registros[id].push({ ...reg, id: nuevoId(), creado: Date.now() });
-      guardar(); emitirRegs(id);
-    },
-    async actualizarRegistro(id, rid, campos) {
-      data.registros[id] = data.registros[id].map(r => (r.id === rid ? { ...r, ...campos } : r));
-      guardar(); emitirRegs(id);
-    },
-    async borrarRegistro(id, rid) {
-      data.registros[id] = data.registros[id].filter(r => r.id !== rid);
-      guardar(); emitirRegs(id);
+
+    /**
+     * Crea el hogar y copia a Klaus y Limón desde perros/ (solo lectura).
+     * Usa los mismos identificadores, así que repetirla no duplica nada.
+     */
+    async migrar({ hogarId, nombreHogar, correos, catalogo, tiendas, avance }) {
+      hogar = hogarId;
+      const lote = () => fs.writeBatch(db);
+      // 1. Hogar, miembros y usuarios
+      let b = lote();
+      b.set(fs.doc(db, 'hogares', hogarId), { nombre: nombreHogar, creado: fs.serverTimestamp() }, { merge: true });
+      for (const c of correos) {
+        b.set(fs.doc(db, 'hogares', hogarId, 'miembros', c), { rol: 'administrador', agregado: fs.serverTimestamp() });
+        b.set(fs.doc(db, 'usuarios', c), { hogar: hogarId });
+      }
+      await b.commit();
+      avance?.('Hogar creado');
+      // 2. Fichas y registros
+      for (const id of PERROS_ANTERIORES) {
+        const ficha = await fs.getDoc(fs.doc(db, 'perros', id));
+        const datos = ficha.exists() ? ficha.data() : {};
+        await fs.setDoc(mascota(id), { especie: 'perro', ...datos, migradoDe: `perros/${id}`, migrado: fs.serverTimestamp() }, { merge: true });
+        const regs = await fs.getDocs(fs.collection(db, 'perros', id, 'registros'));
+        for (let i = 0; i < regs.docs.length; i += 400) {
+          b = lote();
+          for (const d of regs.docs.slice(i, i + 400)) b.set(fs.doc(registros(id), d.id), d.data());
+          await b.commit();
+        }
+        avance?.(`${datos.nombre || id}: ${regs.size} registros copiados`);
+      }
+      // 3. Catálogo y tiendas iniciales (no sobrescribe lo que ya exista)
+      b = lote();
+      const existentesC = new Set((await fs.getDocs(fs.collection(db, 'catalogo'))).docs.map(d => d.id));
+      for (const c of catalogo) if (!existentesC.has(c.id)) { const { id, ...resto } = c; b.set(fs.doc(db, 'catalogo', id), resto); }
+      const existentesT = new Set((await fs.getDocs(fs.collection(db, 'tiendas'))).docs.map(d => d.id));
+      for (const t of tiendas) if (!existentesT.has(t.id)) { const { id, ...resto } = t; b.set(fs.doc(db, 'tiendas', id), resto); }
+      await b.commit();
+      avance?.('Catálogo y tiendas cargados');
     },
   };
 }

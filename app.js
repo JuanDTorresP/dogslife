@@ -1,23 +1,32 @@
-import { crearStore, ErrorConfiguracion } from './store.js';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js';
 
 /* =========================================================
    Definiciones
    ========================================================= */
-const PERROS = { klaus: { nombre: 'Klaus' }, limon: { nombre: 'Limón' } };
-const IDS = Object.keys(PERROS);
+// Las mascotas ya no están fijas: salen del hogar en Firestore.
+let IDS = [];
+const ESPECIES = [['perro', 'Perro'], ['gato', 'Gato']];
+const TAMANOS = [['pequeno', 'Pequeño'], ['mediano', 'Mediano'], ['grande', 'Grande'], ['gigante', 'Gigante']];
+const TAMANO_RAZA = { Gigante: 'gigante', Toy: 'pequeno' };
+const PAGINAS = ['catalogo', 'tiendas', 'hogar'];
+const etiqueta = (lista, v) => (lista.find(([k]) => k === v) || [, ''])[1];
 const SECCIONES = ['dashboard', 'perfil', 'raza', 'crecimiento', 'salud', 'veterinario'];
 
 const CAMPOS_PERFIL = [
   { k: 'nombre', l: 'Nombre', t: 'text' },
+  { k: 'especie', l: 'Especie', t: 'select', ops: 'ESPECIES' },
   { k: 'raza', l: 'Raza (como quieras escribirla)', t: 'text' },
   { k: 'razaId', l: 'Estándar de raza para comparar', t: 'select', ops: 'RAZAS' },
+  { k: 'tamano', l: 'Tamaño (si no se elige, se toma de la raza)', t: 'select', ops: 'TAMANOS' },
   { k: 'sexo', l: 'Sexo', t: 'select', ops: ['', 'Macho', 'Hembra'] },
   { k: 'nacimiento', l: 'Fecha de nacimiento', t: 'date' },
   { k: 'llegada', l: 'Llegada a casa', t: 'date' },
   { k: 'color', l: 'Color y señas', t: 'text' },
   { k: 'microchip', l: 'Microchip', t: 'text' },
   { k: 'esterilizado', l: 'Esterilizado', t: 'select', ops: ['', 'Sí', 'No'] },
-  { k: 'alimento', l: 'Alimento actual', t: 'text' },
+  { k: 'concentradoId', l: 'Concentrado actual (del catálogo)', t: 'select', ops: 'CATALOGO' },
+  { k: 'alimento', l: 'Alimento (nota libre)', t: 'text' },
   { k: 'consumo', l: 'Consumo diario (g)', t: 'number', entero: true },
   { k: 'costoAlimento', l: 'Costo mensual del alimento (COP)', t: 'number', entero: true },
   { k: 'veterinario', l: 'Veterinario de cabecera', t: 'text' },
@@ -79,6 +88,8 @@ const P = {
   mas: '<path d="M12 5v14M5 12h14"/>',
   salir: '<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
   descarga: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 20h16"/>',
+  tienda: '<path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8"/><path d="M10 20v-4.5h4V20"/>',
+  libro: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5Z"/>',
 };
 const ico = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ''}</svg>`;
 
@@ -95,12 +106,13 @@ const PERRO_LINEA = `<svg viewBox="0 0 120 104" fill="none" stroke="currentColor
    Estado
    ========================================================= */
 const estado = {
-  perro: 'klaus', seccion: 'dashboard', resumen: false,
+  perro: null, seccion: 'dashboard', resumen: false, pagina: null,
   editando: false, editarAlLlegar: false, cargando: true, usuario: null,
   grafica: 'kg',
-  perfiles: { klaus: {}, limon: {} },
-  registros: { klaus: [], limon: [] },
-  subs: [],
+  hogar: null, hogarDatos: {}, miembros: [], sinHogar: false, errorHogar: null,
+  perfiles: {}, registros: {}, mascotasListas: false,
+  catalogo: [], tiendas: [], conteos: null, migrando: null,
+  subs: [], subsRegs: {},
 };
 let store = null;
 let dlgCtx = null;
@@ -111,7 +123,9 @@ let dlgCtx = null;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nombreDe = id => estado.perfiles[id]?.nombre || PERROS[id].nombre;
+const nombreDe = id => estado.perfiles[id]?.nombre || 'Mascota';
+const nombresTodos = () => IDS.length === 2 ? `${nombreDe(IDS[0])} y ${nombreDe(IDS[1])}` : 'Todas las mascotas';
+const esAdmin = () => !!estado.usuario?.adminApp;
 const inicial = id => esc([...nombreDe(id)][0] || '?');
 const tiene = v => v !== '' && v != null && !Number.isNaN(Number(v));
 
@@ -267,12 +281,33 @@ const OPCIONES_RAZA = [['', 'Sin definir'], ...Object.entries(RAZAS).map(([k, r]
 
 const normalizar = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 function razaDe(id) {
-  const p = estado.perfiles[id];
+  const p = estado.perfiles[id] || {};
   if (p.razaId && RAZAS[p.razaId]) return { id: p.razaId, ...RAZAS[p.razaId] };
   const t = normalizar(p.raza);
   if (!t) return null;
   const k = Object.keys(RAZAS).find(k => RAZAS[k].alias.some(a => t.includes(a)));
   return k ? { id: k, ...RAZAS[k] } : null;
+}
+// Tamaño: el elegido en la ficha o, si no hay, el de la raza.
+const tamanoDe = id => estado.perfiles[id]?.tamano || TAMANO_RAZA[razaDe(id)?.tamano] || '';
+const concentradoDe = id => estado.catalogo.find(c => c.id === estado.perfiles[id]?.concentradoId) || null;
+const nombreConc = c => c ? `${c.marca || ''} ${c.referencia || c.nombre || ''}`.trim() : '';
+const textoAlimento = id => nombreConc(concentradoDe(id)) || estado.perfiles[id]?.alimento || '';
+// Concentrados que sirven para la mascota: misma especie y su tamaño (o todos si no tiene tamaño).
+function concentradosPara(id) {
+  const p = estado.perfiles[id] || {}, esp = p.especie || 'perro', tam = tamanoDe(id);
+  return estado.catalogo
+    .filter(c => !c.descontinuado && (c.especie || 'perro') === esp && (!tam || (c.tamanos || []).includes(tam)))
+    .sort((a, b) => nombreConc(a).localeCompare(nombreConc(b), 'es'));
+}
+function opcionesCatalogo(id, actual) {
+  const lista = concentradosPara(id);
+  if (actual && !lista.some(c => c.id === actual)) {
+    const c = estado.catalogo.find(x => x.id === actual);
+    if (c) lista.unshift(c);
+  }
+  return [['', lista.length ? 'Sin elegir' : 'No hay concentrados para su especie y tamaño'],
+    ...lista.map(c => [c.id, `${nombreConc(c)}${c.etapa ? ' · ' + c.etapa : ''}`])];
 }
 const sexoClave = p => p.sexo === 'Hembra' ? 'hembra' : p.sexo === 'Macho' ? 'macho' : null;
 // Rango [mín, máx] según sexo; sin sexo, se usa el rango que cubre a ambos.
@@ -442,7 +477,11 @@ function campoHTML(c, valor, pref) {
   let ctl;
   if (c.t === 'textarea') ctl = `<textarea id="${id}" name="${c.k}" rows="3">${v}</textarea>`;
   else if (c.t === 'select') {
-    const ops = c.ops === 'RAZAS' ? OPCIONES_RAZA : c.ops.map(o => [o, o || 'Sin especificar']);
+    const ops = c.ops === 'RAZAS' ? OPCIONES_RAZA
+      : c.ops === 'ESPECIES' ? ESPECIES
+      : c.ops === 'TAMANOS' ? [['', 'Según la raza'], ...TAMANOS]
+      : c.ops === 'CATALOGO' ? opcionesCatalogo(estado.perro, valor)
+      : c.ops.map(o => [o, o || 'Sin especificar']);
     ctl = `<select id="${id}" name="${c.k}">${ops.map(([v, t]) =>
       `<option value="${esc(v)}"${v === (valor ?? '') ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
   } else if (c.t === 'number') {
@@ -453,7 +492,7 @@ function campoHTML(c, valor, pref) {
     ctl = `<input id="${id}" name="${c.k}" type="text" inputmode="${c.entero ? 'numeric' : 'decimal'}" autocomplete="off"
       pattern="${patron}" title="${titulo}" ${c.ayuda ? `placeholder="${esc(c.ayuda)}"` : ''} value="${esc(mostrado)}"${c.req ? ' required' : ''}>`;
   } else {
-    ctl = `<input id="${id}" name="${c.k}" type="${c.t}" value="${v}"${c.req ? ' required' : ''}>`;
+    ctl = `<input id="${id}" name="${c.k}" type="${c.t}" value="${v}"${c.ayuda ? ` placeholder="${esc(c.ayuda)}"` : ''}${c.req ? ' required' : ''}>`;
   }
   return `<div class="campo${c.t === 'textarea' ? ' campo-ancho' : ''}"><label for="${id}">${c.l}</label>${ctl}</div>`;
 }
@@ -476,7 +515,8 @@ const rutaDe = (perro, seccion) => seccion === 'dashboard' ? perro : `${perro}-$
 
 function renderSidebar() {
   const id = estado.perro;
-  const actual = s => !estado.resumen && estado.seccion === s ? ' aria-current="page"' : '';
+  const actual = s => !estado.resumen && !estado.pagina && estado.seccion === s ? ' aria-current="page"' : '';
+  const pag = s => estado.pagina === s ? ' aria-current="page"' : '';
   const nav = [
     ['dashboard', 'casa', 'Dashboard'],
     ['perfil', 'huella', `Perfil de ${esc(nombreDe(id))}`],
@@ -488,17 +528,21 @@ function renderSidebar() {
   $('#sidebar').innerHTML = `
     <div class="marca">
       ${PERRO_LINEA}
-      <div><div class="marca-nombre">KLAUS LIFE</div><div class="marca-lema">Canine Health &amp; Lifestyle</div></div>
+      <div><div class="marca-nombre">DOGS LIFE</div><div class="marca-lema">Canine Health &amp; Lifestyle</div></div>
     </div>
-    <div class="perros" role="group" aria-label="Elegir perro">
-      ${IDS.map(p => `<button class="perro-btn" data-ir="${rutaDe(p, estado.resumen ? 'dashboard' : estado.seccion)}" aria-pressed="${!estado.resumen && p === id}">
+    <div class="perros" role="group" aria-label="Elegir mascota">
+      ${IDS.map(p => `<button class="perro-btn" data-ir="${rutaDe(p, estado.resumen || estado.pagina ? 'dashboard' : estado.seccion)}" aria-pressed="${!estado.resumen && !estado.pagina && p === id}">
         <span class="avatar">${estado.perfiles[p].foto ? `<img src="${esc(estado.perfiles[p].foto)}" alt="">` : inicial(p)}</span>
         <span>${esc(nombreDe(p))}</span></button>`).join('')}
+      ${estado.hogar ? `<button class="perro-btn perro-agregar" data-accion="nueva-mascota">${ico('mas')}<span>Agregar mascota</span></button>` : ''}
     </div>
     <nav class="nav">
-      ${nav.map(([s, i, t]) => `<a href="#${rutaDe(id, s)}"${actual(s)}>${ico(i)}<span>${t}</span></a>`).join('')}
-      <div class="nav-sep"></div>
-      <a href="#resumen"${estado.resumen ? ' aria-current="page"' : ''}>${ico('dos')}<span>${esc(nombreDe('klaus'))} y ${esc(nombreDe('limon'))}</span></a>
+      ${id ? nav.map(([s, i, t]) => `<a href="#${rutaDe(id, s)}"${actual(s)}>${ico(i)}<span>${t}</span></a>`).join('') : ''}
+      ${estado.hogar ? `<div class="nav-sep"></div>
+      <a href="#resumen"${estado.resumen ? ' aria-current="page"' : ''}>${ico('dos')}<span>${esc(nombresTodos())}</span></a>
+      <a href="#hogar"${pag('hogar')}>${ico('casa')}<span>Hogar</span></a>
+      ${esAdmin() ? `<a href="#catalogo"${pag('catalogo')}>${ico('libro')}<span>Catálogo</span></a>
+      <a href="#tiendas"${pag('tiendas')}>${ico('tienda')}<span>Tiendas</span></a>` : ''}` : ''}
     </nav>
     <div class="lema-card">
       ${ico('huella', 'huella')}
@@ -513,13 +557,11 @@ function renderSidebar() {
 function renderSesion() {
   const u = estado.usuario, el = $('#sesion');
   if (!u) { el.innerHTML = ''; return; }
-  const n = u.permitido && !estado.resumen ? urgentes(estado.perro) : 0;
-  const campana = u.permitido
+  const n = estado.hogar && estado.perro && !estado.resumen && !estado.pagina ? urgentes(estado.perro) : 0;
+  const campana = estado.hogar && estado.perro
     ? `<button class="icono-btn" data-ir="${rutaDe(estado.perro, 'salud')}" aria-label="Recordatorios${n ? `: ${n} próximos` : ''}">${ico('campana')}${n ? `<span class="insignia">${n}</span>` : ''}</button>`
     : '';
-  el.innerHTML = u.demo
-    ? `${campana}<span class="usuario">Modo demo (sin Firebase)</span>`
-    : `${campana}<span class="usuario"><span class="avatar">${esc([...(u.nombre || '?')][0])}</span></span>
+  el.innerHTML = `${campana}<span class="usuario"><span class="avatar">${esc([...(u.nombre || '?')][0])}</span></span>
        <button class="btn btn-claro btn-mini" data-accion="salir">${ico('salir')}Salir</button>`;
 }
 
@@ -534,17 +576,31 @@ function render() {
   if (estado.cargando) { main.innerHTML = '<p class="cargando">Cargando…</p>'; return; }
 
   const u = estado.usuario;
-  if (!u || !u.permitido) {
-    main.innerHTML = !u
-      ? `<section class="card login">${PERRO_LINEA}<h1>KLAUS LIFE</h1>
-          <p>Entra con la cuenta de Google de la familia para ver y cuidar a Klaus y Limón.</p>
-          <button class="btn btn-primario" data-accion="entrar">Entrar con Google</button></section>`
-      : `<section class="card login">${PERRO_LINEA}<h1>Sin acceso</h1>
-          <p>${MOTIVOS[u.motivo] ? MOTIVOS[u.motivo](esc(u.email)) : 'Esta sesión no tiene acceso.'}</p>
-          <button class="btn btn-sec" data-accion="salir">Entrar con otra cuenta</button></section>`;
+  if (!u) {
+    main.innerHTML = `<section class="card login">${PERRO_LINEA}<h1>DOGS LIFE</h1>
+        <p>Entra con la cuenta de Google de la familia para ver y cuidar a tus mascotas.</p>
+        <button class="btn btn-primario" data-accion="entrar">Entrar con Google</button></section>`;
     return;
   }
+  if (!u.valida || estado.errorHogar || (estado.sinHogar && !u.adminApp)) {
+    const txt = estado.errorHogar ? estado.errorHogar
+      : MOTIVOS[u.motivo] ? MOTIVOS[u.motivo](esc(u.email))
+      : `La cuenta ${esc(u.email)} no pertenece a ningún hogar.`;
+    main.innerHTML = `<section class="card login">${PERRO_LINEA}<h1>Sin acceso</h1><p>${txt}</p>
+        <button class="btn btn-sec" data-accion="salir">Entrar con otra cuenta</button></section>`;
+    return;
+  }
+  if (estado.sinHogar) { main.innerHTML = vistaPreparar(); return; }
+  if (!estado.mascotasListas) { main.innerHTML = '<p class="cargando">Cargando…</p>'; return; }
 
+  if (estado.pagina === 'catalogo') { main.innerHTML = vistaCatalogo(); return; }
+  if (estado.pagina === 'tiendas') { main.innerHTML = vistaTiendas(); return; }
+  if (estado.pagina === 'hogar') { main.innerHTML = vistaHogar(); return; }
+  if (!IDS.length) {
+    main.innerHTML = `<section class="card login">${PERRO_LINEA}<h1>Sin mascotas</h1><p>Este hogar todavía no tiene mascotas.</p>
+      <button class="btn btn-primario" data-accion="nueva-mascota">${ico('mas')}Agregar mascota</button></section>`;
+    return;
+  }
   if (estado.resumen) { main.innerHTML = vistaResumen(); return; }
   const vistas = { dashboard: vistaDashboard, perfil: vistaPerfil, raza: vistaRaza, crecimiento: vistaCrecimiento, salud: vistaSalud, veterinario: vistaVeterinario };
   // No borrar lo que se está escribiendo en la ficha si llega una actualización.
@@ -554,11 +610,9 @@ function render() {
 }
 
 const MOTIVOS = {
-  'lista-vacia': () => 'No hay correos autorizados configurados en firebase-config.js.',
   'sin-correo': () => 'La cuenta no tiene un correo asociado.',
   'proveedor': e => `La cuenta ${e} no entró con Google. Usa “Entrar con Google”.`,
   'no-verificado': e => `El correo ${e} no está verificado en Google.`,
-  'no-autorizado': e => `La cuenta ${e} no está autorizada para ver estos perfiles.`,
 };
 
 /* =========================================================
@@ -633,8 +687,8 @@ function kpisHTML(id) {
       ? `<button class="kpi-boton" data-ir="${rutaDe(id, 'raza')}"><div class="kpi-valor">${enRango} <small>de ${ind.length} en rango</small></div>
           <div class="semaforo">${ind.map(i => `<span class="semaforo-punto ${i.cls}" title="${esc(i.txt)}"></span>`).join('')}</div></button>`
       : `<div class="kpi-valor">—</div><div class="kpi-nota"><button class="enlace" data-ir="${rutaDe(id, 'raza')}">${razaDe(id) ? 'Completar datos' : 'Elegir raza'} ${ico('flecha')}</button></div>`)}
-    ${tarjeta('plato', 'Alimento actual', p.alimento
-      ? `<div class="kpi-valor texto">${esc(p.alimento)}</div><div class="kpi-nota"><button class="enlace" data-ir="${rutaDe(id, 'perfil')}">Ver detalles ${ico('flecha')}</button></div>`
+    ${tarjeta('plato', 'Alimento actual', textoAlimento(id)
+      ? `<div class="kpi-valor texto">${esc(textoAlimento(id))}</div><div class="kpi-nota"><button class="enlace" data-ir="${rutaDe(id, 'perfil')}">Ver detalles ${ico('flecha')}</button></div>`
       : `<div class="kpi-valor">—</div><div class="kpi-nota"><button class="enlace" data-ir="${rutaDe(id, 'perfil')}" data-editar>Agregar alimento</button></div>`)}
   </section>`;
 }
@@ -746,12 +800,14 @@ function fotoCardHTML(id) {
 
 function nutricionHTML(id) {
   const p = estado.perfiles[id];
-  const hay = p.alimento || tiene(p.consumo) || tiene(p.costoAlimento);
+  const c = concentradoDe(id);
+  const hay = textoAlimento(id) || tiene(p.consumo) || tiene(p.costoAlimento);
   return `<section class="card">
     <div class="card-cabeza"><h2 class="card-titulo">${ico('cubiertos')}Nutrición</h2>
       <button class="enlace" data-ir="${rutaDe(id, 'perfil')}" data-editar>${hay ? 'Editar' : 'Completar'} ${ico('flecha')}</button></div>
     ${hay ? `<div class="nutri"><div class="nutri-icono">${ico('plato')}</div><div>
-        ${p.alimento ? `<div class="nutri-alimento">${esc(p.alimento)}</div>` : ''}
+        ${textoAlimento(id) ? `<div class="nutri-alimento">${esc(textoAlimento(id))}</div>` : ''}
+        ${c ? `<div class="kpi-nota">${[tiene(c.proteina) ? `Proteína ${num(c.proteina)} %` : '', tiene(c.grasa) ? `Grasa ${num(c.grasa)} %` : '', c.etapa].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
         <div class="nutri-label">Consumo diario</div>
         <div class="nutri-valor">${tiene(p.consumo) ? `${num(p.consumo, 0)} g/día` : '—'}</div>
         <div class="nutri-label" style="margin-top:10px">Costo mensual</div>
@@ -796,7 +852,7 @@ function vistaPerfil(id) {
   let cuerpo;
   if (estado.editando) {
     cuerpo = `<form id="form-ficha" class="card">
-      <div class="form-grid">${CAMPOS_PERFIL.map(c => campoHTML(c, p[c.k] ?? (c.k === 'nombre' ? PERROS[id].nombre : ''), 'p-')).join('')}</div>
+      <div class="form-grid">${CAMPOS_PERFIL.map(c => campoHTML(c, p[c.k] ?? (c.k === 'especie' ? 'perro' : ''), 'p-')).join('')}</div>
       <div class="acciones"><button type="button" class="btn btn-sec" data-accion="cancelar-ficha">Cancelar</button>
         <button type="submit" class="btn btn-primario">Guardar perfil</button></div></form>`;
   } else {
@@ -807,6 +863,9 @@ function vistaPerfil(id) {
       else if (c.k === 'consumo') v = `${num(v, 0)} g/día`;
       else if (c.k === 'condicion') v = `${num(v)} / 9`;
       else if (c.k === 'razaId') v = esc(RAZAS[v]?.nombre || 'Sin definir');
+      else if (c.k === 'especie') v = esc(etiqueta(ESPECIES, v) || v);
+      else if (c.k === 'tamano') v = esc(etiqueta(TAMANOS, v) || v);
+      else if (c.k === 'concentradoId') v = esc(nombreConc(concentradoDe(id)) || 'No está en el catálogo');
       else v = esc(v);
       if (c.k === 'telefonoVet') v = `<a href="tel:${esc(String(p[c.k]).replace(/\s/g, ''))}">${v}</a>`;
       return `<div class="dato"><dt>${c.l.replace(/ \(.*\)$/, '')}</dt><dd>${v}</dd></div>`;
@@ -1062,14 +1121,216 @@ function vistaResumen() {
       </div></article>`;
   }).join('');
   const agenda = IDS.flatMap(id => pendientes(id).map(r => ({ ...r, perro: id }))).sort((a, b) => a.proxima.localeCompare(b.proxima));
-  return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">${esc(nombreDe('klaus'))} y ${esc(nombreDe('limon'))}</h1>
-      <p class="seccion-sub">Los dos de un vistazo.</p></div>
+  return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">${esc(nombresTodos())}</h1>
+      <p class="seccion-sub">${IDS.length === 2 ? 'Los dos' : 'Todas'} de un vistazo.</p></div>
       <button class="btn btn-sec" data-accion="exportar">${ico('descarga')}Descargar respaldo</button></div>
     <div class="dos">${tarjetas}</div>
-    <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('calendario')}Lo que viene para los dos</h2></div>
+    <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('calendario')}Lo que viene</h2></div>
       ${agenda.length ? `<ul class="lista-simple">${agenda.map(r => `<li>${ico(TIPOS[r.tipo].icono)}<span><strong>${esc(nombreDe(r.perro))}</strong>: ${esc(nombrePendiente(r))}</span><span class="cuando">${fechaCorta(r.proxima)} ${chipPlazo(r.proxima)}</span></li>`).join('')}</ul>`
         : `<p class="vacio">Cuando registres próximas dosis o controles, aparecen aquí ordenados.</p>`}
     </section>`;
+}
+
+/* =========================================================
+   Preparar el hogar (primera vez, solo administradores)
+   ========================================================= */
+function vistaPreparar() {
+  const m = estado.migrando;
+  return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">Preparar la versión nueva</h1>
+      <p class="seccion-sub">Se hace una sola vez. Copia a Klaus y Limón de la versión anterior a la estructura por hogares.</p></div></div>
+    <section class="card">
+      <ul class="consejos">
+        <li>${ico('check')}<span>Crea el hogar y agrega como miembros a ${administradores().map(esc).join(' y ')}.</span></li>
+        <li>${ico('check')}<span>Copia la ficha y todos los registros de Klaus y Limón. <strong>Los datos originales no se modifican ni se borran.</strong></span></li>
+        <li>${ico('check')}<span>Carga el catálogo inicial (${CATALOGO_INICIAL.length} concentrados de tu Excel) y las ${TIENDAS_INICIALES.length} tiendas.</span></li>
+      </ul>
+      ${m ? `<ul class="lista-simple" style="margin-top:12px">${m.pasos.map(p => `<li>${ico('check')}<span>${esc(p)}</span><span></span></li>`).join('')}</ul>
+             ${m.error ? `<p class="aviso-error">${esc(m.error)}</p>` : '<p class="cargando">Copiando…</p>'}`
+        : `<form id="form-preparar" class="form-grid" style="margin-top:16px">
+            <div class="campo campo-ancho"><label for="h-nombre">Nombre del hogar</label>
+              <input id="h-nombre" name="nombre" type="text" required maxlength="60" placeholder="Por ejemplo, el apellido de la familia"></div>
+            <div class="acciones campo-ancho"><button type="submit" class="btn btn-primario">Preparar y copiar datos</button></div>
+          </form>`}
+    </section>`;
+}
+
+/* =========================================================
+   Hogar: miembros y comprobación de la copia
+   ========================================================= */
+const NOMBRES_TIPO = { vacuna: 'Vacunas', desparasitacion: 'Desparasitaciones', peso: 'Mediciones', cita: 'Visitas' };
+function vistaHogar() {
+  const h = estado.hogarDatos, c = estado.conteos;
+  const tabla = c ? `<div class="tabla-envoltura"><table class="tabla">
+      <thead><tr><th>Registros</th><th>Anterior</th><th>Nueva</th><th></th></tr></thead>
+      <tbody>${Object.entries(c).flatMap(([id, x]) => {
+        const tipos = [...new Set([...Object.keys(x.viejo), ...Object.keys(x.nuevo)])];
+        if (!tipos.length) return [`<tr><td>${esc(nombreDe(id))}</td><td colspan="3">Sin registros</td></tr>`];
+        return tipos.map(t => {
+          const v = x.viejo[t] || 0, n = x.nuevo[t] || 0;
+          return `<tr><td><strong>${esc(nombreDe(id))}</strong><br><small>${esc(NOMBRES_TIPO[t] || t)}</small></td><td>${v}</td><td>${n}</td>
+            <td>${v === n ? '<span class="chip bien">Igual</span>' : `<span class="chip aviso">${n > v ? 'Hay registros nuevos' : 'Faltan registros'}</span>`}</td></tr>`;
+        });
+      }).join('')}</tbody></table></div>
+      ${Object.values(c).some(x => x.faltan) ? `<p class="ayuda">Hay registros de la versión anterior que aún no están en la nueva. Puedes copiarlos de nuevo.</p>` : ''}`
+    : `<p class="vacio">Toca “Comparar” para contar los registros de la versión anterior y de la nueva.</p>`;
+  return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">${esc(h.nombre || 'Hogar')}</h1>
+      <p class="seccion-sub">Miembros del hogar y comprobación de la copia de datos.</p></div>
+      <div class="botones">${esAdmin() ? `<button class="btn btn-sec" data-accion="renombrar-hogar">${ico('lapiz')}Cambiar nombre</button>` : ''}
+      <button class="btn btn-sec" data-accion="exportar">${ico('descarga')}Descargar respaldo</button></div></div>
+    <div class="raza-grid">
+      <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('dos')}Miembros</h2></div>
+        <ul class="lista-simple">${estado.miembros.map(m => `<li>${ico('huella')}<span>${esc(m.correo)}</span><span class="cuando">${esc(m.rol || '')}</span></li>`).join('')}</ul>
+        <p class="ayuda">Por ahora solo los administradores de la app pueden agregar miembros.</p></section>
+      <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('check')}Copia desde la versión anterior</h2>
+          <button class="btn btn-sec btn-mini" data-accion="conteos">Comparar</button></div>
+        ${tabla}
+        ${esAdmin() ? `<p class="ayuda" style="margin-top:10px">Copiar de nuevo trae lo que se haya registrado en la versión anterior desde la última copia. Ojo: las fichas de Klaus y Limón vuelven a quedar como estaban en la versión anterior.</p>
+          <div class="botones"><button class="btn btn-sec btn-mini" data-accion="recopiar">Copiar de nuevo desde la versión anterior</button></div>` : ''}
+      </section>
+    </div>`;
+}
+
+/* =========================================================
+   Catálogo de concentrados (administradores)
+   ========================================================= */
+const CAMPOS_CONC = [
+  { k: 'marca', l: 'Marca', t: 'text', req: true },
+  { k: 'referencia', l: 'Referencia', t: 'text', req: true },
+  { k: 'especie', l: 'Especie', t: 'select', ops: 'ESPECIES' },
+  { k: 'etapa', l: 'Etapa recomendada', t: 'text', ayuda: 'Ej.: Levante / Cachorro raza gigante' },
+  { k: 'proteina', l: 'Proteína (%)', t: 'number', ayuda: 'Ej.: 24' },
+  { k: 'grasa', l: 'Grasa (%)', t: 'number', ayuda: 'Ej.: 12' },
+  { k: 'calcio', l: 'Calcio (%)', t: 'number', ayuda: 'Ej.: 1,1' },
+  { k: 'kcalKg', l: 'Energía (kcal/kg)', t: 'number', entero: true, ayuda: 'Ej.: 3600' },
+  { k: 'presentaciones', l: 'Presentaciones (kg, separadas por punto y coma)', t: 'text', ayuda: 'Ej.: 3; 15' },
+  { k: 'enfoque', l: 'Enfoque nutricional', t: 'textarea' },
+  { k: 'fuente', l: 'Fuente de los datos', t: 'text', ayuda: 'Ej.: etiqueta del bulto, página oficial' },
+];
+const listaKg = v => String(v || '').split(';').map(x => Number(x.trim().replace(',', '.'))).filter(n => Number.isFinite(n) && n > 0);
+function vistaCatalogo() {
+  const filas = [...estado.catalogo].sort((a, b) => nombreConc(a).localeCompare(nombreConc(b), 'es'));
+  return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">Catálogo de concentrados</h1>
+      <p class="seccion-sub">${filas.length} concentrados. Es común a todos los hogares; solo los administradores lo editan.</p></div>
+      <button class="btn btn-primario" data-accion="nuevo-conc">${ico('mas')}Agregar concentrado</button></div>
+    <section class="card"><div class="tabla-envoltura"><table class="tabla">
+      <thead><tr><th>Concentrado</th><th>Proteína</th><th>Grasa</th><th>Bulto</th></tr></thead>
+      <tbody>${filas.map(c => `<tr class="${c.descontinuado ? 'apagada' : ''}">
+        <td><strong>${esc(c.marca || '')}</strong><br>${esc(c.referencia || c.nombre || '')}${c.descontinuado ? ' <span class="chip neutro">Descontinuado</span>' : ''}
+          <br><small>${[etiqueta(ESPECIES, c.especie), (c.tamanos || []).map(t => etiqueta(TAMANOS, t)).join(', '), c.etapa].filter(Boolean).map(esc).join(' · ')}</small>
+          <br><button class="enlace" data-accion="editar-conc" data-cid="${esc(c.id)}">Editar ${ico('flecha')}</button></td>
+        <td>${tiene(c.proteina) ? num(c.proteina) + ' %' : '—'}${tiene(c.proteina) && c.proteina > 25 ? '<br><span class="chip aviso">&gt; 25 %</span>' : ''}</td>
+        <td>${tiene(c.grasa) ? num(c.grasa) + ' %' : '—'}</td>
+        <td>${(c.presentaciones || []).map(k => num(k) + ' kg').join(', ') || '—'}</td>
+</tr>`).join('')}</tbody>
+    </table></div>
+    <p class="ayuda">La alerta “&gt; 25 %” es el criterio de proteína de tu Excel; conviene validarlo con el veterinario.</p></section>`;
+}
+function abrirConcentrado(c = null) {
+  const v = c ? { ...c, presentaciones: (c.presentaciones || []).map(k => String(k).replace('.', ',')).join('; ') } : { especie: 'perro' };
+  const tam = new Set(c?.tamanos || []);
+  dlgCtx = { tipo: 'conc', id: c?.id || null };
+  const gramos = c?.gramosDiaPorEdadMeses ? Object.entries(c.gramosDiaPorEdadMeses) : [];
+  $('#dlg').innerHTML = `<form id="form-conc">
+    <h2>${c ? 'Editar' : 'Agregar'} concentrado</h2>
+    <div class="form-grid">${CAMPOS_CONC.map(x => campoHTML(x, v[x.k], 'c-')).join('')}
+      <fieldset class="campo campo-ancho"><legend>Tamaños de raza</legend><div class="botones">
+        ${TAMANOS.map(([k, t]) => `<label class="check"><input type="checkbox" name="tamanos" value="${k}"${tam.has(k) ? ' checked' : ''}> ${t}</label>`).join('')}</div></fieldset>
+      ${gramos.length ? `<div class="campo campo-ancho"><label>Gramos diarios por edad (meses)</label>
+        <p class="ayuda">${gramos.map(([e, g]) => `${esc(e)}: ${num(g, 0)} g`).join(' · ')}</p></div>` : ''}
+      ${c ? `<label class="check campo-ancho"><input type="checkbox" name="descontinuado"${c.descontinuado ? ' checked' : ''}> Descontinuado (deja de aparecer en la lista de las mascotas)</label>` : ''}
+    </div>
+    <div class="acciones"><button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-primario">Guardar</button></div></form>`;
+  $('#dlg').showModal();
+}
+async function guardarConcentrado(form) {
+  const d = leerForm(form, CAMPOS_CONC), fd = new FormData(form);
+  d.presentaciones = listaKg(d.presentaciones);
+  d.tamanos = fd.getAll('tamanos');
+  d.descontinuado = fd.get('descontinuado') === 'on';
+  if (!d.tamanos.length) { toast('Elige al menos un tamaño'); return; }
+  for (const k of ['proteina', 'grasa', 'calcio']) if (tiene(d[k]) && (d[k] < 0 || d[k] > 100)) { toast('Los porcentajes van de 0 a 100'); return; }
+  const dup = estado.catalogo.find(c => c.id !== dlgCtx.id && normalizar(nombreConc(c)) === normalizar(`${d.marca} ${d.referencia}`));
+  if (dup) { toast('Ese concentrado ya está en el catálogo'); return; }
+  try { await store.guardarConcentrado(dlgCtx.id, d); $('#dlg').close(); toast('Concentrado guardado'); }
+  catch (e) { errorAccion(e); }
+}
+
+/* =========================================================
+   Tiendas (administradores)
+   ========================================================= */
+const CIUDADES = ['Bogotá', 'Medellín'];
+const CAMPOS_TIENDA = [
+  { k: 'nombre', l: 'Nombre', t: 'text', req: true },
+  { k: 'tipo', l: 'Tipo', t: 'select', ops: ['', 'En línea', 'Física', 'En línea y física'] },
+  { k: 'sitio', l: 'Sitio web', t: 'url', ayuda: 'https://…' },
+  { k: 'notas', l: 'Notas', t: 'textarea' },
+];
+function vistaTiendas() {
+  const filas = [...estado.tiendas].sort((a, b) => (a.nombre || '').localeCompare(b.nombre || '', 'es'));
+  return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">Tiendas</h1>
+      <p class="seccion-sub">${filas.length} tiendas para comparar precios. Los precios llegan en la siguiente etapa.</p></div>
+      <button class="btn btn-primario" data-accion="nueva-tienda">${ico('mas')}Agregar tienda</button></div>
+    <section class="card"><div class="tabla-envoltura"><table class="tabla">
+      <thead><tr><th>Tienda</th><th>Tipo</th><th>Ciudades</th><th class="solo-ancho">Sitio web</th></tr></thead>
+      <tbody>${filas.map(t => `<tr><td><strong>${esc(t.nombre)}</strong><br><button class="enlace" data-accion="editar-tienda" data-tid="${esc(t.id)}">Editar ${ico('flecha')}</button></td><td>${esc(t.tipo || '—')}</td>
+        <td>${(t.ciudades || []).map(esc).join(', ') || '—'}</td>
+        <td class="solo-ancho">${/^https:\/\//.test(t.sitio || '') ? `<a href="${esc(t.sitio)}" target="_blank" rel="noopener">${esc(t.sitio.replace(/^https:\/\/(www\.)?/, ''))}</a>` : '—'}</td>
+</tr>`).join('')}</tbody>
+    </table></div></section>`;
+}
+function abrirTienda(t = null) {
+  dlgCtx = { tipo: 'tienda', id: t?.id || null };
+  const cs = new Set(t?.ciudades || []);
+  $('#dlg').innerHTML = `<form id="form-tienda"><h2>${t ? 'Editar' : 'Agregar'} tienda</h2>
+    <div class="form-grid">${CAMPOS_TIENDA.map(x => campoHTML(x, t?.[x.k], 't-')).join('')}
+      <fieldset class="campo campo-ancho"><legend>Ciudades donde vende</legend><div class="botones">
+        ${CIUDADES.map(c => `<label class="check"><input type="checkbox" name="ciudades" value="${c}"${cs.has(c) ? ' checked' : ''}> ${c}</label>`).join('')}</div></fieldset></div>
+    <div class="acciones"><button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-primario">Guardar</button></div></form>`;
+  $('#dlg').showModal();
+}
+async function guardarTienda(form) {
+  const d = leerForm(form, CAMPOS_TIENDA);
+  d.ciudades = new FormData(form).getAll('ciudades');
+  if (d.sitio && !/^https:\/\//.test(d.sitio)) { toast('El sitio debe empezar por https://'); return; }
+  const dup = estado.tiendas.find(t => t.id !== dlgCtx.id && normalizar(t.nombre) === normalizar(d.nombre));
+  if (dup) { toast('Esa tienda ya existe'); return; }
+  try { await store.guardarTienda(dlgCtx.id, d); $('#dlg').close(); toast('Tienda guardada'); }
+  catch (e) { errorAccion(e); }
+}
+
+/* =========================================================
+   Agregar mascota
+   ========================================================= */
+const CAMPOS_MASCOTA = [
+  { k: 'especie', l: 'Especie', t: 'select', ops: 'ESPECIES' },
+  { k: 'nombre', l: 'Nombre', t: 'text', req: true },
+  { k: 'raza', l: 'Raza', t: 'text' },
+  { k: 'razaId', l: 'Estándar de raza para comparar', t: 'select', ops: 'RAZAS' },
+  { k: 'tamano', l: 'Tamaño', t: 'select', ops: 'TAMANOS' },
+  { k: 'sexo', l: 'Sexo', t: 'select', ops: ['', 'Macho', 'Hembra'] },
+  { k: 'nacimiento', l: 'Fecha de nacimiento', t: 'date' },
+];
+function abrirMascota() {
+  dlgCtx = { tipo: 'mascota' };
+  $('#dlg').innerHTML = `<form id="form-mascota"><h2>Agregar mascota</h2>
+    <div class="form-grid">${CAMPOS_MASCOTA.map(x => campoHTML(x, x.k === 'especie' ? 'perro' : '', 'm-')).join('')}</div>
+    <p class="ayuda">El tamaño define qué concentrados aparecen en su lista. Si eliges un estándar de raza, se toma de ahí.</p>
+    <div class="acciones"><button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-primario">Agregar</button></div></form>`;
+  $('#dlg').showModal();
+  $('#m-nombre')?.focus();
+}
+async function guardarMascota(form) {
+  const d = leerForm(form, CAMPOS_MASCOTA);
+  if (IDS.some(id => normalizar(nombreDe(id)) === normalizar(d.nombre))) { toast('Ya hay una mascota con ese nombre'); return; }
+  if (d.razaId && !d.raza) d.raza = RAZAS[d.razaId].nombre;
+  try {
+    const id = await store.crearMascota(d);
+    $('#dlg').close(); toast('Mascota agregada');
+    location.hash = id;
+  } catch (e) { errorAccion(e); }
 }
 
 /* =========================================================
@@ -1129,7 +1390,7 @@ function errorAccion(e) {
 }
 function errorDatos(e) {
   console.error(e);
-  banner(`No se pudieron leer los datos (${esc(e?.code || e?.message || 'error')}). Revisa que tu correo esté en las reglas de Firestore y que las reglas estén publicadas.`);
+  banner(`No se pudieron leer los datos (${esc(e?.code || e?.message || 'error')}). Revisa que las reglas nuevas de Firestore estén publicadas.`);
 }
 const ERRORES_LOGIN = {
   'auth/unauthorized-domain': 'Este sitio no está autorizado en Firebase. Agrega el dominio en Authentication → Configuración → Dominios autorizados.',
@@ -1153,14 +1414,65 @@ function errorLogin(e) {
    ========================================================= */
 function suscribir() {
   desuscribir();
-  for (const id of IDS) {
-    estado.subs.push(store.observarPerfil(id, p => { estado.perfiles[id] = p || {}; render(); }, errorDatos));
-    estado.subs.push(store.observarRegistros(id, rs => { estado.registros[id] = rs; render(); }, errorDatos));
-  }
+  const s = estado.subs;
+  s.push(store.observarHogar(h => { estado.hogarDatos = h; render(); }, errorDatos));
+  s.push(store.observarMiembros(m => { estado.miembros = m; render(); }, errorDatos));
+  s.push(store.observarCatalogo(c => { estado.catalogo = c; render(); }, errorDatos));
+  s.push(store.observarTiendas(t => { estado.tiendas = t; render(); }, errorDatos));
+  s.push(store.observarMascotas(lista => {
+    estado.perfiles = Object.fromEntries(lista.map(({ id, ...p }) => [id, p]));
+    IDS = lista.map(m => m.id).sort((a, b) => nombreDe(a).localeCompare(nombreDe(b), 'es'));
+    // Registros: una suscripción por mascota; se agregan o quitan según cambien las mascotas.
+    for (const id of IDS) {
+      estado.registros[id] ??= [];
+      if (!estado.subsRegs[id]) estado.subsRegs[id] = store.observarRegistros(id, rs => { estado.registros[id] = rs; render(); }, errorDatos);
+    }
+    for (const id of Object.keys(estado.subsRegs)) if (!IDS.includes(id)) { estado.subsRegs[id](); delete estado.subsRegs[id]; }
+    estado.mascotasListas = true;
+    if (!IDS.includes(estado.perro)) estado.perro = IDS[0] || null;
+    render();
+  }, errorDatos));
 }
 function desuscribir() {
   estado.subs.forEach(f => { try { f(); } catch {} });
-  estado.subs = [];
+  Object.values(estado.subsRegs).forEach(f => { try { f(); } catch {} });
+  estado.subs = []; estado.subsRegs = {};
+}
+
+async function entrarAlHogar(u) {
+  estado.errorHogar = null; estado.sinHogar = false; estado.hogar = null;
+  try {
+    const h = await store.buscarHogar(u.email);
+    if (h) { estado.hogar = h; suscribir(); }
+    else estado.sinHogar = true;
+  } catch (e) {
+    console.error(e);
+    estado.errorHogar = e?.code === 'permission-denied'
+      ? 'Firebase no deja leer la estructura nueva. Lo más probable es que las reglas nuevas de Firestore todavía no estén publicadas.'
+      : `No se pudo consultar el hogar (${esc(e?.code || e?.message || 'error')}).`;
+  }
+}
+
+async function preparar(nombreHogar) {
+  estado.migrando = { pasos: [], error: null };
+  render();
+  try {
+    await store.migrar({
+      hogarId: 'principal', nombreHogar, correos: administradores(),
+      catalogo: CATALOGO_INICIAL, tiendas: TIENDAS_INICIALES,
+      avance: p => { estado.migrando.pasos.push(p); render(); },
+    });
+    estado.migrando = null; estado.sinHogar = false; estado.hogar = 'principal';
+    suscribir();
+    location.hash = 'hogar';
+    toast('Listo. Revisa la comparación de registros.');
+    estado.conteos = await store.compararConteos();
+    render();
+  } catch (e) {
+    console.error(e);
+    estado.migrando.error = `No se pudo terminar (${e?.code || e?.message || 'error'}). No se borró nada; puedes intentarlo de nuevo.`;
+    render();
+  }
 }
 
 /* =========================================================
@@ -1170,11 +1482,11 @@ function leerHash() {
   const h = decodeURIComponent(location.hash.slice(1));
   estado.editando = estado.editarAlLlegar;
   estado.editarAlLlegar = false;
-  if (h === 'resumen') { estado.resumen = true; }
-  else {
+  estado.resumen = h === 'resumen';
+  estado.pagina = PAGINAS.includes(h) ? h : null;
+  if (!estado.resumen && !estado.pagina) {
     const [perro, seccion] = h.split('-');
-    estado.resumen = false;
-    estado.perro = IDS.includes(perro) ? perro : 'klaus';
+    estado.perro = IDS.includes(perro) ? perro : (IDS.includes(estado.perro) ? estado.perro : IDS[0] || perro || null);
     estado.seccion = SECCIONES.includes(seccion) ? seccion : 'dashboard';
   }
   render();
@@ -1182,10 +1494,10 @@ function leerHash() {
 }
 
 function exportar() {
-  const blob = new Blob([JSON.stringify({ exportado: new Date().toISOString(), perfiles: estado.perfiles, registros: estado.registros }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ exportado: new Date().toISOString(), hogar: estado.hogar, perfiles: estado.perfiles, registros: estado.registros }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `klaus-life-respaldo-${hoyISO()}.json`;
+  a.download = `dogs-life-respaldo-${hoyISO()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -1227,6 +1539,30 @@ document.addEventListener('click', async e => {
       }
       break;
     case 'exportar': exportar(); break;
+    case 'nueva-mascota': abrirMascota(); break;
+    case 'renombrar-hogar':
+      $('#dlg').innerHTML = `<form id="form-hogar"><h2>Nombre del hogar</h2>
+        <div class="form-grid"><div class="campo campo-ancho"><label for="h-renombre">Nombre</label>
+          <input id="h-renombre" name="nombre" type="text" required maxlength="60" value="${esc(estado.hogarDatos.nombre || '')}"></div></div>
+        <div class="acciones"><button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
+          <button type="submit" class="btn btn-primario">Guardar</button></div></form>`;
+      $('#dlg').showModal(); $('#h-renombre').select();
+      break;
+    case 'nuevo-conc': abrirConcentrado(); break;
+    case 'editar-conc': abrirConcentrado(estado.catalogo.find(c => c.id === b.dataset.cid)); break;
+    case 'nueva-tienda': abrirTienda(); break;
+    case 'editar-tienda': abrirTienda(estado.tiendas.find(t => t.id === b.dataset.tid)); break;
+    case 'conteos':
+      b.disabled = true;
+      try { estado.conteos = await store.compararConteos(); render(); }
+      catch (err) { errorDatos(err); b.disabled = false; }
+      break;
+    case 'recopiar':
+      if (confirm('¿Copiar de nuevo desde la versión anterior? Las fichas de Klaus y Limón vuelven a quedar como estaban allí; los registros no se duplican.')) {
+        b.disabled = true;
+        try { await preparar(estado.hogarDatos.nombre || 'Hogar'); } finally { b.disabled = false; }
+      }
+      break;
     case 'elegir-raza': {
       const k = b.dataset.raza, p = estado.perfiles[id];
       try {
@@ -1243,7 +1579,7 @@ document.addEventListener('submit', async e => {
     e.preventDefault();
     const id = estado.perro;
     const datos = leerForm(e.target, CAMPOS_PERFIL);
-    if (!datos.nombre) datos.nombre = PERROS[id].nombre;
+    if (!datos.nombre) datos.nombre = nombreDe(id);
     if (datos.razaId && !datos.raza) datos.raza = RAZAS[datos.razaId].nombre;
     try {
       await store.guardarPerfil(id, datos);
@@ -1254,6 +1590,19 @@ document.addEventListener('submit', async e => {
   } else if (e.target.id === 'form-reg') {
     e.preventDefault();
     await guardarDialogo(e.target);
+  } else if (e.target.id === 'form-mascota') { e.preventDefault(); await guardarMascota(e.target); }
+  else if (e.target.id === 'form-conc') { e.preventDefault(); await guardarConcentrado(e.target); }
+  else if (e.target.id === 'form-tienda') { e.preventDefault(); await guardarTienda(e.target); }
+  else if (e.target.id === 'form-hogar') {
+    e.preventDefault();
+    const nombre = String(new FormData(e.target).get('nombre') || '').trim();
+    if (!nombre) return;
+    try { await store.guardarHogar({ nombre }); $('#dlg').close(); toast('Nombre guardado'); } catch (err) { errorAccion(err); }
+  }
+  else if (e.target.id === 'form-preparar') {
+    e.preventDefault();
+    const nombre = String(new FormData(e.target).get('nombre') || '').trim();
+    if (nombre) await preparar(nombre);
   }
 });
 
@@ -1307,24 +1656,17 @@ $('#btn-instalar').addEventListener('click', async () => {
     console.error(e);
     estado.cargando = false;
     renderSidebar();
-    $('#main').innerHTML = e instanceof ErrorConfiguracion
-      ? `<section class="card login"><h1>Falta configuración</h1><p>Completa en firebase-config.js: ${e.faltantes.map(esc).join(', ')}.</p></section>`
-      : `<section class="card login"><h1>Sin conexión</h1><p>No se pudo cargar Firebase. Revisa tu conexión y vuelve a intentar.</p></section>`;
+    $('#main').innerHTML = `<section class="card login"><h1>Sin conexión</h1><p>No se pudo cargar Firebase. Revisa tu conexión y vuelve a intentar.</p></section>`;
     return;
   }
-  if (store.modo === 'demo') {
-    banner('Modo demo: no hay sesión de Firebase y los datos se guardan solo en este navegador.');
-  }
-  store.auth.observar(u => {
+  store.auth.observar(async u => {
     estado.usuario = u;
+    desuscribir();
+    estado.perfiles = {}; estado.registros = {}; IDS = []; estado.mascotasListas = false; estado.conteos = null;
+    if ($('#dlg').open) $('#dlg').close();
+    if (u?.valida) await entrarAlHogar(u);
+    else { estado.hogar = null; estado.sinHogar = false; estado.errorHogar = null; }
     estado.cargando = false;
-    if (u?.permitido) suscribir();
-    else {
-      desuscribir();
-      estado.perfiles = { klaus: {}, limon: {} };
-      estado.registros = { klaus: [], limon: [] };
-      if ($('#dlg').open) $('#dlg').close();
-    }
     render();
   });
 })();

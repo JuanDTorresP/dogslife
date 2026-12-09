@@ -1,4 +1,4 @@
-// Configuración de la app web "KLAUS LIFE" en el proyecto Firebase klaus-limon.
+// Configuración de la app web "DOGS LIFE" en el proyecto Firebase klaus-limon.
 // Este archivo solo exporta datos: Firebase se inicializa una única vez en store.js.
 // La apiKey de una app web no es secreta; los datos los protegen las reglas de Firestore.
 export const firebaseConfig = {

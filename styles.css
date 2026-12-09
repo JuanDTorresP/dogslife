@@ -466,3 +466,28 @@ svg { flex: none; }
 .leyenda i.banda { width: 14px; height: 10px; background: var(--dorado); opacity: .35; border-radius: 2px; margin-left: 12px; }
 .requisitos li.hecho { color: var(--suave); text-decoration: line-through; }
 .requisitos .falta { width: 16px; height: 16px; border: 2px solid var(--dorado); border-radius: 50%; margin-top: 3px; }
+
+/* ---------- Etapa A: tablas de catálogo y tiendas ---------- */
+.tabla-envoltura { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tabla { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.tabla th { text-align: left; font-size: .75rem; font-weight: 600; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; padding: 8px 10px; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+.tabla td { padding: 10px 8px; border-top: 1px solid var(--borde); vertical-align: top; }
+.tabla tr:first-child td { border-top: 0; }
+.tabla small { color: var(--suave); }
+.tabla tr.apagada td { opacity: .55; }
+.tabla a { color: var(--verde-700); }
+fieldset.campo { border: 0; padding: 0; margin: 0; }
+fieldset.campo legend { font-size: .8125rem; font-weight: 600; color: var(--suave); margin-bottom: 6px; padding: 0; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: .9375rem; padding: 6px 10px; border: 1px solid var(--borde); border-radius: 999px; background: var(--tarjeta-2); cursor: pointer; }
+.check input { accent-color: var(--verde-700); width: 18px; height: 18px; }
+.aviso-error { color: var(--rojo); font-weight: 600; }
+@media (max-width: 560px) {
+  .tabla .solo-ancho { display: none; }
+  .tabla { font-size: .85rem; }
+  .tabla th { padding: 8px 6px; }
+  .tabla td { padding: 10px 6px; }
+  .tabla .chip { margin-left: 0; }
+}
+.perro-agregar { grid-column: 1 / -1; justify-content: center; border-style: dashed; padding-top: 8px; padding-bottom: 8px; }
+.perro-agregar svg { width: 18px; height: 18px; }
+.tabla .enlace svg { width: 14px; height: 14px; vertical-align: -2px; }
