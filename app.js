@@ -839,7 +839,9 @@ function racionDe(id) {
   let pesoAdulto = null, origenAdulto = '';
   if (tiene(p.pesoAdultoEsperado)) { pesoAdulto = Number(p.pesoAdultoEsperado); origenAdulto = 'el que escribiste en el perfil'; }
   else if (raza) { pesoAdulto = medio(rangoSexo(raza.peso, p)); origenAdulto = `la mitad del rango de ${raza.nombre}${sexoClave(p) ? ` ${p.sexo === 'Hembra' ? 'hembra' : 'macho'}` : ''}`; }
-  const datos = { pesoActual, pesoAdulto, meses, adultoMeses, esterilizado: p.esterilizado };
+  // Un cachorro cambia de peso muy rápido: un peso de hace más de 14 días ya no sirve para calcular.
+  const pesoVencido = !!ultimo && meses != null && meses < adultoMeses && -diasHasta(ultimo.fecha) > 14;
+  const datos = { pesoActual: pesoVencido ? null : pesoActual, pesoAdulto, meses, adultoMeses, esterilizado: p.esterilizado };
   const metodos = [];
   if (c) {
     const t = c.tablaFabricante;
@@ -864,7 +866,10 @@ function racionDe(id) {
   if (!c) falta = 'Elige su concentrado en el perfil.';
   else if (!pesoActual) falta = 'Registra su peso.';
   else if (meses == null) falta = 'Agrega su fecha de nacimiento.';
+  const msgVencido = pesoVencido ? `Su último peso es del ${fechaCorta(ultimo.fecha)}. En cachorros se necesita un peso de los últimos 14 días: registra su peso de hoy en Crecimiento.` : '';
+  if (pesoVencido) metodos.forEach(m => { if (m.error === 'Falta registrar su peso.') m.error = msgVencido; });
   const principal = metodos.find(m => !m.error) || null;
+  if (!falta && !principal && pesoVencido) falta = msgVencido;
   if (!falta && !principal) {
     falta = DATOS_FABRICANTES[c.id] && !c.tablaFabricante?.filas?.length && !tiene(c.kcalKg)
       ? 'Faltan los datos oficiales de este concentrado: entra a Catálogo y toca “Cargar datos de los fabricantes”.'
@@ -876,7 +881,8 @@ function racionDe(id) {
   const tam = tamanoDe(id);
   const otroTamano = c && tam && (c.tamanos || []).length && !c.tamanos.includes(tam)
     ? `Ojo: este concentrado está marcado para razas de tamaño ${c.tamanos.map(t => etiqueta(TAMANOS, t).toLowerCase()).join(', ')} y ${nombreDe(id)} es de tamaño ${etiqueta(TAMANOS, tam).toLowerCase()}. Revisa que sea el que come.` : '';
-  const viejo = ultimo && -diasHasta(ultimo.fecha) > 30 ? ultimo.fecha : null;
+  // En cachorros el peso cambia rápido: se pide uno nuevo cada 14 días; en adultos, cada 30.
+  const viejo = ultimo && -diasHasta(ultimo.fecha) > (meses != null && meses < adultoMeses ? 14 : 30) ? ultimo.fecha : null;
   return { metodos, principal, falta, otroTamano, pesoActual, viejo, meses, raza, concentrado: c };
 }
 function racionHTML(id) {
@@ -896,7 +902,7 @@ function racionHTML(id) {
     cuerpo = `<div class="racion-total">${g ? `<span class="racion-g">${gramosTxt(g)} g</span><span>al día de ${esc(nombreConc(r.concentrado))}, ${esc(r.principal.corto)}</span>`
         : `<span>${esc(r.falta || 'No se pudo calcular con los datos actuales; revisa los detalles abajo.')}</span>`}</div>
       ${r.otroTamano ? `<p class="racion-aviso">${esc(r.otroTamano)}</p>` : ''}${comp}${tomas}
-      ${r.viejo ? `<p class="ayuda">Usa el peso del ${fechaCorta(r.viejo)}. Registra un peso reciente para afinar el cálculo.</p>` : ''}
+      ${r.viejo && g ? `<p class="ayuda">Usa el peso del ${fechaCorta(r.viejo)}. Registra un peso reciente para afinar el cálculo.</p>` : ''}
       <ul class="racion-metodos">${r.metodos.map(m => `<li class="${m === r.principal ? 'usado' : ''}">
         <div class="racion-fila"><strong>${esc(m.titulo)}</strong><span>${m.error ? '—' : `${gramosTxt(m.gramos)} g/día`}</span></div>
         <div class="ayuda">${esc(m.error || m.detalle)}</div>
