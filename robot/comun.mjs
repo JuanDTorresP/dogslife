@@ -129,6 +129,20 @@ const LECTORES = {
       const precio = v('Price'), lista = v('ListPrice') || v('PriceWithoutDiscount');
       out.push({ etiqueta: mi[2], kg: kgDe(mi[2]), precio, precioNormal: lista > precio ? lista : null, disponible: v('AvailableQuantity') == null ? null : v('AvailableQuantity') > 0 });
     }
+    // VTEX clásico (DIDO): var skuJson_0 = {skus:[{skuname, bestPrice, listPrice, available}]} con precios en centavos
+    if (!out.length) {
+      const m = html.match(/skuJson_0\s*=\s*(\{[\s\S]*?\});\s*(?:CATALOG_SDK|<\/script>|var )/);
+      if (m) { try {
+        const d = JSON.parse(m[1]);
+        for (const k of d.skus || []) {
+          const precio = k.bestPrice / 100, lista = k.listPrice / 100;
+          const nombre = [k.skuname, ...Object.values(k.dimensions || {})].join(' ');
+          out.push({ etiqueta: k.skuname, kg: kgDe(nombre), precio, precioNormal: lista > precio ? lista : null, disponible: !!k.available });
+        }
+      } catch {} }
+    }
+    // Una sola presentación sin tamaño en su nombre: se toma del nombre del producto.
+    if (out.length === 1 && !out[0].kg) out[0].kg = kgDe(leerPrecio(html).nombre);
     return out.length ? out : null;
   },
   // Homecenter: "price":[{type:"INTERNET", priceWithoutFormatting}, {type:"NORMAL", ...}]; un tamaño por página

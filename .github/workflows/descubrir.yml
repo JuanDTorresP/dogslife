@@ -2,8 +2,8 @@ name: Descubrir enlaces de tiendas
 on:
   workflow_dispatch:
   push:
-    branches: [main, robot-precios]
-    paths: ['robot/descubrir.mjs', 'robot/comun.mjs', '.github/workflows/descubrir.yml']
+    branches: ['robot-**']
+    paths: ['robot/descubrir.mjs']
 permissions:
   contents: write
 jobs:
@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: node robot/descubrir.mjs
       - name: Guardar resultado
@@ -21,4 +21,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add robot/descubrimiento.json
           git commit -m "Robot: resultado de descubrimiento" || exit 0
-          git push
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 10; done

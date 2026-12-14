@@ -20,6 +20,10 @@
   "petizoos": {
    "tipo": "homecenter",
    "nombre": "Petizoos (Homecenter)"
+  },
+  "animals": {
+   "tipo": "vtex",
+   "nombre": "Animals"
   }
  },
  "enlaces": [
@@ -219,6 +223,56 @@
    "tiendaId": "petizoos",
    "url": "https://www.homecenter.com.co/homecenter-co/product/118227/comida-seca-para-perro-nutra-nuggets-con-sabor-a-cordero-y-arroz-15kg/118227/",
    "kg": 15
+  },
+  {
+   "concentradoId": "royal-canin-giant-junior",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-giant-junior/p"
+  },
+  {
+   "concentradoId": "eukanuba-adult-large-breed",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-eukanuba-large-breed-adulto/p"
+  },
+  {
+   "concentradoId": "agility-gold-gran-adulto-razas-grandes",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-agility-gold-grandes-adultos/p"
+  },
+  {
+   "concentradoId": "nutra-nuggets-lamb-rice-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-nutra-nuggets-lamb-meal-rice/p"
+  },
+  {
+   "concentradoId": "nutra-nuggets-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-nutra-nuggets-puppy/p"
+  },
+  {
+   "concentradoId": "diamond-naturals-skin-coat-salmon",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-natural-diamond-naturals-alimento-para-perro-diamond-adult-dog-skin-coat-salmon-patata-/p"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-natural-perro-taste-of-the-wild-pacific-stream-puppy-salmon-ahumado-/p"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-natural-perro-taste-of-the-wild-pacific-stream-salmon-ahumado-/p"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-sierra-mountain-cordero",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-natural-perro-taste-of-the-wild-sierra-mountain-cordero-/p"
+  },
+  {
+   "concentradoId": "purina-pro-plan-large-breed-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-proplan-puppy-large-breed/p"
   }
  ]
 }

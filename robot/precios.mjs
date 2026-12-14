@@ -27,8 +27,14 @@ for (const e of enlaces) {
     await dormir(2500 + Math.random() * 2500);
   }
   if (e.kg && variantes.length === 1) variantes[0].kg = e.kg; // tamaño fijado a mano (Homecenter)
+  const leidas = variantes;
   variantes = variantes.filter(v => v.kg > 0 && v.precio > 0 && (!t.ciudades || !v.ciudad || t.ciudades.includes(v.ciudad)));
-  if (!variantes.length && !error) error = 'No se encontraron precios con tamaño en kg';
+  // Control de calidad: un bulto más grande no puede costar menos que uno más pequeño de la misma página.
+  variantes.sort((a, b) => a.kg - b.kg);
+  const sospechosas = variantes.filter((v, i) => variantes.slice(0, i).some(w => w.kg < v.kg && w.precio > v.precio && (!w.ciudad || w.ciudad === v.ciudad)));
+  if (sospechosas.length) problemas.push({ ...e, error: 'Precios sospechosos descartados: ' + sospechosas.map(v => `${v.etiqueta} ${v.precio}`).join(', ') });
+  variantes = variantes.filter(v => !sospechosas.includes(v));
+  if (!variantes.length && !error) error = 'No se encontraron precios con tamaño en kg' + (leidas.length ? ` (leídas: ${leidas.map(v => `${v.etiqueta}=${v.precio}`).join(', ')})` : '');
   if (error) problemas.push({ ...e, error });
   for (const v of variantes) {
     const it = { concentradoId: e.concentradoId, tiendaId: e.tiendaId, url: e.url, kg: v.kg, ciudad: v.ciudad || null, etiqueta: v.etiqueta,

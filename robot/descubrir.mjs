@@ -11,8 +11,8 @@ const TIENDAS = {
   petizoos: ['https://www.homecenter.com.co'],
   ceba: ['https://www.ceba.com.co', 'https://ceba.com.co', 'https://www.tiendaceba.com'],
   movet: ['https://www.movet.co', 'https://movet.com.co', 'https://www.movet.com.co'],
-  dido: ['https://www.dido.com.co', 'https://dido.com.co', 'https://www.didomascotas.com'],
-  animals: ['https://www.animals.com.co', 'https://animals.com.co', 'https://www.animalscolombia.com'],
+  dido: ['https://www.didopet.com'],
+  animals: ['https://www.animalsveterinaria.com'],
 };
 const MARCAS = /(monge|royal[-_ ]?canin|hill'?s|science[-_ ]?diet|eukanuba|diamond|taste[-_ ]?of[-_ ]?the[-_ ]?wild|nutra[-_ ]?nuggets|agility|pro[-_ ]?plan)/i;
 const salida = { fecha: new Date().toISOString(), tiendas: {} };
