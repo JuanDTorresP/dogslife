@@ -273,6 +273,538 @@
    "concentradoId": "purina-pro-plan-large-breed-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-proplan-puppy-large-breed/p"
+  },
+  {
+   "concentradoId": "royal-canin-x-small-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-shn-xsmall-puppy-1-5-kl/p"
+  },
+  {
+   "concentradoId": "royal-canin-x-small-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-shn-xsmall-puppy-500-gr/p"
+  },
+  {
+   "concentradoId": "royal-canin-x-small-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/comida-para-perro-royal-canin-x-small-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-x-small-puppy",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-xsmall-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-x-small-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-shn-xsmall-adult-1-5-kl/p"
+  },
+  {
+   "concentradoId": "royal-canin-x-small-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-shn-xsmall-adult-3-kl/p"
+  },
+  {
+   "concentradoId": "royal-canin-x-small-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/copia-de-royal-canin-x-small-adulto-1-5-kg"
+  },
+  {
+   "concentradoId": "royal-canin-x-small-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-x-small-adult"
+  },
+  {
+   "concentradoId": "royal-canin-x-small-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-shn-x-small-adulto/p"
+  },
+  {
+   "concentradoId": "royal-canin-mini-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-mini-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-mini-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-mini-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-mini-puppy",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-mini-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-mini-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-shn-mini-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-mini-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-mini-adult/p"
+  },
+  {
+   "concentradoId": "royal-canin-mini-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-mini-adulto"
+  },
+  {
+   "concentradoId": "royal-canin-mini-adult",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-mini-adulto"
+  },
+  {
+   "concentradoId": "royal-canin-medium-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-medium-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-medium-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-canine-shn-medium-puppy-1-kg/p"
+  },
+  {
+   "concentradoId": "royal-canin-medium-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-medium-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-medium-puppy",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-medium-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-medium-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-shn-medium-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-medium-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-medium-adult/p"
+  },
+  {
+   "concentradoId": "royal-canin-medium-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-medium-adulto"
+  },
+  {
+   "concentradoId": "royal-canin-medium-adult",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-medium-adulto"
+  },
+  {
+   "concentradoId": "royal-canin-medium-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-size-health-nutrition-medium-adulto/p"
+  },
+  {
+   "concentradoId": "royal-canin-maxi-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-maxi-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-maxi-puppy",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-maxi-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-maxi-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-shn-maxi-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-maxi-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-maxi-adult/p"
+  },
+  {
+   "concentradoId": "royal-canin-maxi-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-maxi-adulto"
+  },
+  {
+   "concentradoId": "royal-canin-maxi-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-shn-maxi-adult/p"
+  },
+  {
+   "concentradoId": "royal-canin-giant-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-giant-adulto/p"
+  },
+  {
+   "concentradoId": "royal-canin-giant-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-giant-adult-15kg"
+  },
+  {
+   "concentradoId": "royal-canin-yorkshire-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-yorkshire-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-yorkshire-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-yorkshire-puppy-x-1-13-kg"
+  },
+  {
+   "concentradoId": "royal-canin-yorkshire-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-yorkshire-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-yorkshire-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-yorkshire-terrier/p"
+  },
+  {
+   "concentradoId": "royal-canin-yorkshire-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/copia-de-royal-canin-yorkshire-terrier-adulto"
+  },
+  {
+   "concentradoId": "royal-canin-yorkshire-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-yorkshire-adulto"
+  },
+  {
+   "concentradoId": "royal-canin-yorkshire-adult",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-yorkshire-terrier-adulto"
+  },
+  {
+   "concentradoId": "royal-canin-yorkshire-adult",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/311178/pc-comida-seca-royal-canin-yorkshire-adulto-113/311178/",
+   "kg": 1.13
+  },
+  {
+   "concentradoId": "royal-canin-yorkshire-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-yorkshire-terrier/p"
+  },
+  {
+   "concentradoId": "royal-canin-chihuahua-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-chihuahua-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-chihuahua-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-chihuahua-puppy-x-1-13-kg"
+  },
+  {
+   "concentradoId": "royal-canin-chihuahua-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-chihuahua-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-chihuahua-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-chihuahua-adult/p"
+  },
+  {
+   "concentradoId": "royal-canin-chihuahua-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-chihuahua-ad-x-1-13-kg"
+  },
+  {
+   "concentradoId": "royal-canin-chihuahua-adult",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/338789/pc-comida-seca-royal-canin-chihuahua-adulto-113/338789/",
+   "kg": 1.13
+  },
+  {
+   "concentradoId": "royal-canin-chihuahua-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-chihuahua-adulto/p"
+  },
+  {
+   "concentradoId": "royal-canin-shih-tzu-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-shih-tzu-puppy-x-1-5-kl/p"
+  },
+  {
+   "concentradoId": "royal-canin-shih-tzu-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-shih-tzu-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-shih-tzu-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-shih-tzu-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-shih-tzu-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-shih-tzu-adult/p"
+  },
+  {
+   "concentradoId": "royal-canin-shih-tzu-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-shih-tzu-adult-x-1-5-kl/p"
+  },
+  {
+   "concentradoId": "royal-canin-shih-tzu-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-shih-tzu-ad-x-1-13-kg"
+  },
+  {
+   "concentradoId": "royal-canin-shih-tzu-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-shih-tzu-adulto"
+  },
+  {
+   "concentradoId": "royal-canin-shih-tzu-adult",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-shih-tzu-adulto"
+  },
+  {
+   "concentradoId": "royal-canin-shih-tzu-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-shih-tzu-adulto/p"
+  },
+  {
+   "concentradoId": "royal-canin-poodle-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-poodle-puppy-x-3-kl/p"
+  },
+  {
+   "concentradoId": "royal-canin-poodle-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-poodle/p"
+  },
+  {
+   "concentradoId": "royal-canin-poodle-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-poodle-adulto-1-5-kl"
+  },
+  {
+   "concentradoId": "royal-canin-poodle-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-poodle/p"
+  },
+  {
+   "concentradoId": "royal-canin-schnauzer-mini-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-mini-schnauzer-puppy-x-1-13-kg"
+  },
+  {
+   "concentradoId": "royal-canin-schnauzer-mini-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-miniature-schnawzer/p"
+  },
+  {
+   "concentradoId": "royal-canin-schnauzer-mini-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-mini-schnauzer-adulto-4-5-kg"
+  },
+  {
+   "concentradoId": "royal-canin-french-bulldog-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-bulldog-frances-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-french-bulldog-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-bulldog-frances-puppy-10kg/p"
+  },
+  {
+   "concentradoId": "royal-canin-french-bulldog-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-bulldog-frances-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-french-bulldog-puppy",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-bulldog-frances-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-french-bulldog-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-french-bulldog-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-french-bulldog-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-bulldog-frances/p"
+  },
+  {
+   "concentradoId": "royal-canin-french-bulldog-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-bulldog-frances-x-9-kl/p"
+  },
+  {
+   "concentradoId": "royal-canin-french-bulldog-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-bulldog-frances-adulto-x-3-kg"
+  },
+  {
+   "concentradoId": "royal-canin-french-bulldog-adult",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-bulldog-frances"
+  },
+  {
+   "concentradoId": "royal-canin-french-bulldog-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-bulldog-frances-adulto/p"
+  },
+  {
+   "concentradoId": "royal-canin-pug-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-pug-puppy-x-1-13-kg"
+  },
+  {
+   "concentradoId": "royal-canin-pug-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-pug-adult/p"
+  },
+  {
+   "concentradoId": "royal-canin-pug-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-pug-adulto-3kg"
+  },
+  {
+   "concentradoId": "royal-canin-pug-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-pug-adulto/p"
+  },
+  {
+   "concentradoId": "royal-canin-dachshund-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-dachshund-puppy-x/p"
+  },
+  {
+   "concentradoId": "royal-canin-dachshund-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-dachshund-puppy-1-13kg"
+  },
+  {
+   "concentradoId": "royal-canin-dachshund-puppy",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-dachshund-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-dachshund-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-breed-health-nutrition-dachshund-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-dachshund-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-dachshund/p"
+  },
+  {
+   "concentradoId": "royal-canin-dachshund-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-dachshund-ad-x-1-5-kg"
+  },
+  {
+   "concentradoId": "royal-canin-dachshund-adult",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/royal-canin-dachshund"
+  },
+  {
+   "concentradoId": "royal-canin-dachshund-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-breed-health-nutrition-dachshund/p"
+  },
+  {
+   "concentradoId": "royal-canin-labrador-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-labrador-ad/p"
+  },
+  {
+   "concentradoId": "royal-canin-labrador-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/comida-para-perro-adulto-royal-canin-labrador-13-6-kg"
+  },
+  {
+   "concentradoId": "royal-canin-golden-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-golden-puppy"
+  },
+  {
+   "concentradoId": "royal-canin-golden-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-golden-retriver-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-golden-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-golden-retriever/p"
+  },
+  {
+   "concentradoId": "royal-canin-golden-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-golden-retriever-adulto-13-6-kg"
+  },
+  {
+   "concentradoId": "royal-canin-golden-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-bhn-golden-retriver-ad/p"
+  },
+  {
+   "concentradoId": "pro-plan-adulto-razas-medianas",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-proplan-adulto-raza-mediana/p"
+  },
+  {
+   "concentradoId": "pro-plan-adulto-razas-medianas",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/proplan-adulto-raza-mediana-x-17-5-kg/p"
+  },
+  {
+   "concentradoId": "pro-plan-adulto-razas-medianas",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/proplan-adulto-raza-mediana"
+  },
+  {
+   "concentradoId": "pro-plan-adulto-razas-medianas",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/pro-plan-adulto-razas-medianas-complete-con-optilife"
+  },
+  {
+   "concentradoId": "pro-plan-adulto-razas-medianas",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-perro-pro-plan-adultos-raza-mediana/p"
+  },
+  {
+   "concentradoId": "pro-plan-exigent-razas-pequenas",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-proplan-exigent-small-breed/p"
+  },
+  {
+   "concentradoId": "pro-plan-exigent-razas-pequenas",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/proplan-adulto-exigent-razas-pequenas"
+  },
+  {
+   "concentradoId": "pro-plan-exigent-razas-pequenas",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/purina-pro-plan-adulto-exigent-razas-pequenas-con-optienrich"
+  },
+  {
+   "concentradoId": "pro-plan-exigent-razas-pequenas",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-perro-pro-plan-exigent-small-breed/p"
+  },
+  {
+   "concentradoId": "pro-plan-active-mind-razas-pequenas",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-proplan-active-mind-small-breed/p"
+  },
+  {
+   "concentradoId": "pro-plan-active-mind-razas-pequenas",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/pro-plan-adulto-active-mind-raza-pequena"
+  },
+  {
+   "concentradoId": "pro-plan-active-mind-razas-pequenas",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-perro-pro-plan-active-mind-raza-pequena/p"
   }
  ]
 }

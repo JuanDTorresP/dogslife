@@ -1,10 +1,10 @@
 // Service worker: permite abrir la app sin señal y que cargue rápido.
 // Cambia VERSION cada vez que subas cambios para que los teléfonos tomen la nueva versión.
-const VERSION = 'v18';
+const VERSION = 'v19';
 const CACHE = 'perros-' + VERSION;
 const BASE = [
   './', './index.html', './manifest.webmanifest',
-  './styles.css', './app.js', './store.js', './firebase-config.js', './datos-iniciales.js', './datos-fabricantes.js', './racion.js', './razas.js',
+  './styles.css', './app.js', './store.js', './firebase-config.js', './datos-iniciales.js', './datos-fabricantes.js', './racion.js', './razas.js', './datos-catalogo-razas.js',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'
 ];
 
