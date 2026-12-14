@@ -1,7 +1,7 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=16';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=16';
-import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=16';
-import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=16';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=17';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=17';
+import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=17';
+import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=17';
 
 /* =========================================================
    Definiciones
