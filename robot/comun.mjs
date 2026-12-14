@@ -111,8 +111,10 @@ const LECTORES = {
     const i = t.indexOf('"references":['); if (i < 0) return null;
     let refs; try { refs = JSON.parse(arregloEn(t, i + 13)); } catch { return null; }
     return refs.map(r => {
-      const p = r.price || {}; const precio = p.final || p.sale;
-      const normal = Math.max(...['regular', 'base', 'original', 'list', 'normal', 'beforeDiscount', 'withoutDiscount'].map(k => Number(p[k]) || 0));
+      const p = r.price || {};
+      const vals = ['sale', 'final'].map(k => Number(p[k])).filter(n => n > 0);
+      const precio = Math.min(...vals);
+      const normal = Math.max(...vals, ...['regular', 'base', 'original', 'list', 'normal', 'beforeDiscount', 'withoutDiscount'].map(k => Number(p[k]) || 0));
       return { etiqueta: r.name, kg: Number(r.weight) || kgDe(r.name), precio, precioNormal: normal > precio ? normal : null, disponible: (r.stock ?? 1) > 0, crudo: p };
     });
   },

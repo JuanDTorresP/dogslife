@@ -11,7 +11,7 @@ let IDS = [];
 const ESPECIES = [['perro', 'Perro'], ['gato', 'Gato']];
 const TAMANOS = [['pequeno', 'Pequeño'], ['mediano', 'Mediano'], ['grande', 'Grande'], ['gigante', 'Gigante']];
 const TAMANO_RAZA = { Gigante: 'gigante', Toy: 'pequeno' };
-const PAGINAS = ['catalogo', 'tiendas', 'hogar'];
+const PAGINAS = ['catalogo', 'tiendas', 'hogar', 'precios'];
 const etiqueta = (lista, v) => (lista.find(([k]) => k === v) || [, ''])[1];
 const SECCIONES = ['dashboard', 'perfil', 'raza', 'crecimiento', 'salud', 'veterinario'];
 
@@ -114,7 +114,7 @@ const estado = {
   grafica: 'kg',
   hogar: null, hogarDatos: {}, miembros: [], sinHogar: false, errorHogar: null, invitado: false, invitaciones: [], creandoHogar: false,
   perfiles: {}, registros: {}, mascotasListas: false,
-  catalogo: [], tiendas: [], conteos: null, migrando: null,
+  catalogo: [], tiendas: [], conteos: null, migrando: null, precios: null, preciosTodos: false,
   subs: [], subsRegs: {},
 };
 let store = null;
@@ -544,6 +544,7 @@ function renderSidebar() {
       ${estado.hogar ? `<div class="nav-sep"></div>
       <a href="#resumen"${estado.resumen ? ' aria-current="page"' : ''}>${ico('dos')}<span>${esc(nombresTodos())}</span></a>
       <a href="#hogar"${pag('hogar')}>${ico('casa')}<span>Hogar</span></a>
+      <a href="#precios"${pag('precios')}>${ico('tienda')}<span>Precios</span></a>
       ${esAdmin() ? `<a href="#catalogo"${pag('catalogo')}>${ico('libro')}<span>Catálogo</span></a>
       <a href="#tiendas"${pag('tiendas')}>${ico('tienda')}<span>Tiendas</span></a>` : ''}` : ''}
     </nav>
@@ -599,6 +600,7 @@ function render() {
   if (estado.pagina === 'catalogo') { main.innerHTML = vistaCatalogo(); return; }
   if (estado.pagina === 'tiendas') { main.innerHTML = vistaTiendas(); return; }
   if (estado.pagina === 'hogar') { main.innerHTML = vistaHogar(); return; }
+  if (estado.pagina === 'precios') { main.innerHTML = vistaPrecios(); return; }
   if (!IDS.length) {
     main.innerHTML = `<section class="card login">${PERRO_LINEA}<h1>Sin mascotas</h1><p>Este hogar todavía no tiene mascotas.</p>
       <button class="btn btn-primario" data-accion="nueva-mascota">${ico('mas')}Agregar mascota</button></section>`;
@@ -995,7 +997,7 @@ function vistaPerfil(id) {
       ${filas ? `<dl class="datos">${filas}</dl>` : `<p class="vacio">Aún no hay datos. Toca “Editar perfil” para agregar raza, fechas, alimento y veterinario.</p>`}
       ${p.notas ? `<div class="notas">${esc(p.notas)}</div>` : ''}</section>`;
   }
-  return `${cabeza}<div class="perfil">${fotoCardHTML(id)}${cuerpo}</div>${estado.editando ? '' : racionHTML(id)}`;
+  return `${cabeza}<div class="perfil">${fotoCardHTML(id)}${cuerpo}</div>${estado.editando ? '' : racionHTML(id) + comprarHTML(id)}`;
 }
 
 /* =========================================================
@@ -1466,6 +1468,76 @@ async function cargarFabricantes() {
 }
 
 /* =========================================================
+   Precios de las tiendas (los publica el robot diario en precios/precios.json)
+   ========================================================= */
+async function cargarPrecios() {
+  try {
+    const r = await fetch(`precios/precios.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (r.ok) { estado.precios = await r.json(); render(); }
+  } catch { /* sin señal: se intenta de nuevo al volver a abrir */ }
+}
+const nombreTienda = tid => estado.tiendas.find(t => t.id === tid)?.nombre || tid;
+const diasDesde = f => Math.round((hoy() - aFecha(f)) / 86400000);
+// Ofertas de un concentrado, de la más barata a la más cara por kg (las agotadas al final).
+function ofertasDe(cid) {
+  return (estado.precios?.items || []).filter(i => i.concentradoId === cid)
+    .sort((a, b) => (a.disponible === false) - (b.disponible === false) || a.porKg - b.porKg);
+}
+const presentacion = kgv => kgv >= 1 ? `${num(kgv)} kg` : `${num(kgv * 1000, 0)} g`;
+function filaOferta(o, mejor) {
+  const viejo = diasDesde(o.fecha) > 3;
+  return `<tr class="${o.disponible === false ? 'apagada' : ''}">
+    <td><strong>${esc(nombreTienda(o.tiendaId))}</strong>${o.ciudad ? `<br><small>${esc(o.ciudad)}</small>` : ''}
+      ${o === mejor ? '<br><span class="chip bien">Mejor precio</span>' : ''}${o.promo ? `<br><span class="chip aviso">Promo −${o.descuento} %</span>` : ''}
+      ${o.disponible === false ? '<br><span class="chip neutro">Agotado</span>' : ''}${viejo ? `<br><span class="chip neutro">Precio del ${fechaCorta(o.fecha)}</span>` : ''}</td>
+    <td>${presentacion(o.kg)}</td>
+    <td>${cop(o.precio)}${o.promo ? `<br><small class="tachado">${cop(o.precioNormal)}</small>` : ''}</td>
+    <td>${cop(o.porKg)}</td>
+    <td class="solo-ancho">${/^https:\/\//.test(o.url) ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">Ver</a>` : ''}</td></tr>`;
+}
+function tablaOfertas(ofs, max = 99) {
+  const mejor = ofs.find(o => o.disponible !== false);
+  return `<div class="tabla-envoltura"><table class="tabla tabla-precios"><thead><tr><th>Tienda</th><th>Bulto</th><th>Precio</th><th>Por kg</th><th class="solo-ancho"></th></tr></thead>
+    <tbody>${ofs.slice(0, max).map(o => filaOferta(o, mejor)).join('')}</tbody></table></div>`;
+}
+const notaPrecios = () => estado.precios ? `<p class="ayuda">Precios en línea revisados por el robot el ${fechaCorta(estado.precios.fecha)} en ${[...new Set(estado.precios.items.map(i => nombreTienda(i.tiendaId)))].join(', ')}. “Promo” es cuando la tienda muestra un precio normal más alto. El envío no está incluido. Confirma el precio en la tienda antes de comprar.</p>` : '';
+// Tarjeta "Dónde comprar" en el perfil de la mascota
+function comprarHTML(id) {
+  const c = concentradoDe(id); if (!c) return '';
+  const ofs = ofertasDe(c.id), mejor = ofs.find(o => o.disponible !== false);
+  const g = racionDe(id).principal?.gramos;
+  let cuerpo;
+  if (!estado.precios) cuerpo = '<p class="vacio">Cargando precios…</p>';
+  else if (!ofs.length) cuerpo = `<p class="vacio">Ninguna de las tiendas que revisa el robot vende ${esc(nombreConc(c))} en línea, o todavía no está en su lista. Si sabes dónde lo compras, dímelo y lo agrego.</p>`;
+  else cuerpo = `${mejor ? `<div class="racion-total"><span class="racion-g">${cop(mejor.porKg)}</span><span>por kg en ${esc(nombreTienda(mejor.tiendaId))}: bulto de ${presentacion(mejor.kg)} a ${cop(mejor.precio)}</span></div>
+      ${g ? `<p class="ayuda">Con su ración de hoy (${gramosTxt(g)} g al día) ese bulto le dura unos ${num(mejor.kg * 1000 / g, 0)} días, y su comida cuesta unos ${cop(mejor.porKg * g * 30 / 1000)} al mes.</p>` : ''}` : '<p class="vacio">Está agotado en todas las tiendas revisadas.</p>'}
+    ${tablaOfertas(ofs, 6)}${ofs.length > 6 ? `<p><a class="enlace" href="#precios">Ver las ${ofs.length} opciones ${ico('flecha')}</a></p>` : ''}${notaPrecios()}`;
+  return `<section class="card racion"><div class="card-cabeza"><h2 class="card-titulo">${ico('tienda')}Dónde comprar</h2>
+    <a class="enlace" href="#precios">Todos los precios ${ico('flecha')}</a></div>${cuerpo}</section>`;
+}
+// Página "Precios": promociones del día y, por concentrado, las tiendas de la más barata a la más cara por kg.
+function vistaPrecios() {
+  const cab = `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">Precios de concentrados</h1>
+    <p class="seccion-sub">Dónde está más barato hoy, por kg, y qué promociones hay.</p></div></div>`;
+  if (!estado.precios) return cab + '<section class="card"><p class="vacio">Cargando precios…</p></section>';
+  const usados = new Set(IDS.map(id => estado.perfiles[id]?.concentradoId).filter(Boolean));
+  const conPrecio = estado.catalogo.filter(c => ofertasDe(c.id).length);
+  const lista = (estado.preciosTodos ? conPrecio : conPrecio.filter(c => usados.has(c.id))).sort((a, b) => nombreConc(a).localeCompare(nombreConc(b), 'es'));
+  const promos = (estado.precios.items || []).filter(i => i.promo && i.disponible !== false && (estado.preciosTodos || usados.has(i.concentradoId)));
+  const sinPrecio = [...usados].map(cid => estado.catalogo.find(c => c.id === cid)).filter(c => c && !ofertasDe(c.id).length);
+  return `${cab}
+    <div class="botones" style="margin-bottom:14px"><button class="btn ${estado.preciosTodos ? 'btn-sec' : 'btn-primario'} btn-mini" data-accion="precios-mios">Lo que comen mis mascotas</button>
+      <button class="btn ${estado.preciosTodos ? 'btn-primario' : 'btn-sec'} btn-mini" data-accion="precios-todos">Todo el catálogo (${conPrecio.length})</button></div>
+    <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('campana')}Promociones de hoy</h2></div>
+      ${promos.length ? `<ul class="lista-simple">${promos.sort((a, b) => b.descuento - a.descuento).map(o => `<li>${ico('tienda')}<span><strong>−${o.descuento} %</strong> ${esc(nombreConc(estado.catalogo.find(c => c.id === o.concentradoId)))} ${presentacion(o.kg)} en ${esc(nombreTienda(o.tiendaId))}: ${cop(o.precio)} <small class="tachado">${cop(o.precioNormal)}</small></span></li>`).join('')}</ul>`
+        : '<p class="vacio">Hoy no hay promociones en estos concentrados.</p>'}</section>
+    ${sinPrecio.map(c => `<section class="card"><h2 class="card-titulo">${esc(nombreConc(c))}</h2><p class="vacio">Ninguna de las tiendas revisadas lo vende en línea, o todavía no está en la lista del robot.</p></section>`).join('')}
+    ${lista.map(c => `<section class="card"><h2 class="card-titulo">${esc(nombreConc(c))}</h2>${tablaOfertas(ofertasDe(c.id))}</section>`).join('')}
+    ${!lista.length && !sinPrecio.length ? '<section class="card"><p class="vacio">Elige el concentrado de cada mascota en su perfil para ver aquí sus precios, o toca “Todo el catálogo”.</p></section>' : ''}
+    ${notaPrecios()}`;
+}
+
+/* =========================================================
    Tiendas (administradores)
    ========================================================= */
 const CIUDADES = ['Bogotá', 'Medellín'];
@@ -1628,6 +1700,7 @@ function suscribir() {
   s.push(store.observarMiembros(m => { estado.miembros = m; render(); }, errorDatos));
   s.push(store.observarCatalogo(c => { estado.catalogo = c; render(); }, errorDatos));
   s.push(store.observarTiendas(t => { estado.tiendas = t; render(); }, errorDatos));
+  cargarPrecios();
   if (esAdmin()) s.push(store.observarInvitaciones(i => { estado.invitaciones = i; render(); }, errorDatos));
   s.push(store.observarMascotas(lista => {
     estado.perfiles = Object.fromEntries(lista.map(({ id, ...p }) => [id, p]));
@@ -1770,6 +1843,8 @@ document.addEventListener('click', async e => {
       break;
     }
     case 'nuevo-conc': abrirConcentrado(); break;
+    case 'precios-todos': estado.preciosTodos = true; render(); break;
+    case 'precios-mios': estado.preciosTodos = false; render(); break;
     case 'cargar-fabricantes': await cargarFabricantes(); break;
     case 'editar-conc': abrirConcentrado(estado.catalogo.find(c => c.id === b.dataset.cid)); break;
     case 'nueva-tienda': abrirTienda(); break;

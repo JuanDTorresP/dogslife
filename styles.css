@@ -509,3 +509,6 @@ fieldset.campo textarea, fieldset.campo select, fieldset.campo input[type=text] 
 .racion-tabla { margin: 12px 0; }
 .racion-tabla .tabla th, .racion-tabla .tabla td { text-align: center; padding: 6px 8px; white-space: nowrap; }
 .racion-tabla .actual { background: color-mix(in srgb, var(--verde-700) 14%, transparent); font-weight: 700; }
+.tachado { text-decoration: line-through; color: var(--suave); }
+.tabla-precios td, .tabla-precios th { vertical-align: top; }
+.tabla-precios .chip { margin-left: 0; margin-top: 3px; }

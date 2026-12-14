@@ -4,7 +4,7 @@ on:
     - cron: '0 11 * * *'   # 6:00 a. m. en Bogotá
   workflow_dispatch:
   push:
-    branches: [robot-precios]
+    branches: [main, robot-precios]
     paths: ['robot/precios.mjs', 'robot/comun.mjs', 'precios/enlaces.json']
 permissions:
   contents: write
