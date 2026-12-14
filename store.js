@@ -6,13 +6,14 @@
 //   hogares/{hogar}/miembros/{correo}                → quién pertenece al hogar
 //   hogares/{hogar}/mascotas/{mascota}               → ficha de cada mascota
 //   hogares/{hogar}/mascotas/{mascota}/registros/{id}→ vacunas, desparasitaciones, mediciones y visitas
+//   invitaciones/{correo}                            → personas invitadas a crear su propio hogar
 //   catalogo/{concentrado}                           → concentrados (común a todos los hogares)
 //   tiendas/{tienda}                                 → tiendas (común a todos los hogares)
 //
 // La estructura anterior (perros/klaus, perros/limon) solo se LEE para copiarla.
 // Esta versión nunca escribe ni borra nada en perros/.
 
-import { firebaseConfig, correosPermitidos } from './firebase-config.js?v=14';
+import { firebaseConfig, correosPermitidos } from './firebase-config.js?v=15';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
 export const PERROS_ANTERIORES = ['klaus', 'limon'];
@@ -31,7 +32,7 @@ export function evaluarSesion(u) {
   if (!email) motivo = 'sin-correo';
   else if (!conGoogle) motivo = 'proveedor';
   else if (u.emailVerified !== true) motivo = 'no-verificado';
-  return { nombre: u.displayName || email, email, valida: motivo === null, motivo,
+  return { nombre: u.displayName || email, email, uid: u.uid, valida: motivo === null, motivo,
     adminApp: administradores().includes(email) };
 }
 
@@ -92,6 +93,32 @@ export async function crearStore() {
       return hogar;
     },
     usarHogar(id) { hogar = id; },
+
+    /** ¿Un administrador invitó a este correo a crear su propio hogar? */
+    async tengoInvitacion(email) {
+      try { return (await fs.getDoc(fs.doc(db, 'invitaciones', email))).exists(); }
+      catch { return false; }
+    },
+    /**
+     * La persona invitada crea su propio hogar vacío. El identificador del hogar es su
+     * identificador de Google en Firebase, así nunca puede tocar un hogar ajeno.
+     */
+    async crearHogarPropio({ nombre, email, uid }) {
+      const b = fs.writeBatch(db);
+      b.set(fs.doc(db, 'hogares', uid), { nombre, dueno: email, creado: fs.serverTimestamp() });
+      b.set(fs.doc(db, 'hogares', uid, 'miembros', email), { rol: 'administrador', agregado: fs.serverTimestamp() });
+      b.set(fs.doc(db, 'usuarios', email), { hogar: uid, creado: fs.serverTimestamp() });
+      await b.commit();
+      hogar = uid;
+      return uid;
+    },
+    // Invitaciones (solo administradores de la app)
+    observarInvitaciones(cb, err) {
+      return fs.onSnapshot(fs.collection(db, 'invitaciones'),
+        s => cb(s.docs.map(d => ({ correo: d.id, ...d.data() }))), err);
+    },
+    invitar: (correo, por) => fs.setDoc(fs.doc(db, 'invitaciones', correo), { invitadoPor: por, creado: fs.serverTimestamp() }),
+    quitarInvitacion: correo => fs.deleteDoc(fs.doc(db, 'invitaciones', correo)),
 
     observarHogar(cb, err) {
       return fs.onSnapshot(fs.doc(db, 'hogares', hogar), s => cb(s.exists() ? s.data() : {}), err);

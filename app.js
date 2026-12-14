@@ -1,7 +1,7 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=14';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=14';
-import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=14';
-import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=14';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=15';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=15';
+import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=15';
+import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=15';
 
 /* =========================================================
    Definiciones
@@ -112,7 +112,7 @@ const estado = {
   perro: null, seccion: 'dashboard', resumen: false, pagina: null,
   editando: false, editarAlLlegar: false, cargando: true, usuario: null,
   grafica: 'kg',
-  hogar: null, hogarDatos: {}, miembros: [], sinHogar: false, errorHogar: null,
+  hogar: null, hogarDatos: {}, miembros: [], sinHogar: false, errorHogar: null, invitado: false, invitaciones: [], creandoHogar: false,
   perfiles: {}, registros: {}, mascotasListas: false,
   catalogo: [], tiendas: [], conteos: null, migrando: null,
   subs: [], subsRegs: {},
@@ -581,19 +581,19 @@ function render() {
   const u = estado.usuario;
   if (!u) {
     main.innerHTML = `<section class="card login">${PERRO_LINEA}<h1>DOGS LIFE</h1>
-        <p>Entra con la cuenta de Google de la familia para ver y cuidar a tus mascotas.</p>
+        <p>Entra con tu cuenta de Google para ver y cuidar a tus mascotas. Si te invitaron, aquí mismo creas tu hogar.</p>
         <button class="btn btn-primario" data-accion="entrar">Entrar con Google</button></section>`;
     return;
   }
-  if (!u.valida || estado.errorHogar || (estado.sinHogar && !u.adminApp)) {
+  if (!u.valida || estado.errorHogar || (estado.sinHogar && !u.adminApp && !estado.invitado)) {
     const txt = estado.errorHogar ? estado.errorHogar
       : MOTIVOS[u.motivo] ? MOTIVOS[u.motivo](esc(u.email))
-      : `La cuenta ${esc(u.email)} no pertenece a ningún hogar.`;
+      : `La cuenta ${esc(u.email)} todavía no tiene acceso. DOGS LIFE funciona solo con invitación: pide a quien te recomendó la app que agregue este correo y vuelve a entrar.`;
     main.innerHTML = `<section class="card login">${PERRO_LINEA}<h1>Sin acceso</h1><p>${txt}</p>
         <button class="btn btn-sec" data-accion="salir">Entrar con otra cuenta</button></section>`;
     return;
   }
-  if (estado.sinHogar) { main.innerHTML = vistaPreparar(); return; }
+  if (estado.sinHogar) { main.innerHTML = u.adminApp ? vistaPreparar() : vistaCrearHogar(); return; }
   if (!estado.mascotasListas) { main.innerHTML = '<p class="cargando">Cargando…</p>'; return; }
 
   if (estado.pagina === 'catalogo') { main.innerHTML = vistaCatalogo(); return; }
@@ -1276,11 +1276,59 @@ function vistaPreparar() {
 }
 
 /* =========================================================
+   Crear el hogar propio (personas invitadas)
+   ========================================================= */
+function vistaCrearHogar() {
+  const u = estado.usuario;
+  return `<section class="card login">${PERRO_LINEA}<h1>Bienvenido a DOGS LIFE</h1>
+      <p>Te invitaron con el correo <strong>${esc(u.email)}</strong>. Crea tu hogar para registrar a tus mascotas.
+        Solo tú verás su información.</p>
+      <form id="form-crear-hogar" class="form-grid" style="margin-top:12px;text-align:left">
+        <div class="campo campo-ancho"><label for="h-propio">Nombre de tu hogar</label>
+          <input id="h-propio" name="nombre" type="text" required maxlength="60" placeholder="Por ejemplo, tu apellido o el nombre de tu perro"></div>
+        <div class="acciones campo-ancho"><button type="submit" class="btn btn-primario"${estado.creandoHogar ? ' disabled' : ''}>Crear mi hogar</button></div>
+      </form>
+      <button class="btn btn-claro btn-mini" data-accion="salir">Entrar con otra cuenta</button></section>`;
+}
+async function crearHogarPropio(nombre) {
+  const u = estado.usuario;
+  estado.creandoHogar = true; render();
+  try {
+    const h = await store.crearHogarPropio({ nombre, email: u.email, uid: u.uid });
+    estado.sinHogar = false; estado.invitado = false; estado.hogar = h;
+    suscribir();
+    toast('Hogar creado. Ahora agrega tu primera mascota.');
+  } catch (e) { errorAccion(e); }
+  finally { estado.creandoHogar = false; render(); }
+}
+
+/* =========================================================
+   Invitaciones (administradores de la app)
+   ========================================================= */
+const correoValido = c => /^[^@\s/]+@[^@\s/]+\.[^@\s/]+$/.test(c);
+function tarjetaInvitaciones() {
+  const lista = [...estado.invitaciones].sort((a, b) => a.correo.localeCompare(b.correo));
+  return `<section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('mas')}Invitar a otra persona</h2></div>
+      <p class="ayuda">La persona invitada entra con su cuenta de Google y crea su propio hogar, vacío. No ve a ${esc(nombresTodos())} ni nada de este hogar, y tú tampoco ves sus mascotas.</p>
+      <form id="form-invitar" class="form-grid" style="margin-top:10px">
+        <div class="campo campo-ancho"><label for="inv-correo">Correo de Gmail de la persona</label>
+          <input id="inv-correo" name="correo" type="email" required maxlength="120" placeholder="nombre@gmail.com" autocomplete="off"></div>
+        <div class="acciones campo-ancho"><button type="submit" class="btn btn-primario">Invitar</button></div>
+      </form>
+      ${lista.length ? `<ul class="lista-simple" style="margin-top:12px">${lista.map(i => `<li>${ico('huella')}<span>${esc(i.correo)}</span>
+          <span class="cuando"><button class="btn btn-claro btn-mini" data-accion="quitar-invitacion" data-correo="${esc(i.correo)}">Quitar</button></span></li>`).join('')}</ul>
+        <p class="ayuda">Quitar una invitación impide que esa persona cree un hogar nuevo. Si ya lo creó, lo conserva.</p>`
+        : '<p class="vacio">Todavía no has invitado a nadie.</p>'}
+      <p class="ayuda">Después de invitarla, envíale el enlace: <strong>${esc(location.origin + location.pathname)}</strong></p>
+    </section>`;
+}
+
+/* =========================================================
    Hogar: miembros y comprobación de la copia
    ========================================================= */
 const NOMBRES_TIPO = { vacuna: 'Vacunas', desparasitacion: 'Desparasitaciones', peso: 'Mediciones', cita: 'Visitas' };
 function vistaHogar() {
-  const h = estado.hogarDatos, c = estado.conteos;
+  const h = estado.hogarDatos, c = estado.conteos, principal = estado.hogar === 'principal';
   const tabla = c ? `<div class="tabla-envoltura"><table class="tabla">
       <thead><tr><th>Registros</th><th>Anterior</th><th>Nueva</th><th></th></tr></thead>
       <tbody>${Object.entries(c).flatMap(([id, x]) => {
@@ -1295,19 +1343,20 @@ function vistaHogar() {
       ${Object.values(c).some(x => x.faltan) ? `<p class="ayuda">Hay registros de la versión anterior que aún no están en la nueva. Puedes copiarlos de nuevo.</p>` : ''}`
     : `<p class="vacio">Toca “Comparar” para contar los registros de la versión anterior y de la nueva.</p>`;
   return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">${esc(h.nombre || 'Hogar')}</h1>
-      <p class="seccion-sub">Miembros del hogar y comprobación de la copia de datos.</p></div>
-      <div class="botones">${esAdmin() ? `<button class="btn btn-sec" data-accion="renombrar-hogar">${ico('lapiz')}Cambiar nombre</button>` : ''}
+      <p class="seccion-sub">${principal ? 'Miembros del hogar y comprobación de la copia de datos.' : 'Miembros del hogar y respaldo de tus datos.'}</p></div>
+      <div class="botones"><button class="btn btn-sec" data-accion="renombrar-hogar">${ico('lapiz')}Cambiar nombre</button>
       <button class="btn btn-sec" data-accion="exportar">${ico('descarga')}Descargar respaldo</button></div></div>
     <div class="raza-grid">
       <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('dos')}Miembros</h2></div>
         <ul class="lista-simple">${estado.miembros.map(m => `<li>${ico('huella')}<span>${esc(m.correo)}</span><span class="cuando">${esc(m.rol || '')}</span></li>`).join('')}</ul>
-        <p class="ayuda">Por ahora solo los administradores de la app pueden agregar miembros.</p></section>
-      <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('check')}Copia desde la versión anterior</h2>
+        <p class="ayuda">Por ahora solo los administradores de la app pueden agregar miembros a un hogar.</p></section>
+      ${esAdmin() ? tarjetaInvitaciones() : ''}
+      ${principal ? `<section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('check')}Copia desde la versión anterior</h2>
           <button class="btn btn-sec btn-mini" data-accion="conteos">Comparar</button></div>
         ${tabla}
         ${esAdmin() ? `<p class="ayuda" style="margin-top:10px">Copiar de nuevo trae lo que se haya registrado en la versión anterior desde la última copia. Ojo: las fichas de Klaus y Limón vuelven a quedar como estaban en la versión anterior.</p>
           <div class="botones"><button class="btn btn-sec btn-mini" data-accion="recopiar">Copiar de nuevo desde la versión anterior</button></div>` : ''}
-      </section>
+      </section>` : ''}
     </div>`;
 }
 
@@ -1579,6 +1628,7 @@ function suscribir() {
   s.push(store.observarMiembros(m => { estado.miembros = m; render(); }, errorDatos));
   s.push(store.observarCatalogo(c => { estado.catalogo = c; render(); }, errorDatos));
   s.push(store.observarTiendas(t => { estado.tiendas = t; render(); }, errorDatos));
+  if (esAdmin()) s.push(store.observarInvitaciones(i => { estado.invitaciones = i; render(); }, errorDatos));
   s.push(store.observarMascotas(lista => {
     estado.perfiles = Object.fromEntries(lista.map(({ id, ...p }) => [id, p]));
     IDS = lista.map(m => m.id).sort((a, b) => nombreDe(a).localeCompare(nombreDe(b), 'es'));
@@ -1600,11 +1650,14 @@ function desuscribir() {
 }
 
 async function entrarAlHogar(u) {
-  estado.errorHogar = null; estado.sinHogar = false; estado.hogar = null;
+  estado.errorHogar = null; estado.sinHogar = false; estado.hogar = null; estado.invitado = false;
   try {
     const h = await store.buscarHogar(u.email);
     if (h) { estado.hogar = h; suscribir(); }
-    else estado.sinHogar = true;
+    else {
+      estado.sinHogar = true;
+      if (!u.adminApp) estado.invitado = await store.tengoInvitacion(u.email);
+    }
   } catch (e) {
     console.error(e);
     estado.errorHogar = e?.code === 'permission-denied'
@@ -1708,6 +1761,13 @@ document.addEventListener('click', async e => {
           <button type="submit" class="btn btn-primario">Guardar</button></div></form>`;
       $('#dlg').showModal(); $('#h-renombre').select();
       break;
+    case 'quitar-invitacion': {
+      const c = b.dataset.correo;
+      if (confirm(`¿Quitar la invitación de ${c}?`)) {
+        try { await store.quitarInvitacion(c); toast('Invitación quitada'); } catch (err) { errorAccion(err); }
+      }
+      break;
+    }
     case 'nuevo-conc': abrirConcentrado(); break;
     case 'cargar-fabricantes': await cargarFabricantes(); break;
     case 'editar-conc': abrirConcentrado(estado.catalogo.find(c => c.id === b.dataset.cid)); break;
@@ -1759,6 +1819,19 @@ document.addEventListener('submit', async e => {
     const nombre = String(new FormData(e.target).get('nombre') || '').trim();
     if (!nombre) return;
     try { await store.guardarHogar({ nombre }); $('#dlg').close(); toast('Nombre guardado'); } catch (err) { errorAccion(err); }
+  }
+  else if (e.target.id === 'form-crear-hogar') {
+    e.preventDefault();
+    const nombre = String(new FormData(e.target).get('nombre') || '').trim();
+    if (nombre && !estado.creandoHogar) await crearHogarPropio(nombre);
+  }
+  else if (e.target.id === 'form-invitar') {
+    e.preventDefault();
+    const correo = String(new FormData(e.target).get('correo') || '').trim().toLowerCase();
+    if (!correoValido(correo)) { toast('Escribe un correo válido'); return; }
+    if (administradores().includes(correo) || estado.miembros.some(m => m.correo === correo)) { toast('Ese correo ya tiene acceso a este hogar'); return; }
+    if (estado.invitaciones.some(i => i.correo === correo)) { toast('Ese correo ya está invitado'); return; }
+    try { await store.invitar(correo, estado.usuario.email); e.target.reset(); toast(`Invitación lista para ${correo}`); } catch (err) { errorAccion(err); }
   }
   else if (e.target.id === 'form-preparar') {
     e.preventDefault();
@@ -1826,7 +1899,7 @@ $('#btn-instalar').addEventListener('click', async () => {
     estado.perfiles = {}; estado.registros = {}; IDS = []; estado.mascotasListas = false; estado.conteos = null;
     if ($('#dlg').open) $('#dlg').close();
     if (u?.valida) await entrarAlHogar(u);
-    else { estado.hogar = null; estado.sinHogar = false; estado.errorHogar = null; }
+    else { estado.hogar = null; estado.sinHogar = false; estado.errorHogar = null; estado.invitado = false; }
     estado.cargando = false;
     render();
   });
