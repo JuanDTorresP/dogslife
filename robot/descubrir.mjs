@@ -7,14 +7,14 @@ import { traer, reglasRobots, permitido, leerPrecio, dormir } from './comun.mjs'
 const TIENDAS = {
   laika: ['https://laika.com.co'],
   puppis: ['https://www.puppis.com.co'],
-  agrocampo: ['https://www.agrocampo.com.co'],
   petizoos: ['https://www.homecenter.com.co'],
   ceba: ['https://www.ceba.com.co', 'https://ceba.com.co', 'https://www.tiendaceba.com'],
-  movet: ['https://www.movet.co', 'https://movet.com.co', 'https://www.movet.com.co'],
-  dido: ['https://www.didopet.com'],
   animals: ['https://www.animalsveterinaria.com'],
 };
-const MARCAS = /(monge|royal[-_ ]?canin|hill'?s|science[-_ ]?diet|eukanuba|diamond|taste[-_ ]?of[-_ ]?the[-_ ]?wild|nutra[-_ ]?nuggets|agility|pro[-_ ]?plan)/i;
+// Concentrados secos para perro de raza pequeña o toy (no gato, no húmedos, no snacks).
+const PEQUENOS = /(mini|small|peque|toy|x[-_ ]?small|yorkshire|yorki|chihuahua|poodle|shih|minis)/i;
+const NO = /(gato|cat[-_]|felin|kitten|lata|sobre|pouch|humed|wet|snack|galleta|premio|treat|arena|juguete|cama|collar|pate|pat[eé]|mousse|stew|loaf)/i;
+const MARCAS = { test: u => PEQUENOS.test(u) && !NO.test(u) && /(perro|dog|canin|adult|puppy|cachorro|alimento|concentrado|royal|pro[-_ ]?plan|hill|monge|taste|equilibrio|chunky|agility|diamond|eukanuba|brit|farmina|n[-_]?d|nulo|acana|orijen|nutra|vet|br[-_]for|max|dog[-_]?chow|pedigree|oh[-_]?maigad|natural)/i.test(u) };
 const salida = { fecha: new Date().toISOString(), tiendas: {} };
 
 async function sitemapUrls(base, sitemaps, reglas, log) {
@@ -50,7 +50,7 @@ for (const [id, bases] of Object.entries(TIENDAS)) {
   t.log.push(`robots.txt ${rb.status}; sitemaps: ${sitemaps.join(', ') || 'ninguno'}`);
   try { t.productos = await sitemapUrls(t.base, sitemaps, reglas, t.log); } catch (e) { t.log.push('error ' + e.message); }
   // Prueba de lectura de precio en las primeras páginas de Monge y Royal Canin
-  const prueba = [...t.productos.filter(u => /monge/i.test(u)).slice(0, 3), ...t.productos.filter(u => /royal/i.test(u)).slice(0, 2)];
+  const prueba = [];
   for (const u of prueba) {
     const r = await traer(u); await dormir(1500);
     t.muestras.push({ url: u, status: r.status, ...(r.ok ? leerPrecio(r.texto) : {}) });
@@ -58,8 +58,5 @@ for (const [id, bases] of Object.entries(TIENDAS)) {
   console.log(id, t.base, t.productos.length, 'productos');
 }
 
-// Mercado Libre: API oficial pública (si responde sin credenciales).
-const ml = await traer('https://api.mercadolibre.com/sites/MCO/search?q=' + encodeURIComponent('monge maxi puppy 15 kg') + '&limit=5');
-salida.mercadolibre = { status: ml.status, muestra: ml.texto.slice(0, 1500) };
 
 fs.writeFileSync('robot/descubrimiento.json', JSON.stringify(salida, null, 1));
