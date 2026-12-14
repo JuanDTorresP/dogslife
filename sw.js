@@ -1,11 +1,11 @@
 // Service worker: permite abrir la app sin señal y que cargue rápido.
 // Cambia VERSION cada vez que subas cambios para que los teléfonos tomen la nueva versión.
-const VERSION = 'v17';
+const VERSION = 'v18';
 const CACHE = 'perros-' + VERSION;
 const BASE = [
   './', './index.html', './manifest.webmanifest',
   './styles.css', './app.js', './store.js', './firebase-config.js', './datos-iniciales.js', './datos-fabricantes.js', './racion.js',
-  './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'
+  './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'
 ];
 
 self.addEventListener('install', e => {
