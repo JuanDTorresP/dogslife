@@ -503,3 +503,6 @@ fieldset.campo legend { font-size: .8125rem; font-weight: 600; color: var(--suav
 .racion-metodos .ayuda { margin-top: 4px; overflow-wrap: anywhere; }
 fieldset.campo textarea, fieldset.campo select, fieldset.campo input[type=text] { width: 100%; margin-top: 6px; }
 @media (prefers-color-scheme: dark) { .racion-g { color: var(--verde-700); } }
+.racion-aviso { display: block; margin: 6px 0; padding: 6px 10px; border-radius: 10px; font-size: .8125rem; font-weight: 600;
+  background: color-mix(in srgb, var(--dorado) 22%, transparent); color: #8A5F10; }
+@media (prefers-color-scheme: dark) { .racion-aviso { color: var(--dorado); } }

@@ -1,7 +1,7 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=12';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=12';
-import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=12';
-import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto } from './racion.js?v=12';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=13';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=13';
+import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=13';
+import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto } from './racion.js?v=13';
 
 /* =========================================================
    Definiciones
@@ -814,7 +814,7 @@ function nutricionHTML(id) {
         ${c ? `<div class="kpi-nota">${[tiene(c.proteina) ? `Proteína ${num(c.proteina)} %` : '', tiene(c.grasa) ? `Grasa ${num(c.grasa)} %` : '', c.etapa].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
         <div class="nutri-label">Ración sugerida</div>
         <div class="nutri-valor">${r.principal ? `${gramosTxt(r.principal.gramos)} g/día` : '—'}</div>
-        <div class="kpi-nota">${r.principal ? esc(r.principal.corto) : esc(r.falta || 'Faltan datos para calcularla.')}
+        <div class="kpi-nota">${r.principal ? esc(r.principal.corto) : esc(r.falta || 'Faltan datos para calcularla.')}${r.otroTamano ? `<span class="racion-aviso">Revisa el concentrado: es para otro tamaño de raza.</span>` : ''}
           <button class="enlace" data-ir="${rutaDe(id, 'perfil')}">Ver cálculo ${ico('flecha')}</button></div>
         <div class="nutri-label" style="margin-top:10px">Consumo registrado</div>
         <div class="nutri-valor">${tiene(p.consumo) ? `${num(p.consumo, 0)} g/día` : '—'}</div>
@@ -865,8 +865,19 @@ function racionDe(id) {
   else if (!pesoActual) falta = 'Registra su peso.';
   else if (meses == null) falta = 'Agrega su fecha de nacimiento.';
   const principal = metodos.find(m => !m.error) || null;
+  if (!falta && !principal) {
+    falta = DATOS_FABRICANTES[c.id] && !c.tablaFabricante?.filas?.length && !tiene(c.kcalKg)
+      ? 'Faltan los datos oficiales de este concentrado: entra a Catálogo y toca “Cargar datos de los fabricantes”.'
+      : !tiene(c.kcalKg) && !c.tablaFabricante?.filas?.length
+        ? 'Este concentrado no tiene tabla ni calorías: cópialas de la etiqueta del bulto en Catálogo → Editar.'
+        : metodos.map(m => m.error).filter(Boolean)[0] || 'Faltan datos para calcularla.';
+  }
+  // Aviso si el concentrado no es para el tamaño de la mascota (ej.: alimento de raza gigante para un Yorkshire).
+  const tam = tamanoDe(id);
+  const otroTamano = c && tam && (c.tamanos || []).length && !c.tamanos.includes(tam)
+    ? `Ojo: este concentrado está marcado para razas de tamaño ${c.tamanos.map(t => etiqueta(TAMANOS, t).toLowerCase()).join(', ')} y ${nombreDe(id)} es de tamaño ${etiqueta(TAMANOS, tam).toLowerCase()}. Revisa que sea el que come.` : '';
   const viejo = ultimo && -diasHasta(ultimo.fecha) > 30 ? ultimo.fecha : null;
-  return { metodos, principal, falta, pesoActual, viejo, meses, raza, concentrado: c };
+  return { metodos, principal, falta, otroTamano, pesoActual, viejo, meses, raza, concentrado: c };
 }
 function racionHTML(id) {
   const p = estado.perfiles[id], r = racionDe(id), nombre = esc(nombreDe(id));
@@ -884,7 +895,7 @@ function racionHTML(id) {
     const enlace = (u, t) => /^https:\/\//.test(u || '') ? ` <a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
     cuerpo = `<div class="racion-total">${g ? `<span class="racion-g">${gramosTxt(g)} g</span><span>al día de ${esc(nombreConc(r.concentrado))}, ${esc(r.principal.corto)}</span>`
         : `<span>${esc(r.falta || 'No se pudo calcular con los datos actuales; revisa los detalles abajo.')}</span>`}</div>
-      ${comp}${tomas}
+      ${r.otroTamano ? `<p class="racion-aviso">${esc(r.otroTamano)}</p>` : ''}${comp}${tomas}
       ${r.viejo ? `<p class="ayuda">Usa el peso del ${fechaCorta(r.viejo)}. Registra un peso reciente para afinar el cálculo.</p>` : ''}
       <ul class="racion-metodos">${r.metodos.map(m => `<li class="${m === r.principal ? 'usado' : ''}">
         <div class="racion-fila"><strong>${esc(m.titulo)}</strong><span>${m.error ? '—' : `${gramosTxt(m.gramos)} g/día`}</span></div>
