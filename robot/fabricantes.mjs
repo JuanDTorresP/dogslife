@@ -12,8 +12,7 @@ fs.mkdirSync('robot/crudo', { recursive: true });
 const sm = await traer('https://www.royalcanin.com/co/es-co/sitemap/sitemap-products.xml');
 const rc = [...sm.texto.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(m => m[1]).filter(u => /\/dogs\/products\/retail-products\//.test(u) && !/(gravy|loaf|pouch|wet|lata|humed|chunks|mousse|morsel)/i.test(u));
 urls = [...new Set([...urls, ...rc])].slice(0, 140);
-salida.total = urls.length;
-const salida = { fecha: new Date().toISOString(), sitemapRC: sm.status, paginas: [] };
+const salida = { fecha: new Date().toISOString(), sitemapRC: sm.status, total: urls.length, paginas: [] };
 const robots = {};
 for (const u of urls) {
   const o = new URL(u).origin;
