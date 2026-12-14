@@ -1,5 +1,5 @@
 rules_version = '2';
-// Reglas de Firestore de DOGS LIFE (etapa A: varios hogares).
+// Reglas de Firestore de DOGS LIFE (varios hogares + personas invitadas).
 // Incluyen SIN CAMBIOS las reglas de la app actual (perros/...) y agregan las rutas nuevas
 // por hogares. Así la app actual sigue funcionando igual mientras se prueba la nueva.
 // Se publican en: Firebase → Firestore Database → Reglas → pegar todo → Publicar.
@@ -61,23 +61,58 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/hogares/$(hogar)/miembros/$(correo()));
     }
 
+    // Personas invitadas: un administrador agrega su correo y esa persona puede crear
+    // SU PROPIO hogar vacío. Quien no esté invitado no puede crear nada.
+    function invitado() {
+      return logueado()
+        && exists(/databases/$(database)/documents/invitaciones/$(correo()));
+    }
+    // El hogar propio de una persona invitada siempre se llama como su identificador de
+    // Google en Firebase (uid). Así nadie puede crear ni tomar un hogar ajeno, como "principal".
+    function hogarPropio(hogar) {
+      return hogar == request.auth.uid;
+    }
+    function nombreHogarValido() {
+      return request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.nombre.size() <= 60;
+    }
+
+    match /invitaciones/{c} {
+      allow read: if esAdmin() || (logueado() && c == correo());
+      allow create, update: if esAdmin() && c.matches('^[^@/ ]+@[^@/ ]+[.][^@/ ]+$')
+        && request.resource.data.keys().hasOnly(['invitadoPor', 'creado']);
+      allow delete: if esAdmin();
+    }
+
     // A qué hogar pertenece cada persona. Cada uno lee solo el suyo.
     match /usuarios/{c} {
       allow read: if logueado() && (c == correo() || esAdmin());
       allow write: if esAdmin() && request.resource.data.hogar is string;
+      // Una persona invitada se registra UNA vez, y solo en su propio hogar.
+      allow create: if invitado() && c == correo()
+        && request.resource.data.keys().hasOnly(['hogar', 'creado'])
+        && hogarPropio(request.resource.data.hogar);
     }
 
     match /hogares/{hogar} {
       allow read: if miembro(hogar) || esAdmin();
-      allow create, update: if esAdmin()
-        && request.resource.data.nombre is string
-        && request.resource.data.nombre.size() > 0
-        && request.resource.data.nombre.size() <= 60;
+      allow create: if (esAdmin() && nombreHogarValido())
+        || (invitado() && hogarPropio(hogar) && nombreHogarValido()
+            && request.resource.data.keys().hasOnly(['nombre', 'dueno', 'creado'])
+            && request.resource.data.dueno == correo());
+      // Cada hogar puede cambiar su propio nombre.
+      allow update: if nombreHogarValido() && (esAdmin()
+        || (miembro(hogar) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombre'])));
       allow delete: if false;
 
       match /miembros/{c} {
         allow read: if miembro(hogar) || esAdmin();
         allow write: if esAdmin();
+        // La persona invitada se agrega a sí misma como primera integrante de su hogar.
+        allow create: if invitado() && hogarPropio(hogar) && c == correo()
+          && request.resource.data.keys().hasOnly(['rol', 'agregado'])
+          && request.resource.data.rol == 'administrador';
       }
 
       match /mascotas/{mascota} {
