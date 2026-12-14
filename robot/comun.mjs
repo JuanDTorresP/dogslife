@@ -89,3 +89,70 @@ export function leerPrecio(html) {
   if (!res.nombre) { const t = html.match(/<title>([^<]*)<\/title>/i); res.nombre = t ? t[1].trim() : null; }
   return res;
 }
+
+// ---------- Lectura por tienda: devuelve las presentaciones (variantes) con su tamaño en kg ----------
+export function kgDe(texto) {
+  const t = String(texto || '').toLowerCase().replace(',', '.');
+  let m = t.match(/(\d+(?:\.\d+)?)\s*(kg|kgs|kilo|kilos|k\b)/); if (m) return Number(m[1]);
+  m = t.match(/(\d+(?:\.\d+)?)\s*(lb|lbs|libra|libras)/); if (m) return Math.round(Number(m[1]) * 0.45359 * 100) / 100;
+  m = t.match(/(\d+(?:\.\d+)?)\s*(g|gr|gramos)\b/); if (m) return Number(m[1]) / 1000;
+  return null;
+}
+// Recorta el arreglo JSON que empieza en la posición i (corchetes balanceados).
+function arregloEn(t, i) {
+  let n = 0;
+  for (let j = i; j < t.length; j++) { if (t[j] === '[' || t[j] === '{') n++; else if (t[j] === ']' || t[j] === '}') { n--; if (n === 0) return t.slice(i, j + 1); } }
+  return null;
+}
+const LECTORES = {
+  // Laika (Next.js): "references":[{name:"4 KG", weight:4, stock, price:{sale, final, ...}}]
+  laika(html) {
+    const t = html.replace(/\\"/g, '"');
+    const i = t.indexOf('"references":['); if (i < 0) return null;
+    let refs; try { refs = JSON.parse(arregloEn(t, i + 13)); } catch { return null; }
+    return refs.map(r => {
+      const p = r.price || {}; const precio = p.final || p.sale;
+      const normal = Math.max(...['regular', 'base', 'original', 'list', 'normal', 'beforeDiscount', 'withoutDiscount'].map(k => Number(p[k]) || 0));
+      return { etiqueta: r.name, kg: Number(r.weight) || kgDe(r.name), precio, precioNormal: normal > precio ? normal : null, disponible: (r.stock ?? 1) > 0, crudo: p };
+    });
+  },
+  // Puppis (VTEX): estado de Apollo con items.N (name) y items.N.sellers.0.commertialOffer (Price, ListPrice)
+  vtex(html) {
+    const out = [];
+    for (let n = 0; n < 12; n++) {
+      const mi = html.match(new RegExp(`\\.items\\.${n}":\\{"itemId":"(\\d+)","name":"([^"]*)"`)); if (!mi) break;
+      const io = html.indexOf(`.items.${n}.sellers.0.commertialOffer":{`);
+      const of = io >= 0 ? html.slice(io, io + 3000) : '';
+      const v = k => { const m = of.match(new RegExp(`"${k}":([\\d.]+)`)); return m ? Number(m[1]) : null; };
+      const precio = v('Price'), lista = v('ListPrice') || v('PriceWithoutDiscount');
+      out.push({ etiqueta: mi[2], kg: kgDe(mi[2]), precio, precioNormal: lista > precio ? lista : null, disponible: v('AvailableQuantity') == null ? null : v('AvailableQuantity') > 0 });
+    }
+    return out.length ? out : null;
+  },
+  // Homecenter: "price":[{type:"INTERNET", priceWithoutFormatting}, {type:"NORMAL", ...}]; un tamaño por página
+  homecenter(html) {
+    const i = html.indexOf('"price":[{"label"'); if (i < 0) return null;
+    let precios; try { precios = JSON.parse(arregloEn(html, i + 8)); } catch { return null; }
+    const de = tipo => precios.find(p => p.type === tipo)?.priceWithoutFormatting || null;
+    const precio = de('INTERNET') || de('NORMAL'), normal = de('NORMAL');
+    const ld = leerPrecio(html);
+    return [{ etiqueta: ld.nombre, kg: null, precio, precioNormal: normal > precio ? normal : null, disponible: /"hasStock":true/.test(html) }];
+  },
+};
+// Shopify (Ceba): /products/x.js con variantes [ciudad / tamaño], precios en centavos.
+export function leerShopify(json) {
+  const d = JSON.parse(json);
+  return d.variants.map(v => {
+    const ops = v.options || [];
+    const ciudad = ops.find(o => /bogot|medell|barranq|pereira|cali|bucaram|cartag/i.test(o)) || null;
+    const tam = ops.find(o => kgDe(o)) || d.title;
+    const precio = v.price / 100, normal = (v.compare_at_price || 0) / 100;
+    return { etiqueta: `${tam}${ciudad ? ' · ' + ciudad : ''}`, kg: kgDe(tam), ciudad, precio, precioNormal: normal > precio ? normal : null, disponible: !!v.available };
+  });
+}
+export function leerVariantes(tipo, html) {
+  const r = LECTORES[tipo]?.(html);
+  if (r?.length) return r;
+  const p = leerPrecio(html);
+  return p.precio ? [{ etiqueta: p.nombre, kg: kgDe(p.nombre), precio: p.precio, precioNormal: p.precioNormal, disponible: p.disponible }] : [];
+}
