@@ -1,0 +1,224 @@
+{
+ "nota": "Enlaces de producto que revisa el robot diario. Un enlace por concentrado y tienda; el robot detecta los tamaños.",
+ "tiendas": {
+  "laika": {
+   "tipo": "laika",
+   "nombre": "Laika"
+  },
+  "puppis": {
+   "tipo": "vtex",
+   "nombre": "Puppis"
+  },
+  "ceba": {
+   "tipo": "shopify",
+   "nombre": "Ceba",
+   "ciudades": [
+    "Bogotá",
+    "Medellín"
+   ]
+  },
+  "petizoos": {
+   "tipo": "homecenter",
+   "nombre": "Petizoos (Homecenter)"
+  }
+ },
+ "enlaces": [
+  {
+   "concentradoId": "hill-s-science-diet-adult-large-breed",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/hills-science-diet-large-breed-adult-1-5-dog"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/taste-of-the-wild-pacific-stream-canine-salmon-ahumado"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/taste-of-the-wild-pacific-stream-puppy"
+  },
+  {
+   "concentradoId": "nutra-nuggets-lamb-rice-adult",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/nutra-nuggets-cordero-y-arroz"
+  },
+  {
+   "concentradoId": "nutra-nuggets-puppy",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/nutra-nuggets-puppy"
+  },
+  {
+   "concentradoId": "agility-gold-gran-adulto-razas-grandes",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/agility-gold-grandes-adultos"
+  },
+  {
+   "concentradoId": "hill-s-science-diet-adult-large-breed",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-hills-adult-large-breed/p"
+  },
+  {
+   "concentradoId": "diamond-naturals-skin-coat-salmon",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-diamond-naturals-skin-and-coat-salmon/p"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-sierra-mountain-cordero",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-taste-of-the-wild-sierra-mountain/p"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-taste-of-the-wild-pacific-salmon/p"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-taste-of-the-wild-puppy-pacific-for-salmon/p"
+  },
+  {
+   "concentradoId": "nutra-nuggets-lamb-rice-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/nutra-nuggets-lamb-meal-y-rice-form/p"
+  },
+  {
+   "concentradoId": "nutra-nuggets-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/nutra-nuggets-puppy/p"
+  },
+  {
+   "concentradoId": "agility-gold-gran-adulto-razas-grandes",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-agility-gold-grandes-adultos/p"
+  },
+  {
+   "concentradoId": "royal-canin-giant-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-shn-giant-puppy/p"
+  },
+  {
+   "concentradoId": "royal-canin-giant-junior",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-shn-giant-junior/p"
+  },
+  {
+   "concentradoId": "diamond-naturals-large-breed-adult-lamb-rice",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/comida-para-perro-diamond-adulto-large-breed-lamb-meal"
+  },
+  {
+   "concentradoId": "diamond-naturals-skin-coat-salmon",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/diamond-skin-y-coat-1-kg"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/taste-of-the-wild-salmon-adulto-azul"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/taste-of-the-wild-canine-puppy-salmon-azul-claro"
+  },
+  {
+   "concentradoId": "nutra-nuggets-lamb-rice-adult",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/nutra-nuggets-cordero-y-arroz"
+  },
+  {
+   "concentradoId": "nutra-nuggets-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/nutra-nuggets-puppy"
+  },
+  {
+   "concentradoId": "agility-gold-gran-adulto-razas-grandes",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/agility-gold-grandes-adultos"
+  },
+  {
+   "concentradoId": "royal-canin-giant-puppy",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/royal-canin-giantn-puppy-15kg"
+  },
+  {
+   "concentradoId": "royal-canin-giant-junior",
+   "tiendaId": "ceba",
+   "url": "https://ceba.com.co/products/copia-de-royal-canin-giant-puppy-15kg"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/412035/comida-seca-para-perro-adulto-taste-of-the-wild-pacific-sabor-a-salmon-5lb/412035/",
+   "kg": 2.27
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/412036/comida-seca-para-perro-adulto-taste-of-the-wild-pacific-sabor-a-salmon-14lb/412036/",
+   "kg": 6.35
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/412037/comida-seca-para-perro-adulto-taste-of-the-wild-pacific-sabor-a-salmon-28lb/412037/",
+   "kg": 12.7
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/787891/comida-seca-para-perro-cachorro-t-razas-taste-of-the-wild-pacific-sabor-salmon-5lb/787891/",
+   "kg": 2.27
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/412027/comida-seca-para-perro-cachorro-t-razas-taste-of-the-wild-pacific-sabor-salmon-14lb/412027/",
+   "kg": 6.35
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/412028/comida-seca-para-perro-cachorro-t-razas-taste-of-the-wild-pacific-sabor-salmon-28lb/412028/",
+   "kg": 12.7
+  },
+  {
+   "concentradoId": "taste-of-the-wild-sierra-mountain-cordero",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/606232/comida-seca-para-perro-adulto-taste-of-the-wild-sierra-mountain-sabor-cordero-5lb/606232/",
+   "kg": 2.27
+  },
+  {
+   "concentradoId": "taste-of-the-wild-sierra-mountain-cordero",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/606224/comida-seca-para-perro-adulto-taste-of-the-wild-sierra-mountain-sabor-cordero-14lb/606224/",
+   "kg": 6.35
+  },
+  {
+   "concentradoId": "taste-of-the-wild-sierra-mountain-cordero",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/606214/comida-seca-para-perro-adulto-taste-of-the-wild-sierra-mountain-sabor-cordero-28lb/606214/",
+   "kg": 12.7
+  },
+  {
+   "concentradoId": "nutra-nuggets-lamb-rice-adult",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/118225/comida-seca-para-perro-nutra-nuggets-con-sabor-a-cordero-y-arroz-3kg/118225/",
+   "kg": 3
+  },
+  {
+   "concentradoId": "nutra-nuggets-lamb-rice-adult",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/118226/comida-seca-para-perro-nutra-nuggets-con-sabor-a-cordero-y-arroz-75kg/118226/",
+   "kg": 7.5
+  },
+  {
+   "concentradoId": "nutra-nuggets-lamb-rice-adult",
+   "tiendaId": "petizoos",
+   "url": "https://www.homecenter.com.co/homecenter-co/product/118227/comida-seca-para-perro-nutra-nuggets-con-sabor-a-cordero-y-arroz-15kg/118227/",
+   "kg": 15
+  }
+ ]
+}
