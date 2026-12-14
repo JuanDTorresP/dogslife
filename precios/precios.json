@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T16:16:48.540Z",
+ "actualizado": "2026-12-14T16:25:07.932Z",
  "fecha": "2026-12-14",
  "items": [
   {
@@ -635,7 +635,7 @@
    "etiqueta": "15 Lb · Bogotá",
    "precio": 212400,
    "precioNormal": null,
-   "disponible": false,
+   "disponible": true,
    "fecha": "2026-12-14",
    "porKg": 31235
   },
