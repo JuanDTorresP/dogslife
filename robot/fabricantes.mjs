@@ -8,16 +8,19 @@ const limpiar = h => entidades(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]
 const tablas = h => [...h.matchAll(/<table[\s\S]*?<\/table>/g)].map(m => entidades(m[0].replace(/<[^>]+>/g, '|')).replace(/\s*\|[\s|]*/g, '|'));
 
 let urls = JSON.parse(fs.readFileSync('robot/fabricantes-urls.json', 'utf8'));
+fs.mkdirSync('robot/crudo', { recursive: true });
 const sm = await traer('https://www.royalcanin.com/co/es-co/sitemap/sitemap-products.xml');
 const rc = [...sm.texto.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(m => m[1]).filter(u => /\/dogs\/products\/retail-products\//.test(u) && !/(gravy|loaf|pouch|wet|lata|humed|chunks|mousse|morsel)/i.test(u));
-urls = [...new Set([...rc, ...urls])];
+urls = [...new Set([...urls, ...rc])].slice(0, 140);
+salida.total = urls.length;
 const salida = { fecha: new Date().toISOString(), sitemapRC: sm.status, paginas: [] };
 const robots = {};
 for (const u of urls) {
   const o = new URL(u).origin;
   if (!robots[o]) { const rb = await traer(o + '/robots.txt'); robots[o] = rb.ok ? reglasRobots(rb.texto).reglas : []; }
   if (!permitido(robots[o], u)) { salida.paginas.push({ url: u, error: 'robots' }); continue; }
-  const r = await traer(u, { timeout: 40000 }); await dormir(2000);
+  try {
+  const r = await traer(u, { timeout: 40000 }); await dormir(1500);
   if (!r.ok) { salida.paginas.push({ url: u, status: r.status, error: r.error }); continue; }
   const tx = limpiar(r.texto);
   const corte = (k, n = 700) => { const i = tx.search(k); return i < 0 ? '' : tx.slice(i, i + n); };
@@ -26,5 +29,7 @@ for (const u of urls) {
     tablas: tablas(r.texto), analisis: corte(/AN[ÁA]LISIS GARANTIZADO|Análisis garantizado|Niveles de garant/i), calorias: corte(/CONTENIDO CAL[ÓO]RICO|kcal/i, 400),
     pesos: corte(/Peso neto|Presentaci|Tamaño del empaque|Tamaños/i, 300),
   });
+  } catch (e) { salida.paginas.push({ url: u, error: 'excepcion ' + (e.message || e) }); }
+  fs.writeFileSync('robot/crudo/fabricantes.json', JSON.stringify(salida, null, 1));
 }
 fs.writeFileSync('robot/crudo/fabricantes.json', JSON.stringify(salida, null, 1));
