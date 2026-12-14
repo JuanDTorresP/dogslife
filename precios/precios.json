@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T16:01:30.885Z",
+ "actualizado": "2026-12-14T16:05:43.689Z",
  "fecha": "2026-12-14",
  "items": [
   {
@@ -84,19 +84,6 @@
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
    "tiendaId": "laika",
    "url": "https://laika.com.co/nutra-nuggets-cordero-y-arroz",
-   "kg": 15,
-   "ciudad": null,
-   "etiqueta": "15 KG",
-   "precio": 339900,
-   "precioNormal": null,
-   "disponible": true,
-   "fecha": "2026-12-14",
-   "porKg": 22660
-  },
-  {
-   "concentradoId": "nutra-nuggets-lamb-rice-adult",
-   "tiendaId": "laika",
-   "url": "https://laika.com.co/nutra-nuggets-cordero-y-arroz",
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
@@ -120,17 +107,17 @@
    "porKg": 25853
   },
   {
-   "concentradoId": "nutra-nuggets-puppy",
+   "concentradoId": "nutra-nuggets-lamb-rice-adult",
    "tiendaId": "laika",
-   "url": "https://laika.com.co/nutra-nuggets-puppy",
+   "url": "https://laika.com.co/nutra-nuggets-cordero-y-arroz",
    "kg": 15,
    "ciudad": null,
    "etiqueta": "15 KG",
-   "precio": 328900,
+   "precio": 339900,
    "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-14",
-   "porKg": 21927
+   "porKg": 22660
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -157,6 +144,19 @@
    "disponible": true,
    "fecha": "2026-12-14",
    "porKg": 24520
+  },
+  {
+   "concentradoId": "nutra-nuggets-puppy",
+   "tiendaId": "laika",
+   "url": "https://laika.com.co/nutra-nuggets-puppy",
+   "kg": 15,
+   "ciudad": null,
+   "etiqueta": "15 KG",
+   "precio": 328900,
+   "precioNormal": null,
+   "disponible": true,
+   "fecha": "2026-12-14",
+   "porKg": 21927
   },
   {
    "concentradoId": "agility-gold-gran-adulto-razas-grandes",
@@ -409,6 +409,19 @@
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
    "tiendaId": "puppis",
    "url": "https://www.puppis.com.co/nutra-nuggets-lamb-meal-y-rice-form/p",
+   "kg": 3,
+   "ciudad": null,
+   "etiqueta": "3 kg",
+   "precio": 90200,
+   "precioNormal": null,
+   "disponible": true,
+   "fecha": "2026-12-14",
+   "porKg": 30067
+  },
+  {
+   "concentradoId": "nutra-nuggets-lamb-rice-adult",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/nutra-nuggets-lamb-meal-y-rice-form/p",
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7,5 kg",
@@ -432,19 +445,6 @@
    "porKg": 22613
   },
   {
-   "concentradoId": "nutra-nuggets-lamb-rice-adult",
-   "tiendaId": "puppis",
-   "url": "https://www.puppis.com.co/nutra-nuggets-lamb-meal-y-rice-form/p",
-   "kg": 3,
-   "ciudad": null,
-   "etiqueta": "3 kg",
-   "precio": 90200,
-   "precioNormal": null,
-   "disponible": true,
-   "fecha": "2026-12-14",
-   "porKg": 30067
-  },
-  {
    "concentradoId": "nutra-nuggets-puppy",
    "tiendaId": "puppis",
    "url": "https://www.puppis.com.co/nutra-nuggets-puppy/p",
@@ -456,6 +456,19 @@
    "disponible": true,
    "fecha": "2026-12-14",
    "porKg": 37500
+  },
+  {
+   "concentradoId": "nutra-nuggets-puppy",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/nutra-nuggets-puppy/p",
+   "kg": 3,
+   "ciudad": null,
+   "etiqueta": "3 kg",
+   "precio": 93100,
+   "precioNormal": null,
+   "disponible": true,
+   "fecha": "2026-12-14",
+   "porKg": 31033
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -482,32 +495,6 @@
    "disponible": false,
    "fecha": "2026-12-14",
    "porKg": 22340
-  },
-  {
-   "concentradoId": "nutra-nuggets-puppy",
-   "tiendaId": "puppis",
-   "url": "https://www.puppis.com.co/nutra-nuggets-puppy/p",
-   "kg": 3,
-   "ciudad": null,
-   "etiqueta": "3 kg",
-   "precio": 93100,
-   "precioNormal": null,
-   "disponible": true,
-   "fecha": "2026-12-14",
-   "porKg": 31033
-  },
-  {
-   "concentradoId": "agility-gold-gran-adulto-razas-grandes",
-   "tiendaId": "puppis",
-   "url": "https://www.puppis.com.co/alimento-para-perro-agility-gold-grandes-adultos/p",
-   "kg": 15,
-   "ciudad": null,
-   "etiqueta": "15 kg",
-   "precio": 314900,
-   "precioNormal": null,
-   "disponible": true,
-   "fecha": "2026-12-14",
-   "porKg": 20993
   },
   {
    "concentradoId": "agility-gold-gran-adulto-razas-grandes",
@@ -547,6 +534,19 @@
    "disponible": true,
    "fecha": "2026-12-14",
    "porKg": 21488
+  },
+  {
+   "concentradoId": "agility-gold-gran-adulto-razas-grandes",
+   "tiendaId": "puppis",
+   "url": "https://www.puppis.com.co/alimento-para-perro-agility-gold-grandes-adultos/p",
+   "kg": 15,
+   "ciudad": null,
+   "etiqueta": "15 kg",
+   "precio": 314900,
+   "precioNormal": null,
+   "disponible": true,
+   "fecha": "2026-12-14",
+   "porKg": 20993
   },
   {
    "concentradoId": "royal-canin-giant-puppy",
@@ -1169,6 +1169,19 @@
    "concentradoId": "nutra-nuggets-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-nutra-nuggets-puppy/p",
+   "kg": 1,
+   "ciudad": null,
+   "etiqueta": "1 kg",
+   "precio": 34000,
+   "precioNormal": null,
+   "disponible": true,
+   "fecha": "2026-12-14",
+   "porKg": 34000
+  },
+  {
+   "concentradoId": "nutra-nuggets-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-nutra-nuggets-puppy/p",
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
@@ -1203,19 +1216,6 @@
    "disponible": true,
    "fecha": "2026-12-14",
    "porKg": 22500
-  },
-  {
-   "concentradoId": "nutra-nuggets-puppy",
-   "tiendaId": "animals",
-   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-nutra-nuggets-puppy/p",
-   "kg": 1,
-   "ciudad": null,
-   "etiqueta": "1 kg",
-   "precio": 34000,
-   "precioNormal": null,
-   "disponible": true,
-   "fecha": "2026-12-14",
-   "porKg": 34000
   },
   {
    "concentradoId": "diamond-naturals-skin-coat-salmon",
@@ -1413,19 +1413,6 @@
    "porKg": 36433
   },
   {
-   "concentradoId": "purina-pro-plan-large-breed-puppy",
-   "tiendaId": "animals",
-   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-proplan-puppy-large-breed/p",
-   "kg": 15,
-   "ciudad": null,
-   "etiqueta": "15 kg",
-   "precio": 104800,
-   "precioNormal": null,
-   "disponible": false,
-   "fecha": "2026-12-14",
-   "porKg": 6987
-  },
-  {
    "concentradoId": "hill-s-science-diet-adult-large-breed",
    "tiendaId": "dido",
    "url": "https://www.didopet.com/hill-s-science-diet-adult-large-breed-comida-para-perro-razas-grandes/p",
@@ -1457,43 +1444,49 @@
    "concentradoId": "royal-canin-giant-junior",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-giant-junior/p",
-   "error": "No se encontraron precios con tamaño en kg"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=571200)"
+  },
+  {
+   "concentradoId": "purina-pro-plan-large-breed-puppy",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-proplan-puppy-large-breed/p",
+   "error": "Precios sospechosos descartados: 15 kg 104800"
   },
   {
    "concentradoId": "agility-gold-gran-adulto-razas-grandes",
    "tiendaId": "dido",
    "url": "https://www.didopet.com/agility-gold-grandes-adultos-/p",
-   "error": "No se encontraron precios con tamaño en kg"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Agility Gold Grandes Adultos=32800)"
   },
   {
    "concentradoId": "diamond-naturals-skin-coat-salmon",
    "tiendaId": "dido",
    "url": "https://www.didopet.com/diamond-perro-skyn---coat-formula-/p",
-   "error": "No se encontraron precios con tamaño en kg"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Diamond Perro Skyn &amp; Coat Formula=87600)"
   },
   {
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
    "tiendaId": "dido",
    "url": "https://www.didopet.com/nutra-nuggets-lamb-meal-and-rice-/p",
-   "error": "No se encontraron precios con tamaño en kg"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Nutra Nuggets Lamb Meal And Rice=87100)"
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
    "tiendaId": "dido",
    "url": "https://www.didopet.com/nutra-nuggets-puppy-/p",
-   "error": "No se encontraron precios con tamaño en kg"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Nutra Nuggets Puppy=32700)"
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
    "tiendaId": "dido",
    "url": "https://www.didopet.com/taste-of-the-wild-pacific-stream-/p",
-   "error": "No se encontraron precios con tamaño en kg"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Taste Of The Wild Pacific Stream=100800)"
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
    "tiendaId": "dido",
    "url": "https://www.didopet.com/taste-of-the-wild-pacific-puppy-/p",
-   "error": "No se encontraron precios con tamaño en kg"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Taste Of The Wild Pacific Puppy=256000)"
   }
  ]
 }
