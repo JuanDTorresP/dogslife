@@ -6,7 +6,8 @@
 //   hogares/{hogar}/miembros/{correo}                → quién pertenece al hogar
 //   hogares/{hogar}/mascotas/{mascota}               → ficha de cada mascota
 //   hogares/{hogar}/mascotas/{mascota}/registros/{id}→ vacunas, desparasitaciones, mediciones y visitas
-//   invitaciones/{correo}                            → personas invitadas a crear su propio hogar
+//   invitaciones/{correo}                            → invitaciones: crear hogar propio o unirse a uno
+//   cupos/{correo}                                   → cuántas invitaciones ha hecho cada persona (máx. 5)
 //   catalogo/{concentrado}                           → concentrados (común a todos los hogares)
 //   tiendas/{tienda}                                 → tiendas (común a todos los hogares)
 //
@@ -94,10 +95,21 @@ export async function crearStore() {
     },
     usarHogar(id) { hogar = id; },
 
-    /** ¿Un administrador invitó a este correo a crear su propio hogar? */
-    async tengoInvitacion(email) {
-      try { return (await fs.getDoc(fs.doc(db, 'invitaciones', email))).exists(); }
-      catch { return false; }
+    /** Invitación de este correo (o null). tipo: 'propio' (crear su hogar) u 'hogar' (unirse a uno). */
+    async miInvitacion(email) {
+      try {
+        const s = await fs.getDoc(fs.doc(db, 'invitaciones', email));
+        return s.exists() ? { tipo: 'propio', ...s.data() } : null;
+      } catch { return null; }
+    },
+    /** La persona invitada se une al hogar de quien la invitó. */
+    async unirmeAHogar({ email, hogar: h }) {
+      const b = fs.writeBatch(db);
+      b.set(fs.doc(db, 'hogares', h, 'miembros', email), { rol: 'miembro', agregado: fs.serverTimestamp() });
+      b.set(fs.doc(db, 'usuarios', email), { hogar: h, creado: fs.serverTimestamp() });
+      await b.commit();
+      hogar = h;
+      return h;
     },
     /**
      * La persona invitada crea su propio hogar vacío. El identificador del hogar es su
@@ -112,12 +124,25 @@ export async function crearStore() {
       hogar = uid;
       return uid;
     },
-    // Invitaciones (solo administradores de la app)
-    observarInvitaciones(cb, err) {
-      return fs.onSnapshot(fs.collection(db, 'invitaciones'),
-        s => cb(s.docs.map(d => ({ correo: d.id, ...d.data() }))), err);
+    // Invitaciones: los administradores ven todas; los demás, solo las que hicieron.
+    observarInvitaciones(email, todas, cb, err) {
+      const ref = todas ? fs.collection(db, 'invitaciones')
+        : fs.query(fs.collection(db, 'invitaciones'), fs.where('invitadoPor', '==', email));
+      return fs.onSnapshot(ref, s => cb(s.docs.map(d => ({ correo: d.id, tipo: 'propio', ...d.data() }))), err);
     },
-    invitar: (correo, por) => fs.setDoc(fs.doc(db, 'invitaciones', correo), { invitadoPor: por, creado: fs.serverTimestamp() }),
+    observarCupo(email, cb, err) {
+      return fs.onSnapshot(fs.doc(db, 'cupos', email), s => cb(s.exists() ? s.data().usadas || 0 : 0), err);
+    },
+    /** Invita un correo. Quien no es administrador gasta 1 de su cupo en el mismo lote. */
+    async invitar({ correo, yo, admin, usadas, tipo, hogar: h, nombreHogar }) {
+      const b = fs.writeBatch(db);
+      b.set(fs.doc(db, 'invitaciones', correo), {
+        invitadoPor: yo, creado: fs.serverTimestamp(), tipo,
+        ...(tipo === 'hogar' ? { hogar: h, nombreHogar: String(nombreHogar || 'Hogar').slice(0, 60) } : {}),
+      });
+      if (!admin) b.set(fs.doc(db, 'cupos', yo), { usadas: usadas + 1, ultima: correo });
+      await b.commit();
+    },
     quitarInvitacion: correo => fs.deleteDoc(fs.doc(db, 'invitaciones', correo)),
 
     observarHogar(cb, err) {

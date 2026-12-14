@@ -114,7 +114,7 @@ const estado = {
   perro: null, seccion: 'dashboard', resumen: false, pagina: null,
   editando: false, editarAlLlegar: false, cargando: true, usuario: null,
   grafica: 'kg',
-  hogar: null, hogarDatos: {}, miembros: [], sinHogar: false, errorHogar: null, invitado: false, invitaciones: [], creandoHogar: false,
+  hogar: null, hogarDatos: {}, miembros: [], sinHogar: false, errorHogar: null, invitacion: null, invitaciones: [], cupoUsado: 0, creandoHogar: false,
   perfiles: {}, registros: {}, mascotasListas: false,
   catalogo: [], tiendas: [], conteos: null, migrando: null, precios: null, preciosTodos: false, catalogoDe: null,
   subs: [], subsRegs: {},
@@ -597,11 +597,11 @@ function render() {
   const u = estado.usuario;
   if (!u) {
     main.innerHTML = `<section class="card login">${PERRO_LINEA}<h1>DOGS LIFE</h1>
-        <p>Entra con tu cuenta de Google para ver y cuidar a tus mascotas. Si te invitaron, aquí mismo creas tu hogar.</p>
+        <p>Entra con tu cuenta de Google para ver y cuidar a tus mascotas. Si te invitaron, aquí mismo entras a tu hogar.</p>
         <button class="btn btn-primario" data-accion="entrar">Entrar con Google</button></section>`;
     return;
   }
-  if (!u.valida || estado.errorHogar || (estado.sinHogar && !u.adminApp && !estado.invitado)) {
+  if (!u.valida || estado.errorHogar || (estado.sinHogar && !u.adminApp && !estado.invitacion)) {
     const txt = estado.errorHogar ? estado.errorHogar
       : MOTIVOS[u.motivo] ? MOTIVOS[u.motivo](esc(u.email))
       : `La cuenta ${esc(u.email)} todavía no tiene acceso. DOGS LIFE funciona solo con invitación: pide a quien te recomendó la app que agregue este correo y vuelve a entrar.`;
@@ -609,7 +609,7 @@ function render() {
         <button class="btn btn-sec" data-accion="salir">Entrar con otra cuenta</button></section>`;
     return;
   }
-  if (estado.sinHogar) { main.innerHTML = u.adminApp ? vistaPreparar() : vistaCrearHogar(); return; }
+  if (estado.sinHogar) { main.innerHTML = u.adminApp ? vistaPreparar() : estado.invitacion?.tipo === 'hogar' ? vistaUnirse() : vistaCrearHogar(); return; }
   if (!estado.mascotasListas) { main.innerHTML = '<p class="cargando">Cargando…</p>'; return; }
 
   if (estado.pagina === 'catalogo') { main.innerHTML = vistaCatalogo(); return; }
@@ -1317,29 +1317,60 @@ async function crearHogarPropio(nombre) {
   estado.creandoHogar = true; render();
   try {
     const h = await store.crearHogarPropio({ nombre, email: u.email, uid: u.uid });
-    estado.sinHogar = false; estado.invitado = false; estado.hogar = h;
+    estado.sinHogar = false; estado.invitacion = null; estado.hogar = h;
     suscribir();
     toast('Hogar creado. Ahora agrega tu primera mascota.');
   } catch (e) { errorAccion(e); }
   finally { estado.creandoHogar = false; render(); }
 }
 
+/* Unirse al hogar de quien invitó (por ejemplo, un familiar) */
+function vistaUnirse() {
+  const u = estado.usuario, inv = estado.invitacion;
+  return `<section class="card login">${PERRO_LINEA}<h1>Bienvenido a DOGS LIFE</h1>
+      <p><strong>${esc(inv.invitadoPor)}</strong> te invitó a compartir su hogar <strong>${esc(inv.nombreHogar || '')}</strong>.
+        Verás y podrás registrar la información de sus mascotas.</p>
+      <div class="botones" style="justify-content:center;margin-top:12px">
+        <button class="btn btn-primario" data-accion="unirme"${estado.creandoHogar ? ' disabled' : ''}>Unirme al hogar</button></div>
+      <p class="ayuda">Entraste como ${esc(u.email)}.</p>
+      <button class="btn btn-claro btn-mini" data-accion="salir">Entrar con otra cuenta</button></section>`;
+}
+async function unirme() {
+  const u = estado.usuario, inv = estado.invitacion;
+  estado.creandoHogar = true; render();
+  try {
+    const h = await store.unirmeAHogar({ email: u.email, hogar: inv.hogar });
+    estado.sinHogar = false; estado.invitacion = null; estado.hogar = h;
+    suscribir();
+    toast('Listo. Ya haces parte del hogar.');
+  } catch (e) { errorAccion(e); }
+  finally { estado.creandoHogar = false; render(); }
+}
+
 /* =========================================================
-   Invitaciones (administradores de la app)
+   Invitaciones: los administradores sin límite; los demás, hasta 5
    ========================================================= */
+const LIMITE_INVITACIONES = 5; // Debe coincidir con limiteInvitaciones() en firestore.rules.
 const correoValido = c => /^[^@\s/]+@[^@\s/]+\.[^@\s/]+$/.test(c);
+const cupoRestante = () => esAdmin() ? Infinity : Math.max(0, LIMITE_INVITACIONES - estado.cupoUsado);
 function tarjetaInvitaciones() {
   const lista = [...estado.invitaciones].sort((a, b) => a.correo.localeCompare(b.correo));
+  const quedan = cupoRestante();
+  const tipoTxt = i => i.tipo === 'hogar' ? `a ${esc(i.nombreHogar || 'un hogar')}` : 'hogar propio';
   return `<section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('mas')}Invitar a otra persona</h2></div>
-      <p class="ayuda">La persona invitada entra con su cuenta de Google y crea su propio hogar, vacío. No ve a ${esc(nombresTodos())} ni nada de este hogar, y tú tampoco ves sus mascotas.</p>
-      <form id="form-invitar" class="form-grid" style="margin-top:10px">
+      <p class="ayuda">${esAdmin() ? 'Como administrador puedes invitar sin límite.' : `Te quedan <strong>${quedan} de ${LIMITE_INVITACIONES}</strong> invitaciones.`}</p>
+      ${quedan > 0 ? `<form id="form-invitar" class="form-grid" style="margin-top:10px">
         <div class="campo campo-ancho"><label for="inv-correo">Correo de Gmail de la persona</label>
           <input id="inv-correo" name="correo" type="email" required maxlength="120" placeholder="nombre@gmail.com" autocomplete="off"></div>
+        <fieldset class="campo campo-ancho"><legend>¿Para qué la invitas?</legend>
+          <label class="check"><input type="radio" name="tipo" value="propio" checked> Para que cree su propio hogar con sus mascotas. No ve las tuyas, ni tú las suyas.</label>
+          <label class="check"><input type="radio" name="tipo" value="hogar"> Para que comparta este hogar contigo (por ejemplo, un familiar). Verá y editará las mascotas de este hogar.</label>
+        </fieldset>
         <div class="acciones campo-ancho"><button type="submit" class="btn btn-primario">Invitar</button></div>
-      </form>
-      ${lista.length ? `<ul class="lista-simple" style="margin-top:12px">${lista.map(i => `<li>${ico('huella')}<span>${esc(i.correo)}</span>
+      </form>` : '<p class="vacio">Ya usaste todas tus invitaciones. Si necesitas más, pídeselas al administrador de la app.</p>'}
+      ${lista.length ? `<ul class="lista-simple" style="margin-top:12px">${lista.map(i => `<li>${ico('huella')}<span>${esc(i.correo)}<br><small>${tipoTxt(i)}${esAdmin() ? ` · invitada por ${esc(i.invitadoPor || '')}` : ''}</small></span>
           <span class="cuando"><button class="btn btn-claro btn-mini" data-accion="quitar-invitacion" data-correo="${esc(i.correo)}">Quitar</button></span></li>`).join('')}</ul>
-        <p class="ayuda">Quitar una invitación impide que esa persona cree un hogar nuevo. Si ya lo creó, lo conserva.</p>`
+        <p class="ayuda">Quitar una invitación impide que esa persona entre si todavía no lo ha hecho. Si ya entró, conserva su acceso. Quitarla no devuelve el cupo.</p>`
         : '<p class="vacio">Todavía no has invitado a nadie.</p>'}
       <p class="ayuda">Después de invitarla, envíale el enlace: <strong>${esc(location.origin + location.pathname)}</strong></p>
     </section>`;
@@ -1371,8 +1402,8 @@ function vistaHogar() {
     <div class="raza-grid">
       <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('dos')}Miembros</h2></div>
         <ul class="lista-simple">${estado.miembros.map(m => `<li>${ico('huella')}<span>${esc(m.correo)}</span><span class="cuando">${esc(m.rol || '')}</span></li>`).join('')}</ul>
-        <p class="ayuda">Por ahora solo los administradores de la app pueden agregar miembros a un hogar.</p></section>
-      ${esAdmin() ? tarjetaInvitaciones() : ''}
+        <p class="ayuda">Para sumar a alguien a este hogar, invítalo con la opción “Para que comparta este hogar contigo”.</p></section>
+      ${tarjetaInvitaciones()}
       ${principal ? `<section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('check')}Copia desde la versión anterior</h2>
           <button class="btn btn-sec btn-mini" data-accion="conteos">Comparar</button></div>
         ${tabla}
@@ -1781,7 +1812,9 @@ function suscribir() {
   s.push(store.observarCatalogo(c => { estado.catalogo = c; render(); }, errorDatos));
   s.push(store.observarTiendas(t => { estado.tiendas = t; render(); }, errorDatos));
   cargarPrecios();
-  if (esAdmin()) s.push(store.observarInvitaciones(i => { estado.invitaciones = i; render(); }, errorDatos));
+  const yo = estado.usuario.email;
+  s.push(store.observarInvitaciones(yo, esAdmin(), i => { estado.invitaciones = i; render(); }, errorDatos));
+  if (!esAdmin()) s.push(store.observarCupo(yo, n => { estado.cupoUsado = n; render(); }, errorDatos));
   s.push(store.observarMascotas(lista => {
     estado.perfiles = Object.fromEntries(lista.map(({ id, ...p }) => [id, p]));
     IDS = lista.map(m => m.id).sort((a, b) => nombreDe(a).localeCompare(nombreDe(b), 'es'));
@@ -1803,13 +1836,13 @@ function desuscribir() {
 }
 
 async function entrarAlHogar(u) {
-  estado.errorHogar = null; estado.sinHogar = false; estado.hogar = null; estado.invitado = false;
+  estado.errorHogar = null; estado.sinHogar = false; estado.hogar = null; estado.invitacion = null;
   try {
     const h = await store.buscarHogar(u.email);
     if (h) { estado.hogar = h; suscribir(); }
     else {
       estado.sinHogar = true;
-      if (!u.adminApp) estado.invitado = await store.tengoInvitacion(u.email);
+      if (!u.adminApp) estado.invitacion = await store.miInvitacion(u.email);
     }
   } catch (e) {
     console.error(e);
@@ -1915,6 +1948,7 @@ document.addEventListener('click', async e => {
           <button type="submit" class="btn btn-primario">Guardar</button></div></form>`;
       $('#dlg').showModal(); $('#h-renombre').select();
       break;
+    case 'unirme': if (!estado.creandoHogar) await unirme(); break;
     case 'quitar-invitacion': {
       const c = b.dataset.correo;
       if (confirm(`¿Quitar la invitación de ${c}?`)) {
@@ -1990,7 +2024,16 @@ document.addEventListener('submit', async e => {
     if (!correoValido(correo)) { toast('Escribe un correo válido'); return; }
     if (administradores().includes(correo) || estado.miembros.some(m => m.correo === correo)) { toast('Ese correo ya tiene acceso a este hogar'); return; }
     if (estado.invitaciones.some(i => i.correo === correo)) { toast('Ese correo ya está invitado'); return; }
-    try { await store.invitar(correo, estado.usuario.email); e.target.reset(); toast(`Invitación lista para ${correo}`); } catch (err) { errorAccion(err); }
+    if (cupoRestante() <= 0) { toast('Ya usaste todas tus invitaciones'); return; }
+    const tipo = new FormData(e.target).get('tipo') === 'hogar' ? 'hogar' : 'propio';
+    try {
+      await store.invitar({ correo, yo: estado.usuario.email, admin: esAdmin(), usadas: estado.cupoUsado, tipo,
+        hogar: estado.hogar, nombreHogar: estado.hogarDatos.nombre });
+      e.target.reset(); toast(`Invitación lista para ${correo}`);
+    } catch (err) {
+      console.error(err);
+      toast(err?.code === 'permission-denied' ? 'No se pudo invitar: ese correo ya usa DOGS LIFE o ya tiene una invitación.' : 'No se pudo invitar');
+    }
   }
   else if (e.target.id === 'form-preparar') {
     e.preventDefault();
@@ -2068,7 +2111,7 @@ $('#btn-instalar').addEventListener('click', async () => {
     estado.perfiles = {}; estado.registros = {}; IDS = []; estado.mascotasListas = false; estado.conteos = null;
     if ($('#dlg').open) $('#dlg').close();
     if (u?.valida) await entrarAlHogar(u);
-    else { estado.hogar = null; estado.sinHogar = false; estado.errorHogar = null; estado.invitado = false; }
+    else { estado.hogar = null; estado.sinHogar = false; estado.errorHogar = null; estado.invitacion = null; }
     estado.cargando = false;
     render();
   });

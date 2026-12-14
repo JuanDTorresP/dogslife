@@ -61,11 +61,27 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/hogares/$(hogar)/miembros/$(correo()));
     }
 
-    // Personas invitadas: un administrador agrega su correo y esa persona puede crear
-    // SU PROPIO hogar vacío. Quien no esté invitado no puede crear nada.
+    // ---------- Invitaciones ----------
+    // Un administrador, o cualquier persona que ya tenga hogar, invita un correo. Hay dos tipos:
+    //   'propio': la persona invitada crea SU PROPIO hogar vacío.
+    //   'hogar':  la persona invitada se une al hogar de quien la invitó (por ejemplo, un familiar).
+    // Las invitaciones viejas no tienen tipo: cuentan como 'propio'.
+    // Quien no es administrador tiene un cupo de LIMITE_INVITACIONES invitaciones (ver cupos/).
+    function rutaInv(c) { return /databases/$(database)/documents/invitaciones/$(c); }
+    function rutaUsuario(c) { return /databases/$(database)/documents/usuarios/$(c); }
+    function rutaCupo(c) { return /databases/$(database)/documents/cupos/$(c); }
+    function limiteInvitaciones() { return 5; }
+
+    function miInvitacion() { return get(rutaInv(correo())).data; }
+    function tipoInv(d) { return 'tipo' in d ? d.tipo : 'propio'; }
+    // Invitada a crear su propio hogar.
     function invitado() {
-      return logueado()
-        && exists(/databases/$(database)/documents/invitaciones/$(correo()));
+      return logueado() && exists(rutaInv(correo())) && tipoInv(miInvitacion()) == 'propio';
+    }
+    // Invitada a unirse a un hogar concreto.
+    function invitadoA(hogar) {
+      return logueado() && exists(rutaInv(correo()))
+        && tipoInv(miInvitacion()) == 'hogar' && miInvitacion().hogar == hogar;
     }
     // El hogar propio de una persona invitada siempre se llama como su identificador de
     // Google en Firebase (uid). Así nadie puede crear ni tomar un hogar ajeno, como "principal".
@@ -77,22 +93,65 @@ service cloud.firestore {
         && request.resource.data.nombre.size() > 0
         && request.resource.data.nombre.size() <= 60;
     }
+    // Hogar de quien hace la petición ('' si no tiene).
+    function miHogar() {
+      return exists(rutaUsuario(correo())) ? get(rutaUsuario(correo())).data.hogar : '';
+    }
+    function invitacionValida(c) {
+      let d = request.resource.data;
+      return c.matches('^[^@/ A-Z]+@[^@/ A-Z]+[.][^@/ A-Z]+$')
+        && c != correo()
+        && !exists(rutaUsuario(c))
+        && d.keys().hasOnly(['invitadoPor', 'creado', 'tipo', 'hogar', 'nombreHogar'])
+        && d.invitadoPor == correo()
+        && (!('tipo' in d) || d.tipo in ['propio', 'hogar'])
+        && (tipoInv(d) == 'propio'
+            ? !('hogar' in d) && !('nombreHogar' in d)
+            : (d.hogar is string && miembro(d.hogar)
+               && d.nombreHogar is string && d.nombreHogar.size() <= 60));
+    }
+    // En el mismo lote, quien no es admin suma 1 a su cupo y anota a quién invitó.
+    function gastaCupo(c) {
+      let antes = exists(rutaCupo(correo())) ? get(rutaCupo(correo())).data.usadas : 0;
+      let despues = getAfter(rutaCupo(correo())).data;
+      return despues.ultima == c && despues.usadas == antes + 1;
+    }
 
     match /invitaciones/{c} {
-      allow read: if esAdmin() || (logueado() && c == correo());
-      allow create, update: if esAdmin() && c.matches('^[^@/ ]+@[^@/ ]+[.][^@/ ]+$')
-        && request.resource.data.keys().hasOnly(['invitadoPor', 'creado']);
-      allow delete: if esAdmin();
+      allow read: if esAdmin()
+        || (logueado() && (c == correo() || resource.data.invitadoPor == correo()));
+      allow create: if logueado() && invitacionValida(c)
+        && (esAdmin() || (miHogar() != '' && gastaCupo(c)));
+      allow update: if false;
+      // La puede quitar un administrador o quien la hizo.
+      allow delete: if esAdmin() || (logueado() && resource.data.invitadoPor == correo());
+    }
+
+    // Cupo de invitaciones de cada persona (no administradores).
+    match /cupos/{c} {
+      function cupoValido() {
+        let d = request.resource.data;
+        return c == correo()
+          && d.keys().hasOnly(['usadas', 'ultima'])
+          && d.usadas is int && d.usadas <= limiteInvitaciones()
+          && d.ultima is string
+          && !exists(rutaInv(d.ultima)) && existsAfter(rutaInv(d.ultima));
+      }
+      allow read: if logueado() && (c == correo() || esAdmin());
+      allow create: if cupoValido() && request.resource.data.usadas == 1;
+      allow update: if cupoValido() && request.resource.data.usadas == resource.data.usadas + 1;
+      allow delete: if false;
     }
 
     // A qué hogar pertenece cada persona. Cada uno lee solo el suyo.
     match /usuarios/{c} {
       allow read: if logueado() && (c == correo() || esAdmin());
       allow write: if esAdmin() && request.resource.data.hogar is string;
-      // Una persona invitada se registra UNA vez, y solo en su propio hogar.
-      allow create: if invitado() && c == correo()
+      // Una persona invitada se registra UNA vez: en su propio hogar o en el hogar al que la invitaron.
+      allow create: if c == correo()
         && request.resource.data.keys().hasOnly(['hogar', 'creado'])
-        && hogarPropio(request.resource.data.hogar);
+        && ((invitado() && hogarPropio(request.resource.data.hogar))
+            || invitadoA(request.resource.data.hogar));
     }
 
     match /hogares/{hogar} {
@@ -109,10 +168,12 @@ service cloud.firestore {
       match /miembros/{c} {
         allow read: if miembro(hogar) || esAdmin();
         allow write: if esAdmin();
-        // La persona invitada se agrega a sí misma como primera integrante de su hogar.
-        allow create: if invitado() && hogarPropio(hogar) && c == correo()
-          && request.resource.data.keys().hasOnly(['rol', 'agregado'])
-          && request.resource.data.rol == 'administrador';
+        allow create: if c == correo() && request.resource.data.keys().hasOnly(['rol', 'agregado'])
+          && (
+            // La persona invitada se agrega como primera integrante de su propio hogar...
+            (invitado() && hogarPropio(hogar) && request.resource.data.rol == 'administrador')
+            // ...o como integrante del hogar al que la invitaron.
+            || (invitadoA(hogar) && request.resource.data.rol == 'miembro'));
       }
 
       match /mascotas/{mascota} {
