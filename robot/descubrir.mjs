@@ -5,8 +5,14 @@ import fs from 'node:fs';
 import { traer, reglasRobots, permitido, leerPrecio, dormir } from './comun.mjs';
 
 const TIENDAS = {
-  animals: ['https://www.animalsveterinaria.com'],
+  laika: ['https://laika.com.co'],
+  puppis: ['https://www.puppis.com.co'],
+  agrocampo: ['https://www.agrocampo.com.co'],
+  petizoos: ['https://www.homecenter.com.co'],
+  ceba: ['https://www.ceba.com.co', 'https://ceba.com.co', 'https://www.tiendaceba.com'],
+  movet: ['https://www.movet.co', 'https://movet.com.co', 'https://www.movet.com.co'],
   dido: ['https://www.didopet.com'],
+  animals: ['https://www.animalsveterinaria.com'],
 };
 const MARCAS = /(monge|royal[-_ ]?canin|hill'?s|science[-_ ]?diet|eukanuba|diamond|taste[-_ ]?of[-_ ]?the[-_ ]?wild|nutra[-_ ]?nuggets|agility|pro[-_ ]?plan)/i;
 const salida = { fecha: new Date().toISOString(), tiendas: {} };
