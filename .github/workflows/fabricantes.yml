@@ -1,0 +1,23 @@
+name: Fabricantes (temporal)
+on:
+  push:
+    branches: ['robot-**']
+    paths: ['robot/fabricantes.mjs', 'robot/fabricantes-urls.json']
+permissions:
+  contents: write
+jobs:
+  fabricantes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node robot/fabricantes.mjs
+      - name: Guardar resultado
+        run: |
+          git config user.name "dogslife-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add robot/crudo
+          git commit -m "Robot: páginas de fabricantes" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 10; done
