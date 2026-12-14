@@ -1,7 +1,7 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=15';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=15';
-import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=15';
-import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=15';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=16';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=16';
+import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=16';
+import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=16';
 
 /* =========================================================
    Definiciones
@@ -1737,6 +1737,7 @@ document.addEventListener('click', async e => {
       try { await store.auth.entrar(); } catch (err) { console.error(err); errorLogin(err); }
       break;
     case 'salir': await store.auth.salir(); break;
+    case 'actualizar-app': location.reload(); break;
     case 'editar-ficha': estado.editando = true; render(); break;
     case 'cancelar-ficha': estado.editando = false; render(); break;
     case 'grafica': estado.grafica = b.dataset.campo; render(); $(`[data-accion="grafica"][data-campo="${b.dataset.campo}"]`)?.focus(); break;
@@ -1862,7 +1863,17 @@ const instalada = matchMedia('(display-mode: standalone)').matches || navigator.
 let avisoInstalar = null;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker:', err));
+  // Busca versión nueva al abrir la app y cada vez que se vuelve a ella.
+  let habiaControl = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(err => console.warn('Service worker:', err));
+  // Cuando llega una versión nueva, se avisa con un botón para actualizar (no se recarga sola
+  // para no borrar lo que se esté escribiendo).
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!habiaControl) { habiaControl = true; return; } // primera instalación: no hay nada que actualizar
+    banner(`Hay una versión nueva de DOGS LIFE. <button class="btn btn-primario btn-mini" data-accion="actualizar-app">Actualizar</button>`);
+  });
 }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); avisoInstalar = e; $('#btn-instalar').hidden = false; });
 window.addEventListener('appinstalled', () => { $('#btn-instalar').hidden = true; toast('App instalada'); });
