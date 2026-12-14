@@ -1,7 +1,7 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=13';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=13';
-import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=13';
-import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto } from './racion.js?v=13';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=14';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=14';
+import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=14';
+import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=14';
 
 /* =========================================================
    Definiciones
@@ -829,6 +829,8 @@ function nutricionHTML(id) {
    Ración diaria de concentrado
    Depende de: marca (tabla y energía del concentrado), edad, peso registrado y raza.
    ========================================================= */
+// Columna de la tabla más cercana a la edad actual (para resaltarla).
+const actualCol = (r, e) => r.meses != null && r.tablaEdades.reduce((a, b) => Math.abs(b.meses - r.meses) < Math.abs(a.meses - r.meses) ? b : a) === e;
 const gramosTxt = g => num(g >= 100 ? Math.round(g / 5) * 5 : Math.round(g), 0);
 function racionDe(id) {
   const p = estado.perfiles[id] || {}, raza = razaDe(id), c = concentradoDe(id);
@@ -841,19 +843,33 @@ function racionDe(id) {
   else if (raza) { pesoAdulto = medio(rangoSexo(raza.peso, p)); origenAdulto = `la mitad del rango de ${raza.nombre}${sexoClave(p) ? ` ${p.sexo === 'Hembra' ? 'hembra' : 'macho'}` : ''}`; }
   // Un cachorro cambia de peso muy rápido: un peso de hace más de 14 días ya no sirve para calcular.
   const pesoVencido = !!ultimo && meses != null && meses < adultoMeses && -diasHasta(ultimo.fecha) > 14;
-  const datos = { pesoActual: pesoVencido ? null : pesoActual, pesoAdulto, meses, adultoMeses, esterilizado: p.esterilizado };
+  // Sin un peso real reciente, se usa el peso esperado para su edad según el estándar de la raza.
+  let pesoCalc = pesoVencido ? null : pesoActual, origenPeso = pesoCalc ? `su último peso registrado (${kg(pesoCalc)}, ${fechaCorta(ultimo.fecha)})` : '';
+  if (!pesoCalc && raza && meses != null) {
+    const rango = pesoEsperado(raza, p, meses);
+    if (rango) { pesoCalc = medio(rango); origenPeso = `el peso esperado para ${num(meses)} meses según el estándar de ${raza.nombre} (${kg(pesoCalc)}), porque no hay un peso real reciente`; }
+  }
+  const datos = { pesoActual: pesoCalc, pesoAdulto, meses, adultoMeses, esterilizado: p.esterilizado };
   const metodos = [];
   if (c) {
     const t = c.tablaFabricante;
-    const rt = t ? gramosTabla(t, datos) : { error: 'Este concentrado no tiene tabla del fabricante en el catálogo. Cópiala de la etiqueta del bulto (Catálogo → Editar).' };
-    metodos.push({ clave: 'fabricante', titulo: 'Tabla del fabricante', corto: 'según la tabla del fabricante', ...rt,
+    let rt = t ? gramosTabla(t, datos) : null;
+    const fila = t ? filaPesoAdulto(t, pesoAdulto) : null;
+    if (rt?.error && fila?.length && meses != null) {
+      const ini = fila[0], fin = fila[fila.length - 1];
+      if (meses < ini.meses && ini.meses - meses <= 1) rt = { gramos: ini.gramos, cerca: `${nombreDe(id)} tiene ${num(meses)} meses y la tabla empieza a los ${ini.meses}: se usa esa columna, la más cercana a su edad.` };
+      else if (meses < ini.meses) rt = { error: `La tabla empieza a los ${ini.meses} meses (${nombreDe(id)} tiene ${num(meses)}). Al cumplir ${ini.meses} meses le corresponden ${gramosTxt(ini.gramos)} g al día.` };
+      else if (meses > fin.meses) rt = { error: `La tabla termina a los ${fin.meses} meses (${nombreDe(id)} tiene ${num(meses)}). A los ${fin.meses} meses indicaba ${gramosTxt(fin.gramos)} g al día; revisa si ya le corresponde el concentrado de la siguiente etapa.` };
+    }
+    if (!rt) rt = { error: 'Este concentrado no tiene tabla del fabricante en el catálogo. Cópiala de la etiqueta del bulto (Catálogo → Editar).' };
+    metodos.push({ clave: 'fabricante', titulo: 'Tabla del fabricante', corto: rt.cerca ? `según la tabla del fabricante (columna de ${fila[0].meses} meses)` : 'según la tabla del fabricante', ...rt,
       detalle: t ? (t.base === 'pesoAdulto'
-        ? `Cachorro: se cruza su edad (${num(meses ?? 0)} meses) con su peso adulto esperado (${pesoAdulto ? kg(pesoAdulto) : '—'}, ${origenAdulto || 'sin dato'}).`
-        : `Se usa su último peso registrado (${pesoActual ? kg(pesoActual) : '—'}).`) : '',
+        ? `Cachorro: se cruza su edad (${num(meses ?? 0)} meses) con su peso adulto esperado (${pesoAdulto ? kg(pesoAdulto) : '—'}, ${origenAdulto || 'sin dato'}).${rt.cerca ? ' ' + rt.cerca : ''}`
+        : `Se usa ${origenPeso || 'su peso (no hay)'}.`) : '',
       fuente: t ? { txt: [t.fuente, t.consultado ? `consultada el ${fechaCorta(t.consultado)}` : ''].filter(Boolean).join(', '), url: t.url, nota: t.nota } : null });
     const re = gramosEnergia(c.kcalKg, datos);
     metodos.push({ clave: 'energia', titulo: 'Por calorías', corto: 'según las calorías que necesita', ...re,
-      detalle: re.error ? '' : `Necesita ≈ ${num(re.kcal, 0)} kcal al día (${num(re.rer, 0)} kcal en reposo × ${num(re.factor)} por ser ${re.etapa}). El concentrado aporta ${num(c.kcalKg, 0)} kcal/kg.`,
+      detalle: re.error ? '' : `Con ${origenPeso}, necesita ≈ ${num(re.kcal, 0)} kcal al día (${num(re.rer, 0)} kcal en reposo × ${num(re.factor)} por ser ${re.etapa}). El concentrado aporta ${num(c.kcalKg, 0)} kcal/kg.`,
       fuente: { txt: `Fórmula de uso veterinario (Pet Nutrition Alliance). Energía del concentrado: ${c.fuenteKcal || c.fuente || 'catálogo'}`,
         url: 'https://petnutritionalliance.org/wp-content/uploads/2023/03/MER.RER_.PNA_.pdf', url2: c.urlKcal, nota: 'Es un promedio: cada perro puede necesitar hasta un 20 % más o menos.' + (re.factor >= 2 && !re.error ? ' En cachorros de razas grandes y gigantes suele quedar por debajo de la tabla del fabricante; cuando hay tabla, manda la tabla.' : '') } });
     if (c.gramosDiaPorEdadMeses && raza?.id === 'granDanes') {
@@ -862,14 +878,16 @@ function racionDe(id) {
         detalle: rx.error ? '' : `Rango de ${rx.rango} meses.`, fuente: { txt: 'Planificador de Alimentación de Juan. Valores por confirmar con la etiqueta.' } });
     }
   }
-  let falta = '';
-  if (!c) falta = 'Elige su concentrado en el perfil.';
-  else if (!pesoActual) falta = 'Registra su peso.';
-  else if (meses == null) falta = 'Agrega su fecha de nacimiento.';
-  const msgVencido = pesoVencido ? `Su último peso es del ${fechaCorta(ultimo.fecha)}. En cachorros se necesita un peso de los últimos 14 días: registra su peso de hoy en Crecimiento.` : '';
-  if (pesoVencido) metodos.forEach(m => { if (m.error === 'Falta registrar su peso.') m.error = msgVencido; });
   const principal = metodos.find(m => !m.error) || null;
-  if (!falta && !principal && pesoVencido) falta = msgVencido;
+  let falta = '';
+  if (!principal) {
+    if (!c) falta = 'Elige su concentrado en el perfil.';
+    else if (meses == null) falta = 'Agrega su fecha de nacimiento.';
+    else if (!pesoCalc) falta = 'Registra su peso.';
+  }
+  const msgVencido = pesoVencido ? `Su último peso real es del ${fechaCorta(ultimo.fecha)}${pesoCalc ? `; mientras tanto se usa el peso esperado para su edad según la raza (${kg(pesoCalc)})` : ''}. Cuando lo tengas, registra su peso de hoy en Crecimiento.` : '';
+  const refTabla = metodos.find(m => m.clave === 'fabricante' && /^La tabla (empieza|termina)/.test(m.error || ''));
+  if (!falta && !principal && refTabla) falta = refTabla.error;
   if (!falta && !principal) {
     falta = DATOS_FABRICANTES[c.id] && !c.tablaFabricante?.filas?.length && !tiene(c.kcalKg)
       ? 'Faltan los datos oficiales de este concentrado: entra a Catálogo y toca “Cargar datos de los fabricantes”.'
@@ -883,7 +901,8 @@ function racionDe(id) {
     ? `Ojo: este concentrado está marcado para razas de tamaño ${c.tamanos.map(t => etiqueta(TAMANOS, t).toLowerCase()).join(', ')} y ${nombreDe(id)} es de tamaño ${etiqueta(TAMANOS, tam).toLowerCase()}. Revisa que sea el que come.` : '';
   // En cachorros el peso cambia rápido: se pide uno nuevo cada 14 días; en adultos, cada 30.
   const viejo = ultimo && -diasHasta(ultimo.fecha) > (meses != null && meses < adultoMeses ? 14 : 30) ? ultimo.fecha : null;
-  return { metodos, principal, falta, otroTamano, pesoActual, viejo, meses, raza, concentrado: c };
+  const tablaEdades = c?.tablaFabricante ? filaPesoAdulto(c.tablaFabricante, pesoAdulto) : null;
+  return { metodos, principal, falta, msgVencido, otroTamano, tablaEdades, pesoAdulto, origenAdulto, pesoActual, viejo, meses, raza, concentrado: c };
 }
 function racionHTML(id) {
   const p = estado.perfiles[id], r = racionDe(id), nombre = esc(nombreDe(id));
@@ -902,11 +921,17 @@ function racionHTML(id) {
     cuerpo = `<div class="racion-total">${g ? `<span class="racion-g">${gramosTxt(g)} g</span><span>al día de ${esc(nombreConc(r.concentrado))}, ${esc(r.principal.corto)}</span>`
         : `<span>${esc(r.falta || 'No se pudo calcular con los datos actuales; revisa los detalles abajo.')}</span>`}</div>
       ${r.otroTamano ? `<p class="racion-aviso">${esc(r.otroTamano)}</p>` : ''}${comp}${tomas}
-      ${r.viejo && g ? `<p class="ayuda">Usa el peso del ${fechaCorta(r.viejo)}. Registra un peso reciente para afinar el cálculo.</p>` : ''}
+      ${r.msgVencido && r.msgVencido !== r.falta ? `<p class="racion-aviso">${esc(r.msgVencido)}</p>` : ''}
+      ${r.viejo && g && !r.msgVencido ? `<p class="ayuda">Usa el peso del ${fechaCorta(r.viejo)}. Registra un peso reciente para afinar el cálculo.</p>` : ''}
       <ul class="racion-metodos">${r.metodos.map(m => `<li class="${m === r.principal ? 'usado' : ''}">
         <div class="racion-fila"><strong>${esc(m.titulo)}</strong><span>${m.error ? '—' : `${gramosTxt(m.gramos)} g/día`}</span></div>
         <div class="ayuda">${esc(m.error || m.detalle)}</div>
         ${m.fuente && !m.error ? `<div class="ayuda">Fuente: ${esc(m.fuente.txt)}${enlace(m.fuente.url, 'ver')}${enlace(m.fuente.url2, 'ver ficha')}${m.fuente.nota ? `. ${esc(m.fuente.nota)}` : ''}</div>` : ''}</li>`).join('')}</ul>
+      ${r.tablaEdades?.length ? `<div class="racion-tabla"><strong>Tabla de ${esc(nombreConc(r.concentrado))} para un adulto de ${kg(r.pesoAdulto)}</strong>
+        <div class="ayuda">Peso adulto esperado: ${esc(r.origenAdulto)}. Gramos al día según la edad.</div>
+        <div class="tabla-envoltura"><table class="tabla"><thead><tr><th>Edad</th>${r.tablaEdades.map(e => `<th${actualCol(r, e) ? ' class="actual"' : ''}>${e.meses} m</th>`).join('')}</tr></thead>
+        <tbody><tr><td>g/día</td>${r.tablaEdades.map(e => `<td${actualCol(r, e) ? ' class="actual"' : ''}>${gramosTxt(e.gramos)}</td>`).join('')}</tr></tbody></table></div>
+        ${r.meses != null ? `<div class="ayuda">Edad hoy: ${num(r.meses)} meses${r.principal?.clave === 'fabricante' ? ` → ${gramosTxt(r.principal.gramos)} g al día (entre columnas se calcula la proporción)` : ''}.</div>` : ''}</div>` : ''}
       <p class="ayuda">Es una guía de partida. Ajusta según su condición corporal y lo que diga el veterinario.</p>`;
   }
   return `<section class="card racion"><div class="card-cabeza"><h2 class="card-titulo">${ico('plato')}Ración diaria</h2></div>${cuerpo}</section>`;
