@@ -1,6 +1,0 @@
-200 https://www.royalcanin.com/co/dogs/products/retail-products/yorkshire-terrier-adult-3051 → https://www.royalcanin.com/co/dogs/products/retail-products/yorkshire-terrier-adult-3051 (522011)
-200 https://www.royalcanin.com/co/dogs/products/retail-products/mini-adult-3001 → https://www.royalcanin.com/co/dogs/products/retail-products/mini-adult-3001 (487908)
-200 https://www.royalcanin.com/co/dogs/products/retail-products/puppy---mini-3000 → https://www.royalcanin.com/co/dogs/products/retail-products/puppy---mini-3000 (597171)
-200 https://www.royalcanin.com/co/sitemap.xml → https://www.royalcanin.com/co/sitemap.xml (668)
-200 https://www.purina-latam.com/co/proplan/perros → https://purina.com.co/proplan/perros (99496)
-0 https://www.hillspet.com.co/dog-food → https://www.hillspet.com.co/dog-food (0)

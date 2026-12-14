@@ -1,19 +1,30 @@
-// TEMPORAL (rama robot-pequenos): descarga páginas oficiales de los fabricantes para leer sus tablas de ración.
+// TEMPORAL (rama robot-pequenos): lee páginas oficiales de los fabricantes y guarda sus tablas de ración y análisis.
 import fs from 'node:fs';
-import zlib from 'node:zlib';
 import { traer, reglasRobots, permitido, dormir } from './comun.mjs';
 
-const urls = JSON.parse(fs.readFileSync('robot/fabricantes-urls.json', 'utf8'));
-const log = [];
-const robotsCache = {};
+const entidades = s => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&aacute;/g, 'á').replace(/&eacute;/g, 'é').replace(/&iacute;/g, 'í').replace(/&oacute;/g, 'ó').replace(/&uacute;/g, 'ú').replace(/&ntilde;/g, 'ñ');
+const limpiar = h => entidades(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+const tablas = h => [...h.matchAll(/<table[\s\S]*?<\/table>/g)].map(m => entidades(m[0].replace(/<[^>]+>/g, '|')).replace(/\s*\|[\s|]*/g, '|'));
+
+let urls = JSON.parse(fs.readFileSync('robot/fabricantes-urls.json', 'utf8'));
+const sm = await traer('https://www.royalcanin.com/co/es-co/sitemap/sitemap-products.xml');
+const rc = [...sm.texto.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(m => m[1]).filter(u => /\/dogs\/products\/retail-products\//.test(u) && !/(gravy|loaf|pouch|wet|lata|humed|chunks|mousse|morsel)/i.test(u));
+urls = [...new Set([...rc, ...urls])];
+const salida = { fecha: new Date().toISOString(), sitemapRC: sm.status, paginas: [] };
+const robots = {};
 for (const u of urls) {
   const o = new URL(u).origin;
-  if (!robotsCache[o]) { const rb = await traer(o + '/robots.txt'); robotsCache[o] = rb.ok ? reglasRobots(rb.texto).reglas : []; }
-  if (!permitido(robotsCache[o], u)) { log.push(`robots no permite ${u}`); continue; }
+  if (!robots[o]) { const rb = await traer(o + '/robots.txt'); robots[o] = rb.ok ? reglasRobots(rb.texto).reglas : []; }
+  if (!permitido(robots[o], u)) { salida.paginas.push({ url: u, error: 'robots' }); continue; }
   const r = await traer(u, { timeout: 40000 }); await dormir(2000);
-  log.push(`${r.status} ${u} → ${r.url} (${r.texto.length})`);
-  if (!r.ok) continue;
-  const nombre = u.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '_').slice(0, 150);
-  fs.writeFileSync(`robot/crudo/${nombre}.html.gz`, zlib.gzipSync(r.texto));
+  if (!r.ok) { salida.paginas.push({ url: u, status: r.status, error: r.error }); continue; }
+  const tx = limpiar(r.texto);
+  const corte = (k, n = 700) => { const i = tx.search(k); return i < 0 ? '' : tx.slice(i, i + n); };
+  salida.paginas.push({
+    url: u, final: r.url, titulo: (r.texto.match(/<title>([^<]*)/i) || [])[1]?.trim(), h1: limpiar((r.texto.match(/<h1[\s\S]*?<\/h1>/i) || [''])[0]).trim(),
+    tablas: tablas(r.texto), analisis: corte(/AN[ÁA]LISIS GARANTIZADO|Análisis garantizado|Niveles de garant/i), calorias: corte(/CONTENIDO CAL[ÓO]RICO|kcal/i, 400),
+    pesos: corte(/Peso neto|Presentaci|Tamaño del empaque|Tamaños/i, 300),
+  });
 }
-fs.writeFileSync('robot/crudo/log.txt', log.join('\n'));
+fs.writeFileSync('robot/crudo/fabricantes.json', JSON.stringify(salida, null, 1));
