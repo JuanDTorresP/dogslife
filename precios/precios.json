@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T16:11:50.176Z",
+ "actualizado": "2026-12-14T16:16:48.540Z",
  "fecha": "2026-12-14",
  "items": [
   {
@@ -1424,32 +1424,6 @@
    "disponible": false,
    "fecha": "2026-12-14",
    "porKg": 36433
-  },
-  {
-   "concentradoId": "hill-s-science-diet-adult-large-breed",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/hill-s-science-diet-adult-large-breed-comida-para-perro-razas-grandes/p",
-   "kg": 6.8,
-   "ciudad": null,
-   "etiqueta": "Hills Concentrado Adulto razas grandes 15Lbs",
-   "precio": 279900,
-   "precioNormal": null,
-   "disponible": false,
-   "fecha": "2026-12-14",
-   "porKg": 41162
-  },
-  {
-   "concentradoId": "taste-of-the-wild-sierra-mountain-cordero",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/taste-of-the-wild-sierra-mountain-5lb/p",
-   "kg": 2.27,
-   "ciudad": null,
-   "etiqueta": "Taste Of The Wild Sierra Mountain 5Lb",
-   "precio": 100800,
-   "precioNormal": null,
-   "disponible": true,
-   "fecha": "2026-12-14",
-   "porKg": 44405
   }
  ],
  "problemas": [
@@ -1458,42 +1432,6 @@
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-proplan-puppy-large-breed/p",
    "error": "Precios sospechosos descartados: 15 kg 104800"
-  },
-  {
-   "concentradoId": "agility-gold-gran-adulto-razas-grandes",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/agility-gold-grandes-adultos-/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Agility Gold Grandes Adultos=32800)"
-  },
-  {
-   "concentradoId": "diamond-naturals-skin-coat-salmon",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/diamond-perro-skyn---coat-formula-/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Diamond Perro Skyn &amp; Coat Formula=87600)"
-  },
-  {
-   "concentradoId": "nutra-nuggets-lamb-rice-adult",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/nutra-nuggets-lamb-meal-and-rice-/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Nutra Nuggets Lamb Meal And Rice=87100)"
-  },
-  {
-   "concentradoId": "nutra-nuggets-puppy",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/nutra-nuggets-puppy-/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Nutra Nuggets Puppy=32700)"
-  },
-  {
-   "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/taste-of-the-wild-pacific-stream-/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Taste Of The Wild Pacific Stream=100800)"
-  },
-  {
-   "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/taste-of-the-wild-pacific-puppy-/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Taste Of The Wild Pacific Puppy=256000)"
   }
  ]
 }
