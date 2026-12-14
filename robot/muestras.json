@@ -1,0 +1,278 @@
+{
+ "muestras": [
+  {
+   "url": "https://laika.com.co/royal-canin-maxi-puppy",
+   "status": 200,
+   "leido": {
+    "precio": 202900,
+    "precioNormal": null,
+    "disponible": true,
+    "nombre": "Royal Canin - Maxi Puppy",
+    "metodo": "json-ld"
+   },
+   "ld": [
+    "{\"@context\":\"https://schema.org/\",\"@type\":\"Product\",\"name\":\"Royal Canin - Maxi Puppy\",\"image\":\"https://static.laika.digital/products/5e9b667e8c5a650462010fa7c2f6f610_1756130078.jpg\",\"description\":\"Royal Canin - Maxi Puppy, Si tu perra de tamaño mediano está gestante o acaba de parir, es importante que tanto ella como sus cachorros reciban aporte nutricional adecuado, con el objetivo de garantizar un óptimo estado de salud de la madre y el mejor inicio posible a los cachorros. medium starter mother & babydog de royal canin® ha sido específicamente formulado teniendo en cuenta las necesidades nutricionales de tu perra y sus cachorros. resultado de la investigación de royal canin®, start complex es una combinación exclusiva de sustancias nutricionales presentes en la leche materna, reforzada con nutrientes específicos que promueven de forma activa la salud digestiva y las defensas naturales de los cachorros. la textura de este alimento es ideal para el destete de los cachorros y la transición de la leche materna al alimento sólido.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"ROYAL CANIN\"},\"category\":\"Productos para Mascotas\",\"offers\":{\"@type\":\"AggregateOffer\",\"lowPrice\":202900,\"highPrice\":582500,\"priceCurrency\":\"COP\",\"availability\":\"https://schema.org/InStock\",\"offerCount\":2,\"offers\":[{\"@type\":\"Offer\",\"price\":202900,\"priceCurrency\":\"COP\",\"availability\":\"https://schema.org/OutOfStock\",\"sku\":\"545\",\"url\":\"https://laika.com.co/royal-canin-maxi-puppy?selectedReferenceId=545\"},{\"@type\":\"Offer\",\"price\":582500,\"priceCurrency\":\"COP\",\"availability\":\"https://schema.org/InStock\",\"sku\":\"546\",\"url\":\"https://laika.com.co/royal-canin-maxi-puppy?selectedReferenceId=546\"}],\"url\":\"https://laika.com.co/royal-canin-maxi-puppy\"}}",
+    "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://laika.com.co/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Royal canin\",\"item\":\"https://laika.com.co/marcas/royal-canin\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Royal Canin - Maxi Puppy\"}]}"
+   ],
+   "pistas": [
+    "\"price\":202900,",
+    "\"price\":582500,"
+   ],
+   "inicio": ""
+  },
+  {
+   "url": "https://laika.com.co/hills-science-diet-large-breed-adult-1-5-dog",
+   "status": 200,
+   "leido": {
+    "precio": 257900,
+    "precioNormal": null,
+    "disponible": true,
+    "nombre": "Hills Sd - Large Breed Alimento Perro Adulto Grande Sabor Pollo",
+    "metodo": "json-ld"
+   },
+   "ld": [
+    "{\"@context\":\"https://schema.org/\",\"@type\":\"Product\",\"name\":\"Hills Sd - Large Breed Alimento Perro Adulto Grande Sabor Pollo\",\"image\":\"https://static.laika.digital/products/fc827547584c4924961ac5f940943a6d_1775665219.jpg\",\"description\":\"El alimento Hill’s Science Diet Large Breed está diseñado para cubrir las necesidades nutricionales de perros adultos de razas grandes, apoyando la salud ósea, la movilidad, el control del peso y la masa muscular. Elaborado con ingredientes de alta calidad y fácil digestión, ayuda a mantener la energía, vitalidad y bienestar general. Su sabor es altamente palatable y su fórmula ofrece una nutrición completa y balanceada. Hill’s es la marca #1 recomendada por veterinarios en EE. UU.\",\"brand\":{\"@type\":\"Brand\",\"name\":\".HILLS\"},\"category\":\"Productos para Mascotas\",\"offers\":{\"@type\":\"Offer\",\"priceCurrency\":\"COP\",\"price\":257900,\"availability\":\"https://schema.org/InStock\",\"sku\":\"533\",\"url\":\"https://laika.com.co/hills-science-diet-large-breed-adult-1-5-dog\"}}",
+    "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://laika.com.co/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Hills\",\"item\":\"https://laika.com.co/marcas/hills\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Hills Sd - Large Breed Alimento Perro Adulto Grande Sabor Pollo\"}]}"
+   ],
+   "pistas": [
+    "\"price\":257900,"
+   ],
+   "inicio": ""
+  },
+  {
+   "url": "https://www.puppis.com.co/alimento-para-perro-royal-canin-shn-giant-puppy/p",
+   "status": 200,
+   "leido": {
+    "precio": 562700,
+    "precioNormal": null,
+    "disponible": true,
+    "nombre": "Alimento Para Perro Royal Canin Size Health Nutrition Giant Puppy",
+    "metodo": "json-ld"
+   },
+   "ld": [
+    "{\"@context\":\"https://schema.org/\",\"@type\":\"Product\",\"@id\":\"https://www.puppis.com.co/alimento-para-perro-royal-canin-shn-giant-puppy/p\",\"name\":\"Alimento Para Perro Royal Canin Size Health Nutrition Giant Puppy\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Royal Canin\"},\"image\":\"https://puppiscolombia.vtexassets.com/arquivos/ids/197996/SHN-GIANT-PUPPY.png.png?v=638815418093770000\",\"description\":\"Consigue Alimento Para Perro Royal Canin Shn Giant Puppy y recibelo en tu hogar. Amplio stock en Puppis. ¡Compra al mejor precio!\",\"mpn\":\"143205\",\"sku\":\"00003029\",\"offers\":{\"@type\":\"AggregateOffer\",\"lowPrice\":562700,\"highPrice\":562700,\"priceCurrency\":\"COP\",\"offers\":[{\"@type\":\"Offer\",\"price\":562700,\"priceCurrency\":\"COP\",\"availability\":\"http://schema.org/InStock\",\"sku\":\"00003029\",\"itemCondition\":\"http://schema.org/NewCondition\",\"priceValidUntil\":\"2027-12-14T15:36:39Z\",\"seller\":{\"@type\":\"Organization\",\"name\":\"Puppis\"}}],\"offerCount\":1},\"gtin\":\"00003029\"}"
+   ],
+   "pistas": [
+    "\"price\":562700,",
+    "\"Price\":562700,",
+    "\"ListPrice\":562700,",
+    "\"PriceWithoutDiscount\":562700,"
+   ],
+   "inicio": ""
+  },
+  {
+   "url": "https://ceba.com.co/products/royal-canin-giantn-puppy-15kg",
+   "status": 200,
+   "leido": {
+    "precio": 542700,
+    "precioNormal": null,
+    "disponible": false,
+    "nombre": "Comida Para Perro Royal Canin Giant Puppy 15 Kg",
+    "metodo": "json-ld"
+   },
+   "ld": [
+    "{\n    \"@context\": \"http://schema.org\",\n    \"@type\": \"Product\",\n    \"offers\": [{\n          \"@type\": \"Offer\",\n          \"name\": \"Barranquilla\",\n          \"availability\":\"https://schema.org/OutOfStock\",\n          \"price\": 542700.0,\n          \"priceCurrency\": \"COP\",\n          \"priceValidUntil\": \"2026-12-24\",\"sku\": \"ROYAL10122\",\"url\": \"/products/royal-canin-giantn-puppy-15kg?variant=47770196476130\"\n        },\n{\n          \"@type\": \"Offer\",\n          \"name\": \"Bogotá\",\n          \"availability\":\"https://schema.org/OutOfStock\",\n          \"price\": 542700.0,\n          \"priceCurrency\": \"COP\",\n          \"priceValidUntil\": \"2026-12-24\",\"sku\": \"ROYAL10122\",\"url\": \"/products/royal-canin-giantn-puppy-15kg?variant=47770196508898\"\n        },\n{\n          \"@type\": \"Offer\",\n          \"name\": \"Pereira\",\n          \"availability\":\"https://schema.org/OutOfStock\",\n          \"price\": 542700.0,\n          \"priceCurrency\": \"COP\",\n          \"priceValidUntil\": \"2026-12-24\",\"sku\": \"ROYAL10122\",\"url\": \"/products/royal-canin-giantn-puppy-15kg?variant=47770196541666\"\n        }\n],\n    \"brand\": {\n      \"name\": \"ROYAL CANIN COLOMBIA SAS\"\n    },\n    \"name\": \"Comida Para Perro Royal Canin Giant Puppy 15 Kg\",\n    \"description\": \"Alimento completo para perros de razas gigantes - Peso adulto a partir de 45 kg. A partir de los 2 meses hasta 8 meses de edad\\nRefuerzo del sistema inmunológicoEl crecimiento es una fase muy importante de la vida del perro: es una época de grandes cambios, descubrimientos y nuevos encuentros. Durante este período clave, el sistema inmunológico del cachorro se desarrolla de forma gradual. Giant puppy ayuda a reforzar las defensas naturales del cachorro gracias a un complejo patentado* de antioxidantes que incluye vitamina E. *Francia, patente n.° EP1146870.Crecimiento intenso, energía controladaAyuda a mantener un elevado ritmo de crecimiento durante la primera fase de crecimiento de los cachorros de razas gigantes y ayuda a evitar el aumento de peso excesivo gracias a un contenido energético adaptado.Mantenimiento osteoarticularContribuye a la buena mineralización ósea en los cachorros de razas gigantes gracias a un aporte equilibrado de energía y minerales (calcio y fósforo), favoreciendo así la consolidación ósea y las articulaciones.\",\n    \"category\": \"Alimentos\",\n    \"url\": \"/products/royal-canin-giantn-puppy-15kg\",\n    \"sku\": \"ROYAL10122\",\n    \"image\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://ceba.com.co/cdn/shop/products/1_0b42a5b8-0752-44e9-bdc6-8c996a020dc0_1024x.jpg?v=1692124259\",\n      \"image\": \"https://ceba.com.co/cdn/shop/products/1_0b42a5b8-0752-44e9-bdc6-8c996a020dc0_1024x.jpg?v=1692124259\",\n      \"name\": \"Comida Para Perro Royal Canin Giant Puppy 15 Kg\",\n      \"width\": \"1024\",\n      \"height\": \"1024\"\n    }\n  }",
+    "{\n    \"@context\": \"http://schema.org\",\n    \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [{\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Inicio\",\n      \"item\": \"https://ceba.com.co\"\n    },{\n          \"@type\": \"ListItem\",\n          \"position\": 2,\n          \"name\": \"Comida Para Perro Royal Canin Giant Puppy 15 Kg\",\n          \"item\": \"https://ceba.com.co/products/royal-canin-giantn-puppy-15kg\"\n        }]\n  }"
+   ],
+   "pistas": [
+    "\"price\": 542700.0,",
+    "\"price\":54270000,",
+    "\"price\":\"542700.00",
+    "\"compare_at_price\":0,"
+   ],
+   "inicio": ""
+  },
+  {
+   "url": "https://ceba.com.co/products/royal-canin-giantn-puppy-15kg.js",
+   "status": 200,
+   "leido": {
+    "precio": null,
+    "precioNormal": null,
+    "disponible": null,
+    "nombre": null,
+    "metodo": null
+   },
+   "ld": [],
+   "pistas": [
+    "\"price\":54270000,",
+    "\"compare_at_price\":0,"
+   ],
+   "inicio": "{\"id\":6781495673007,\"title\":\"Comida Para Perro Royal Canin Giant Puppy 15 Kg\",\"handle\":\"royal-canin-giantn-puppy-15kg\",\"description\":\"\\u003cp\\u003eAlimento completo para perros de razas gigantes - Peso adulto a partir de 45 kg. A partir de los 2 meses hasta 8 meses de edad\\u003c\\/p\\u003e\\n\\u003cp\\u003eRefuerzo del sistema inmunológico\\u003cbr\\u003eEl crecimiento es una fase muy importante de la vida del perro: es una época de grandes cambios, descubrimientos y nuevos encuentros. Durante este período clave, el sistema inmunológico del cachorro se desarrolla de forma gradual. Giant puppy ayuda a reforzar las defensas naturales del cachorro gracias a un complejo patentado* de antioxidantes que incluye vitamina E. *Francia, patente n.° EP1146870.\\u003cbr\\u003e\\u003cbr\\u003eCrecimiento intenso, energía controlada\\u003cbr\\u003eAyuda a mantener un elevado ritmo de crecimiento durante la primera fase de crecimiento de los cachorros de razas gigantes y ayuda a evitar el aumento de peso excesivo gracias a un contenido energético adaptado.\\u003cbr\\u003e\\u003cbr\\u003eMantenimiento osteoarticular\\u003cbr\\u003eContribuye a la buena mineralización ósea en los cachorros de razas gigantes gracias a un aporte equilibrado de energía y minerales (calcio y fósforo), favoreciendo así la consolidación ósea y las articulaciones.\\u003c\\/p\\u003e\",\"published_at\":\"2026-03-27T11:36:07-05:00\",\"created_at\":\"2021-06-25T13:38:43-05:00\",\"vendor\":\"ROYAL CANIN COLOMBIA SAS\",\"type\":\"Alimentos\",\"tags\":[\"ALLPRODUCTS\",\"Cebalovers_noviembre\",\"Edad_cachorro\",\"IVA incluido\",\"Linea_Súper Premium\",\"marca_royal canin\",\"perro\",\"perros\",\"perros_alimento_mantenimiento\",\"perros_alimento_Mantenimiento seco\",\"perros_alimento_seco\",\"TODOSLOSPRODUCTOS\"],\"price\":54270000,\"price_min\":54270000,\"price_max\":54270000,\"available\":false,\"price_varies\":false,\"compare_at_price\":0,\"compare_at_price_min\":0,\"compare_at_price_max\":0,\"compare_at_price_varies\":false,\"variants\":[{\"id\":47770196476130,\"title\":\"Barranquilla\",\"option1\":\"Barranquilla\",\"option2\":null,\"option3\":null,\"sku\":\"ROYAL10122\",\"requires_shipping\":true,\"taxable\":true,\"featured_image\":null,\"available\":false,\"name\":\"Comida Para Perro Royal Canin Giant Puppy 15 Kg - Barranquilla\",\"public_title\":\"Barranquilla\",\"options\":[\"Barranquilla\"],\"price\":54270000,\"weight\":0,\"compare_at_price\":0,\"inventory_management\":\"shopify\",\"barcode\":null,\"quantity_rule\":{\"min\":1,\"max\":null,\"increment\":1},\"quantity_price_breaks\":[],\"requires_selling_plan\":false,\"selling_plan_allocations\":[]},{\"id\":47770196508898,\"title\":\"Bogotá\",\"option1\":\"Bogotá\",\"option2\":null,\"option3\":null,\"sku\":\"ROYAL10122\",\"requires_shipping\":true,\"taxable\":true,\"featured_image\":null,\"available\":false,\"name\":\"Comida Para Perro Royal Canin Giant Puppy 15 Kg - Bogotá\",\"public_title\":\"Bogotá\",\"options\":[\"Bogotá\"],\"price\":54270000,\"weight\":0,\"compare_at_price\":0,\"inventory_management\":\"shopify\",\"barcode\":null,\"quantity_rule\":{\"min\":1,\"max\":null,\"increment\":1},\"quantity_price_breaks\":[],\"requires_selling_plan\":false,\"selling_plan_allocations\":[]},{\"id\":47770196541666,\"title\":\"Pereira\",\"option1\":\"Pereira\",\"option2\":null,\"option3\":null,\"sku\":\"ROYAL10122\",\"requires_shipping\":true,\"taxable\":true,\"featured_image\":null,\"available\":false,\"name\":\"Comida Para Perro Royal Canin Giant Puppy 15 Kg - Pereira\",\"public_title\":\"Pereira\",\"options\":[\"Pereira\"],\"price\":54270000,\"weight\":0,\"compare_at_price\":0,\"inventory_management\":\"shopify\",\"barcode\":null,\"quantity_rule\":{\"min\":1,\"max\":null,\"increment\":1},\"quantity_price_breaks\":[],\"requires_selling_plan\":false,\"selling_plan_allocations\":[]}],\"images\":[\"\\/\\/cdn.shopify.com\\/s\\/files\\/1\\/0580\\/6191\\/4287\\/products\\/1_0b42a5b8-0752-44e9-bdc6-8c996a020dc0.jpg?v=1692124259\",\"\\/\\/cdn.shopify.com\\/s\\/files\\/1\\/0580\\/6191\\/4287\\/products\\/5_5032942e-e176-44d3-bf55-0feb5a7018cc.jpg?v=1677272185\",\"\\/\\/cdn.shopify.com\\/s\\/files\\/1\\/0580\\/6191\\/4287\\/products\\/6_4c5cb6da-ce2d-4f31-9538-276503446392.jpg?v=1677272191\"],\"featured_image\":\"\\/\\/cdn.shopify.com\\/s\\/files\\/1\\/0580\\/6191\\/4287\\/products\\/1_0b42a5b8-0752-44e9-bdc6-8c996a020dc0.jpg?v=1692124259\",\"options\":[{\"name\":\"Bodega\",\"position\":1,\"values\":[\"Barranquilla\",\"Bogotá\",\"Pereira\"]}],\"url\":\"\\/products\\/royal-canin-giantn-puppy-15kg\",\"media\":[{\"alt\":null,\"id\":31617960804578,\"position\":1,\"preview_image\":{\"aspect_ratio\":0.713,\"height\":800,\"width\":570,\"src\":\"https:\\/\\/cdn.shopify.com\\/s\\/files\\/1\\/0580\\/6191\\/4287\\/products\\/1_0b42a5b8-0752-44e9-bdc6-8c996a020dc0.jpg?v=1692124259\"},\"aspect_ratio\":0.713,\"height\":800,\"media_type\":\"image\",\"src\":\"https:\\/\\/cdn.shopify.com\\/s\\/files\\/1\\/0580\\/6191\\/4287\\/products\\/1_0b42a5b8-0752-44e9-bdc6-8c996a020dc0.jpg?v=1692124259\",\"width\":570},{\"alt\":null,\"id\":31617961066722,\"position\":2,\"preview_image\":{\"aspect_ratio\":1.0,\"height\":1000,\"width\":1000,\"src\":\"https:\\/\\/cdn.shopify.com\\/s\\/files\\/1\\/0580\\/6191\\/4287\\/products\\/5_5032942e-e176-44d3-bf55-0feb5a7018cc.jpg?v=1677272185\"},\"aspect_ratio\":1.0,\"height\":1000,\"media_type\":\"image\",\"src\":\"https:\\/\\/cdn.shopify.co"
+  },
+  {
+   "url": "https://ceba.com.co/products/diamond-adulto-lamb-rice.js",
+   "status": 200,
+   "leido": {
+    "precio": null,
+    "precioNormal": null,
+    "disponible": null,
+    "nombre": null,
+    "metodo": null
+   },
+   "ld": [],
+   "pistas": [
+    "\"price\":8690000,",
+    "\"compare_at_price\":0,",
+    "\"price\":21430000,",
+    "\"price\":34330000,"
+   ],
+   "inicio": "{\"id\":6781459267759,\"title\":\"Comida Para Perro Adulto Diamond Naturals Lamb Meal \\u0026\",\"handle\":\"diamond-adulto-lamb-rice\",\"description\":\"\\u003cstyle type=\\\"text\\/css\\\"\\u003e\\u003c!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}--\\u003e\\u003c\\/style\\u003e\\n\\u003cp\\u003e\\u003cspan data-sheets-root=\\\"1\\\"\\u003eDiamond Naturals Adult Dog es un alimento para perros diseñado para ofrecer una nutrición completa y holística a perros adultos. Este concentrado para perros premium proporciona los niveles adecuados de energía y vitalidad necesarios para mantener a tu mascota en excelente forma durante esta etapa de su vida.\\u003cbr\\u003e\\u003cbr\\u003eElaborado con ingredientes de alta calidad, como carne de cordero, este alimento para perros balancea proteína y grasas para promover un peso saludable y una salud óptima. Con Diamond Naturals, puedes estar seguro de que tu perro está recibiendo el mejor cuidado nutricional.\\u003cbr\\u003e\\u003c\\/span\\u003e\\u003cbr\\u003e\\u003c\\/p\\u003e\",\"published_at\":\"2026-05-15T17:00:01-05:00\",\"created_at\":\"2021-06-25T13:16:24-05:00\",\"vendor\":\"JARAMILLO PETS Y CIA SCA\",\"type\":\"Alimentos\",\"tags\":[\"ALLPRODUCTS\",\"Cebalovers_noviembre\",\"Edad_adulto\",\"Especie_Perro\",\"IVA incluido\",\"Linea_holisticos\",\"marca_diamond\",\"perro\",\"perro_adulto\",\"perros\",\"perros_alimento_mantenimiento\",\"perros_alimento_Mantenimiento seco\",\"perros_alimento_seco\",\"TODOSLOSPRODUCTOS\"],\"price\":8690000,\"price_min\":8690000,\"price_max\":34330000,\"available\":true,\"price_varies\":true,\"compare_at_price\":0,\"compare_at_price_min\":0,\"compare_at_price_max\":0,\"compare_at_price_varies\":false,\"variants\":[{\"id\":47629305413858,\"title\":\"Barranquilla \\/ 6 Lb\",\"option1\":\"Barranquilla\",\"option2\":\"6 Lb\",\"option3\":null,\"sku\":\"NUTAL10158\",\"requires_shipping\":true,\"taxable\":true,\"featured_image\":null,\"available\":true,\"name\":\"Comida Para Perro Adulto Diamond Naturals Lamb Meal \\u0026 - Barranquilla \\/ 6 Lb\",\"public_title\":\"Barranquilla \\/ 6 Lb\",\"options\":[\"Barranquilla\",\"6 Lb\"],\"price\":8690000,\"weight\":0,\"compare_at_price\":0,\"inventory_management\":\"shopify\",\"barcode\":null,\"quantity_rule\":{\"min\":1,\"max\":null,\"increment\":1},\"quantity_price_breaks\":[],\"requires_selling_plan\":false,\"selling_plan_allocations\":[]},{\"id\":47629305512162,\"title\":\"Bogotá \\/ 6 Lb\",\"option1\":\"Bogotá\",\"option2\":\"6 Lb\",\"option3\":null,\"sku\":\"NUTAL10158\",\"requires_shipping\":true,\"taxable\":true,\"featured_image\":null,\"available\":true,\"name\":\"Comida Para Perro Adulto Diamond Naturals Lamb Meal \\u0026 - Bogotá \\/ 6 Lb\",\"public_title\":\"Bogotá \\/ 6 Lb\",\"options\":[\"Bogotá\",\"6 Lb\"],\"price\":8690000,\"weight\":0,\"compare_at_price\":0,\"inventory_management\":\"shopify\",\"barcode\":null,\"quantity_rule\":{\"min\":1,\"max\":null,\"increment\":1},\"quantity_price_breaks\":[],\"requires_selling_plan\":false,\"selling_plan_allocations\":[]},{\"id\":47629305610466,\"title\":\"Pereira \\/ 6 Lb\",\"option1\":\"Pereira\",\"option2\":\"6 Lb\",\"option3\":null,\"sku\":\"NUTAL10158\",\"requires_shipping\":true,\"taxable\":true,\"featured_image\":null,\"available\":true,\"name\":\"Comida Para Perro Adulto Diamond Naturals Lamb Meal \\u0026 - Pereira \\/ 6 Lb\",\"public_title\":\"Pereira \\/ 6 Lb\",\"options\":[\"Pereira\",\"6 Lb\"],\"price\":8690000,\"weight\":0,\"compare_at_price\":0,\"inventory_management\":\"shopify\",\"barcode\":null,\"quantity_rule\":{\"min\":1,\"max\":null,\"increment\":1},\"quantity_price_breaks\":[],\"requires_selling_plan\":false,\"selling_plan_allocations\":[]},{\"id\":47629305446626,\"title\":\"Barranquilla \\/ 20 Lb\",\"option1\":\"Barranquilla\",\"option2\":\"20 Lb\",\"option3\":null,\"sku\":\"NUTAL10161\",\"requires_shipping\":true,\"taxable\":true,\"featured_image\":null,\"available\":true,\"name\":\"Comida Para Perro Adulto Diamond Naturals Lamb Meal \\u0026 - Barranquilla \\/ 20 Lb\",\"public_title\":\"Barranquilla \\/ 20 Lb\",\"options\":[\"Barranquilla\",\"20 Lb\"],\"price\":21430000,\"weight\":0,\"compare_at_price\":0,\"inventory_management\":\"shopify\",\"barcode\":null,\"quantity_rule\":{\"min\":1,\"max\":null,\"increment\":1},\"quantity_price_breaks\":[],\"requires_selling_plan\":false,\"selling_plan_allocations\":[]},{\"id\":47629305544930,\"title\":\"Bogotá \\/ 20 Lb\",\"option1\":\"Bogotá\",\"option2\":\"20 Lb\",\"option3\":null,\"sku\":\"NUTAL10161\",\"requires_shipping\":true,\"taxable\":true,\"featured_image\":null,\"available\":true,\"name\":\"Comida Para Perro Adulto Diamond Naturals Lamb Meal \\u0026 - Bogotá \\/ 20 Lb\",\"public_title\":\"Bogotá \\/ 20 Lb\",\"options\":[\"Bogotá\",\"20 Lb\"],\"price\":21430000,\"weight\":0,\"compare_at_price\":0,\"inventory_management\":\"shopify\",\"barcode\":null,\"quantity_rule\":{\"min\":1,\"max\":null,\"increment\":1},\"quantity_price_breaks\":[],\"requires_selling_plan\":false,\"selling_plan_allocations\":[]},{\"id\":47629305643234,\"title\":\"Pereira \\/ 20 Lb\",\"option1\":\"Pereira\",\"option2\":\"20 Lb\",\"option3\":null,\"sku\":\"NUTAL10161\",\"requires_shipping\":true,\"taxable\":true,\"featured_image\":null,\"available\":true,\"name\":\"Comida Para Perro Adulto Diamond Naturals Lamb Meal \\u0026 - Pereira \\/ 20 Lb\",\"public_title\":\"Pereira \\/ 20 Lb\",\"options\":[\"Pereira\",\"20 Lb\"],\"price\":21430000,\"weight\":0,\"compare_at_price\":0,\"inventory_management\":\""
+  },
+  {
+   "url": "https://www.homecenter.com.co/homecenter-co/product/118227/comida-seca-para-perro-nutra-nuggets-con-sabor-a-cordero-y-arroz-15kg/118227/",
+   "status": 200,
+   "leido": {
+    "precio": 301900,
+    "precioNormal": null,
+    "disponible": true,
+    "nombre": "Comida Seca Para Perro Nutra Nuggets Con Sabor A Cordero & Arroz 15kg",
+    "metodo": "json-ld"
+   },
+   "ld": [
+    "{\n  \"@context\": \"http://schema.org\",\n  \"@type\": \"product\",\n  \"name\": \"Comida Seca Para Perro Nutra Nuggets Con Sabor A Cordero & Arroz 15kg\",\n  \"url\": \"https://www.homecenter.com.co/homecenter-co/product/118227/comida-seca-para-perro-nutra-nuggets-con-sabor-a-cordero-y-arroz-15kg/118227/\",\n  \"image\": \"https://media.falabella.com/sodimacCO/118227/public\",\n  \"description\": \"  #content-in-page,.desc-col,.desc-row,.desc-row>p,.fotos-en-fila,.full-banner{width:100%}#content-in-page,.desc-row,.fotos-en-fila,.fotos-en-fila img{box-sizing:border-box}.content-descriptor-text,.content-descriptor-title,.manuales{font-family:Lato,sans-serif;color:#333}.desc-row{height:auto;clear:both;display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap}.desc-row>p{margin-left:0!important}.desc-row.direction-col{flex-direction:column}.desc-col-left,.desc-col-right{padding:0 10px;flex:1}.content-descriptor-title{font-weight:600!important;font-size:24px!important;line-height:24px!important;text-align:left;margin-bottom:5px!important;margin-top:0!important}.content-descriptor-text{font-weight:400;font-size:14px;line-height:120%px;margin-bottom:10px!important;margin-top:0!important;text-align:justify!important}.desc-col-right,.desc-row{padding:0 10px;margin-top:16px}#desc-module-3 .desc-col-right,#desc-module-4 .desc-col-left,#desc-module-8 .desc-col-right{display:flex;flex-direction:column;justify-content:center}#desc-module-6 .content-descriptor-title,#desc-module-7 .content-descriptor-title{margin-top:15px!important}#desc-module-8{flex-flow:column nowrap}#desc-module-8 iframe{width:100%;aspect-ratio:16/9}@media only screen and (max-width:450px){.desc-row{flex-direction:column}.desc-row>p{width:93%}#desc-module-4{flex-direction:column-reverse}#desc-module-6 p{text-align:left;max-width:100%}#desc-module-8{flex-flow:column nowrap}}.desc-row{flex:1;margin-bottom:0;justify-content:left!important}#desc-module-6 p{text-align:justify!important;max-width:100%!important}#desc-module-6 img{padding-bottom:0!important}.desc-col-right{flex:1;margin-bottom:16px}.desc-col-right img{max-width:none!important;padding-bottom:6px!important}.full-banner{height:auto}.fotos-en-fila{display:flex;gap:10px;margin-bottom:10px;height:auto;padding-right:10px}.fotos-en-fila img{width:50%;height:auto;max-width:calc(50% - 5px);object-fit:contain}.desc-module-8{margin-top:10px}.video-responsive{position:relative;width:100%;height:0;padding-bottom:56.25%}.video-responsive iframe{position:absolute;top:0;left:0;width:100%;height:100%}.manuales{width:auto;max-width:100%;height:auto;display:block;margin:20px auto;padding:15px 15px 20px;background-color:#0072ce;border-radius:10px;overflow:hidden}.manuales .texto{color:#fff;font-size:17px;line-height:22.1px;text-align:left;margin:0}.manuales ul{color:#0072ce;font-size:15px;line-height:18.2px;text-align:center;margin:10px 0 0;padding:0;list-style:none}.manuales ul .item{height:30px;line-height:30px;border-bottom:1px solid #0072ce;margin:0;padding:0;list-style-position:inside;text-align:left}.manuales ul .item a{width:100%;height:100%;display:inline;text-decoration:none;color:#fff}.manuales ul .item a:hover{color:#bfbfbf;text-decoration:underline}.manuales ul .item a span{margin:0;padding:0;position:relative;display:inline-block;line-height:20px}.manuales ul .item::before{display:none}.manuales .links-m{display:flex;position:relative;width:100%}.manuales .links-m ul{width:50%}@media only screen and (max-width:450px){.video-responsive iframe{height:100%!important}}                                                                                                  Alimento Seco Para Perro Nutra Nuggets Cordero Y Arroz 15kg                          Consiente a tu mejor amigo con el Alimento Seco Nutra Nuggets Cordero y Arroz, un alimento seco especialmente diseñado para perros. Con un delicioso sabor a cordero, este alimento es ideal para perros adultos y viene en una presentación de 15 kg.                                                                                                                                                                                  Características              Este alimento seco para perros, con ingrediente primario de cordero y arroz, ofrece una nutrición completa. Con un ancho de 47 cm, un largo de 15 cm y una altura de 61 cm, este alimento es fácil de almacenar. Cuenta con registro sanitario 6442AL.                                                                                           Complementa tu Alimento Seco Para Perro Nutra Nuggets Cordero Y Arroz 15kg                           Para complementar la alimentación de tu perro, considera la comida para perros, que ofrece una variedad de opciones para satisfacer sus necesidades nutricionales. También puedes explorar los productos de aseo para perros, que te ayudarán a mantener a tu mascota limpia y saludable.                               \",\n  \"productID\": \"118227\",\n  \"sku\": \"118227\",\n  \"gtin13\": \"null\",\n  \"depth\": \"null\",\n  \"height\": \"null\",\n  \"width\": \"47 cm\",\n  \"color\": \"\",\n  \"weight\": \"null\",\n  \"brand\": {\n    \"@type\": \"brand\",\n    \"name\": \"Nutra Nuggets\"\n  },\n  \"aggregateRating\": {\n    \"@type\": \"AggregateRating\",\n    \"ratingValue\": \"4.7\",\n    \"reviewCount\": \"23\",\n    \"bestRating\": \"5\",\n    \"worstRating\": \"1\"\n  },\n  \"reviews\": [\n    {\n      \"@type\": \"Review\",\n      \"id\": \"413112578\",\n      \"headline\": \"Excelente\",\n      \"reviewBody\": \"Es el alimento preferido de mi mascota y pagando y tuvo un descuento muy bueno\",\n      \"author\": {\n        \"@type\": \"Person\",\n        \"id\": \"7cz2xbsdxpcwhph3c2ydp7r3g\",\n        \"name\": \"Snoopy  080947\"\n      },\n      \"reviewRating\": {\n        \"@type\": \"Rating\",\n        \"ratingValue\": \"5\",\n        \"bestRating\": \"5\"\n      },\n      \"datePublished\": \"2026-10-13T14:01:17.000+00:00\",\n      \"image\": \"null\"\n    },\n    {\n      \"@type\": \"Review\",\n      \"id\": \"382604895\",\n      \"headline\": \"Excelente\",\n      \"reviewBody\": \"Buen producto\",\n      \"author\": {\n        \"@type\": \"Person\",\n   ",
+    "{\n    \"@type\": \"WebPage\",\n    \"name\": \"Comida Seca Para Perro Nutra Nuggets Con Sabor A Cordero & Arroz 15kg - Homecenter.com.co\",\n    \"url\": \"https://www.homecenter.com.co/homecenter-co/product/118227/comida-seca-para-perro-nutra-nuggets-con-sabor-a-cordero-y-arroz-15kg/118227/\",\n    \"breadcrumb\": {\n      \"@type\": \"BreadcrumbList\",\n      \"itemListElement\": [{\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"item\": {\n          \"@type\": \"Thing\",\n          \"name\": \"Mascotas\",\n          \"@id\": \"/homecenter-co/category/cat10018/mascotas/\"\n        }\n      },{\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"item\": {\n          \"@type\": \"Thing\",\n          \"name\": \"Perros\",\n          \"@id\": \"/homecenter-co/category/cat40698634/perros/\"\n        }\n      },{\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"item\": {\n          \"@type\": \"Thing\",\n          \"name\": \"Comida para Perros\",\n          \"@id\": \"/homecenter-co/category/cat1690028/comida-para-perros/\"\n        }\n      },{\n        \"@type\": \"ListItem\",\n        \"position\": 4,\n        \"item\": {\n          \"@type\": \"Thing\",\n          \"name\": \"Comida Seca Para Perro Nutra Nuggets Con Sabor A Cordero & Arroz 15kg\",\n          \"@id\": \"/homecenter-co/category/cat1690028/comida-seca-para-perro-nutra-nuggets-con-sabor-a-cordero-&-arroz-15kg/\"\n        }\n      }]\n    },\n    \"@context\": \"http://schema.org\"\n  }"
+   ],
+   "pistas": [
+    "\"price\": \"301900",
+    "\"price\":\"301.900",
+    "\"price\":\"20,12",
+    "\"price\":\"329.900"
+   ],
+   "inicio": ""
+  }
+ ],
+ "listas": [
+  {
+   "url": "https://laika.com.co/marcas/monge",
+   "status": 200,
+   "enlaces": [
+    "https://laika.com.co/marcas/monge",
+    "https://laika.com.mx/marcas/monge",
+    "https://laikamascotas.cl/marcas/monge"
+   ],
+   "locs": []
+  },
+  {
+   "url": "https://www.puppis.com.co/monge",
+   "status": 200,
+   "enlaces": [
+    "https://puppiscolombia.vtexassets.com/_v/public/assets/v1/bundle/css/asset.min.css?v=3&files=theme,puppiscolombia.header-ft@2.0.8$style.common,puppiscolombia.header-ft@2.0.8$style.small,puppiscolombia.header-ft@2.0.8$style.notsmall,puppiscolombia.header-ft@2.0.8$style.large,puppiscolombia.header-ft@2.0.8$style.xlarge&files=fonts,989db2448f309bfdd99b513f37c84b8f5794d2b5&files=npm,animate.css@3.7.0/animate.min.css&files=react~vtex.render-runtime@8.136.3,common&files=react~puppiscolombia.store-theme@4.0.10,DepartmentPopup,PlpBanners,MasPorMenos,SKUSelector,NotAvailableOnlineSummary,AddToCart,ClusterHighlights,SellingPrice,ListPrice,PrecoPorQuantidade,SubscriptionPrice,ProgressBar&files=react~vtex.store-components@3.179.1,Container,Logo,4,SearchBar,DiscountBadge&files=react~vtex.styleguide@9.146.16,0,Spinner,1,15,NumericStepper,Tooltip&files=react~vtex.search-result@3.150.3,2,NotFoundLayout,10,11,12,OrderByFlexible&files=react~vtex.admin-pages@4.59.3,HighlightOverlay&files=react~puppiscolombia.custom-pitchbar@1.0.6,Template&files=react~vtex.modal-layout@0.14.2,0&files=react~vtex.rich-text@0.16.1,index&files=react~puppiscolombia.header-ft@2.0.8,DeliveryModal,BackToTop,GlobalCss,BrandsHeader,0,MyAccountLinks,ClusterHighlights&files=react~vtex.flex-layout@0.21.6,0&files=react~puppiscolombia.component-generator@2.2.3,ComponentGenerator&files=react~puppiscolombia.menu-basic@1.0.5,0&files=react~vtex.delivery-promise-components@1.7.0,4&files=react~vtex.minicart@2.69.0,Minicart&files=react~vtex.search@2.19.2,Autocomplete&files=react~vtex.wish-list@1.20.1,AddProductBtn&files=react~vtex.product-summary@2.92.1,ProductSummaryImage&files=overrides,vtex.product-list@0.37.5$overrides,vtex.shelf-components@0.10.1$overrides,vtex.minicart@2.69.0$overrides,puppiscolombia.header-ft@2.0.8$overrides,puppiscolombia.header-ft@2.0.8$fonts,puppiscolombia.store-theme@4.0.10$overrides,puppiscolombia.store-theme@4.0.10$fonts&workspace=master",
+    "https://puppiscolombia.vtexassets.com/_v/public/assets/v1/published/vtex.wish-list@1.20.1/public/react/AddProductBtn.min.css?workspace=master",
+    "https://puppiscolombia.vtexassets.com/_v/public/assets/v1/published/vtex.product-summary@2.92.1/public/react/ProductSummaryImage.min.css?workspace=master",
+    "https://puppiscolombia.vtexassets.com/_v/public/vtex.styles-graphql/v1/overrides/vtex.product-list@0.37.5$overrides.css?v=1&workspace=master",
+    "https://www.puppis.com.co/monge",
+    "/perros/alimentos",
+    "/perros/alimentos/alimento-seco",
+    "/perros/alimentos/alimento-humedo",
+    "/1790?map=productClusterIds",
+    "/gatos/alimentos",
+    "/gatos/alimentos/alimento-seco",
+    "/gatos/alimentos/alimento-humedo",
+    "/peces/alimentos",
+    "/peces/alimentos/agua-dulce-tropical",
+    "/aves/alimento",
+    "/pequenos-mamiferos/conejo/alimentos",
+    "/pequenos-mamiferos/hamster/alimentos",
+    "/ofertas/alimentos-con-descuento",
+    "/monge",
+    "/alimento-para-gato-monge-vetsolution-gastointestinal/p",
+    "/alimento-para-perro-vetsolution-gastrointestinal/p",
+    "/alimento-para-perro-vetsolution-renal-oxalate/p",
+    "/alimento-humedo-para-perro-monge-fresh-pate-chicken-and-vegetables/p",
+    "/alimento-humedo-para-perro-monge-fresh-pate-with-duck/p",
+    "/alimento-para-perro-vetsolution-recovery/p",
+    "/alimento-humedo-para-perro-monge-grill-pouch-salmon/p",
+    "/alimento-para-gato-monge-vetsolution-urinary-struvite/p",
+    "/alimento",
+    "/alimento-para-perro-agility-gold-pequenos-adultos-piel",
+    "/alimento-para-perro-diamond-naturals-light-adult",
+    "/alimento-para-perro-taste-of-the-wild-pacific-salmon"
+   ],
+   "locs": []
+  },
+  {
+   "url": "https://ceba.com.co/collections/monge",
+   "status": 404,
+   "enlaces": [
+    "https://productreviews.shopifycdn.com",
+    "https://www.youtube.com/@ceba-productosyserviciosve6459",
+    "/collections/alimento-seco",
+    "/collections/alimento-seco-mantenimiento",
+    "/collections/alimento-seco-medicado-1",
+    "/collections/alimento-humedo-3",
+    "/collections/alimento-humedo-mantenimiento-1",
+    "/collections/alimento-humedo-medicado",
+    "/search?type=product&options%5Bprefix%5D=last&options%5Bunavailable_products%5D=last&q=product_type%3Aperros+AND+Aseo",
+    "/collections/alimento-seco-1",
+    "/collections/alimento-seco-mantenimiento-1",
+    "/collections/alimento-seco-medicado",
+    "/collections/alimento-humedo-1",
+    "/collections/alimento-humedo-mantenimiento",
+    "/collections/alimento-humedo-2",
+    "/search?type=product&options%5Bprefix%5D=last&options%5Bunavailable_products%5D=last&q=product_type%3Agatos+AND++Aseo"
+   ],
+   "locs": []
+  },
+  {
+   "url": "https://movet.co/sitemap.xml",
+   "status": 200,
+   "enlaces": [],
+   "locs": [
+    "https://movet.co",
+    "https://movet.co/nosotros",
+    "https://movet.co/clinicas",
+    "https://movet.co/servicios",
+    "https://movet.co/especialidades",
+    "https://movet.co/trabaja-con-nosotros",
+    "https://movet.co/aperturas",
+    "https://movet.co/legales/politica-de-cookies",
+    "https://movet.co/legales/proteccion-de-datos",
+    "https://movet.co/legales/autorizacion-tratamiento-datos",
+    "https://movet.co/clinicas/clinica-veterinaria-colina",
+    "https://movet.co/clinicas/clinica-veterinaria-chapinero",
+    "https://movet.co/clinicas/clinica-veterinaria-castilla",
+    "https://movet.co/clinicas/clinica-veterinaria-salitre",
+    "https://movet.co/clinicas/clinica-veterinaria-parkway",
+    "https://movet.co/clinicas/clinica-veterinaria-calle-80",
+    "https://movet.co/clinicas/clinica-veterinaria-calle-109",
+    "https://movet.co/clinicas/clinica-veterinaria-bulevar-niza",
+    "https://movet.co/clinicas/clinica-veterinaria-acuarela",
+    "https://movet.co/clinicas/movet-cedritos",
+    "https://movet.co/clinicas/clinica-veterinaria-movet-express",
+    "https://movet.co/clinicas/clinica-veterinaria-ciudad-montes",
+    "https://movet.co/clinicas/movet-express-170",
+    "https://movet.co/clinicas/movet-express-calle-80",
+    "https://movet.co/clinicas/clinica-veterinaria-fabricato",
+    "https://movet.co/clinicas/clinica-veterinaria-laureles",
+    "https://movet.co/clinicas/movet-express-san-juan",
+    "https://movet.co/clinicas/movet-express-manizales",
+    "https://movet.co/clinicas/movet-express-pereira",
+    "https://movet.co/servicios/urgencias-24-horas",
+    "https://movet.co/servicios/consulta",
+    "https://movet.co/servicios/hospitalizacion-para-mascotas",
+    "https://movet.co/servicios/laboratorio-clinico",
+    "https://movet.co/servicios/farmacia",
+    "https://movet.co/servicios/vacunacion-para-mascotas",
+    "https://movet.co/servicios/imagenes-diagnosticas",
+    "https://movet.co/servicios/salas-quirurgicas-cirugia",
+    "https://movet.co/servicios/esterilizacion-y-castracion",
+    "https://movet.co/servicios/certificado-de-viaje",
+    "https://movet.co/servicios/bano-y-peluqueria",
+    "https://movet.co/especialidades/odontologia",
+    "https://movet.co/especialidades/ortopedia",
+    "https://movet.co/especialidades/oncologia",
+    "https://movet.co/especialidades/cardiologia",
+    "https://movet.co/especialidades/neurologia",
+    "https://movet.co/especialidades/oftalmologia",
+    "https://movet.co/especialidades/nutricion",
+    "https://movet.co/especialidades/nefrologia"
+   ]
+  },
+  {
+   "url": "https://movet.co/",
+   "status": 200,
+   "enlaces": [],
+   "locs": []
+  }
+ ]
+}
