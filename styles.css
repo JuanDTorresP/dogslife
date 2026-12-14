@@ -491,3 +491,15 @@ fieldset.campo legend { font-size: .8125rem; font-weight: 600; color: var(--suav
 .perro-agregar { grid-column: 1 / -1; justify-content: center; border-style: dashed; padding-top: 8px; padding-bottom: 8px; }
 .perro-agregar svg { width: 18px; height: 18px; }
 .tabla .enlace svg { width: 14px; height: 14px; vertical-align: -2px; }
+
+/* Ración diaria */
+.racion { margin-top: 20px; }
+.racion-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+.racion-g { font-size: 2rem; font-weight: 700; color: var(--verde-900); }
+.racion-metodos { list-style: none; margin: 14px 0 8px; padding: 0; }
+.racion-metodos li { padding: 10px 12px; border: 1px solid var(--borde); border-radius: 12px; margin-top: 8px; }
+.racion-metodos li.usado { border-color: var(--verde-700); background: color-mix(in srgb, var(--verde-700) 6%, transparent); }
+.racion-fila { display: flex; justify-content: space-between; gap: 12px; }
+.racion-metodos .ayuda { margin-top: 4px; overflow-wrap: anywhere; }
+fieldset.campo textarea, fieldset.campo select, fieldset.campo input[type=text] { width: 100%; margin-top: 6px; }
+@media (prefers-color-scheme: dark) { .racion-g { color: var(--verde-700); } }
