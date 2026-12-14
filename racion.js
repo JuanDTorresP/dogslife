@@ -111,3 +111,16 @@ export function tablaATexto(t) {
   return [...(t.base === 'pesoAdulto' ? [`edades: ${(t.edadesMeses || []).join('; ')}`] : []),
     ...t.filas.map(f => `${fmt(f.pesoKg)}: ${f.gramos.map(fmt).join('; ')}`)].join('\n');
 }
+
+/**
+ * Fila de la tabla de cachorros para un peso adulto: gramos por cada edad de la tabla,
+ * interpolando entre las dos filas de peso más cercanas. null si el peso queda fuera de la tabla.
+ */
+export function filaPesoAdulto(tabla, pesoAdulto) {
+  if (tabla?.base !== 'pesoAdulto' || !tabla.filas?.length || !(pesoAdulto > 0)) return null;
+  const filas = [...tabla.filas].sort((a, b) => a.pesoKg - b.pesoKg);
+  const rp = rodear(filas.map(f => f.pesoKg), pesoAdulto);
+  if (!rp) return null;
+  const [a, b] = [filas[rp[0]], filas[rp[1]]];
+  return (tabla.edadesMeses || []).map((m, i) => ({ meses: m, gramos: interp(pesoAdulto, a.pesoKg, b.pesoKg, a.gramos[i], b.gramos[i]) }));
+}

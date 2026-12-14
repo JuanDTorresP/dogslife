@@ -506,3 +506,6 @@ fieldset.campo textarea, fieldset.campo select, fieldset.campo input[type=text] 
 .racion-aviso { display: block; margin: 6px 0; padding: 6px 10px; border-radius: 10px; font-size: .8125rem; font-weight: 600;
   background: color-mix(in srgb, var(--dorado) 22%, transparent); color: #8A5F10; }
 @media (prefers-color-scheme: dark) { .racion-aviso { color: var(--dorado); } }
+.racion-tabla { margin: 12px 0; }
+.racion-tabla .tabla th, .racion-tabla .tabla td { text-align: center; padding: 6px 8px; white-space: nowrap; }
+.racion-tabla .actual { background: color-mix(in srgb, var(--verde-700) 14%, transparent); font-weight: 700; }
