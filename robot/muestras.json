@@ -1,22 +1,37 @@
 {
+ "robots": "# robots.txt — Dido Veterinaria\n# La URL del Sitemap debe coincidir con `storeUrl` de discovery.config.js.\n\nUser-agent: *\nAllow: /\nDisallow: /checkout\nDisallow: /account\nDisallow: /login\nDisallow: /api/\nDisallow: /*?*facets=\nDisallow: /*&facets=\n\n# Buscadores y asistentes de IA: acceso permitido de forma explícita.\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nUser-agent: meta-externalagent\nAllow: /\nDisallow: /checkout\nDisallow: /account\nDisallow: /login\nDisallow: /api/\n\nSitemap: https://www.didopet.com/sitemap.xml\n",
+ "permitidoApi": false,
  "status": 200,
- "variantes": [
+ "resumen": [
   {
-   "etiqueta": "Agility Gold Grandes Adultos",
-   "kg": null,
-   "precio": 32800,
-   "precioNormal": null,
-   "disponible": true
+   "nombre": "Agility Gold Grandes Adultos",
+   "items": [
+    {
+     "n": "AGILITY GOLD GRANDES ADULTOS - 3 Kg",
+     "precio": 64200,
+     "lista": 64200,
+     "cant": 99999
+    },
+    {
+     "n": "AGILITY GOLD GRANDES ADULTOS - 15 Kg",
+     "precio": 304500,
+     "lista": 304500,
+     "cant": 99999
+    },
+    {
+     "n": "AGILITY GOLD GRANDES ADULTOS - 1.5 Kg",
+     "precio": 32800,
+     "lista": 32800,
+     "cant": 99999
+    },
+    {
+     "n": "AGILITY GOLD GRANDES ADULTOS - 8Kg",
+     "precio": 165700,
+     "lista": 165700,
+     "cant": 100
+    }
+   ]
   }
  ],
- "frag": {
-  "skuJson": null,
-  "bestPrice": null,
-  "\"skus\"": null,
-  "commertialOffer": null,
-  "items.0": null,
-  "15 kg": null,
-  "15kg": null,
-  "Kg": "tamina D3 colecalciferol, probióticos (Lactobacilos, Bifidobacterias, Enterococos), tocoferoles y aceite de romero como conservantes. &lt;br /&gt;&lt;br /&gt;&lt;strong&gt;Guía de alimentación: Peso (Kg)  / Ración diaria&lt;/strong&gt;&lt;br /&gt;6 – 9 --------- 112 – 140 gramos&lt;br /&gt;9.5 – 16 --------- 140 – 224 gramos&lt;br /&gt;16.5 – 22.5 --------- 224 – 261 gramos&lt;br /&gt;23 – 34 ---------&lt;strong&gt; &lt;/strong&gt;261 – 336 gramos&lt;br /&gt;34.5 – 45 --------- 336 – 411 gramos&lt;br /&gt;+ 45 --------- 411 g más 37 g por cada 4.5 Kg de peso adicional\" data-next-head=\"\"/><meta property=\"og:title\" content=\"Agility Gold Grandes Adultos\" data-next-head=\"\"/><meta property=\"og:description\" content=\"&lt;strong&gt;Agility Gold&lt;/strong&gt; es una línea de alimentos para perros "
- }
+ "inicio": "[{\"productId\":\"525\",\"productName\":\"Agility Gold Grandes Adultos\",\"brand\":\"Agility Gold\",\"brandId\":2000030,\"brandImageUrl\":null,\"linkText\":\"agility-gold-grandes-adultos-\",\"productReference\":\"7707205151225\",\"productReferenceCode\":null,\"categoryId\":\"7\",\"productTitle\":\"Agility Gold Grandes Adultos\",\"met"
 }
