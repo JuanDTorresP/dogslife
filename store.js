@@ -13,7 +13,7 @@
 // La estructura anterior (perros/klaus, perros/limon) solo se LEE para copiarla.
 // Esta versión nunca escribe ni borra nada en perros/.
 
-import { firebaseConfig, correosPermitidos } from './firebase-config.js?v=17';
+import { firebaseConfig, correosPermitidos } from './firebase-config.js?v=18';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
 export const PERROS_ANTERIORES = ['klaus', 'limon'];

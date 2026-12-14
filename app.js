@@ -1,8 +1,9 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=17';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=17';
-import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=17';
-import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=17';
-import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=17';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=18';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=18';
+import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=18';
+import { CATALOGO_RAZAS } from './datos-catalogo-razas.js?v=18';
+import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=18';
+import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=18';
 
 /* =========================================================
    Definiciones
@@ -306,12 +307,16 @@ const tamanoDe = id => estado.perfiles[id]?.tamano || TAMANO_RAZA[razaDe(id)?.ta
 const concentradoDe = id => estado.catalogo.find(c => c.id === estado.perfiles[id]?.concentradoId) || null;
 const nombreConc = c => c ? `${c.marca || ''} ${c.referencia || c.nombre || ''}`.trim() : '';
 const textoAlimento = id => nombreConc(concentradoDe(id)) || estado.perfiles[id]?.alimento || '';
-// Concentrados que sirven para la mascota: misma especie y su tamaño (o todos si no tiene tamaño).
+// Concentrados que sirven para la mascota: misma especie; los de una raza específica solo para esa raza
+// y los generales según su tamaño. Primero los de su raza, luego los de su etapa de vida.
 function concentradosPara(id) {
-  const p = estado.perfiles[id] || {}, esp = p.especie || 'perro', tam = tamanoDe(id);
+  const p = estado.perfiles[id] || {}, esp = p.especie || 'perro', tam = tamanoDe(id), raza = razaDe(id)?.id;
+  const etapa = etapaDe(id)?.clave;
+  const orden = c => (c.razas?.length ? 0 : 2) + (etapa && c.etapaVida && c.etapaVida !== etapa ? 1 : 0);
   return estado.catalogo
-    .filter(c => !c.descontinuado && (c.especie || 'perro') === esp && (!tam || (c.tamanos || []).includes(tam)))
-    .sort((a, b) => nombreConc(a).localeCompare(nombreConc(b), 'es'));
+    .filter(c => !c.descontinuado && (c.especie || 'perro') === esp
+      && (c.razas?.length ? c.razas.includes(raza) : (!tam || (c.tamanos || []).includes(tam))))
+    .sort((a, b) => orden(a) - orden(b) || nombreConc(a).localeCompare(nombreConc(b), 'es'));
 }
 function opcionesCatalogo(id, actual) {
   const lista = concentradosPara(id);
@@ -319,8 +324,8 @@ function opcionesCatalogo(id, actual) {
     const c = estado.catalogo.find(x => x.id === actual);
     if (c) lista.unshift(c);
   }
-  return [['', lista.length ? 'Sin elegir' : 'No hay concentrados para su especie y tamaño'],
-    ...lista.map(c => [c.id, `${nombreConc(c)}${c.etapa ? ' · ' + c.etapa : ''}`])];
+  return [['', lista.length ? 'Sin elegir' : 'No hay concentrados para su raza y tamaño'],
+    ...lista.map(c => [c.id, `${c.razas?.length ? '★ ' : ''}${nombreConc(c)}${c.etapa ? ' · ' + c.etapa : ''}`])];
 }
 const sexoClave = p => p.sexo === 'Hembra' ? 'hembra' : p.sexo === 'Macho' ? 'macho' : null;
 // Rango [mín, máx] según sexo; sin sexo, se usa el rango que cubre a ambos.
@@ -902,7 +907,7 @@ function racionDe(id) {
   if (!falta && !principal && refTabla) falta = refTabla.error;
   if (!falta && !principal) {
     falta = DATOS_FABRICANTES[c.id] && !c.tablaFabricante?.filas?.length && !tiene(c.kcalKg)
-      ? 'Faltan los datos oficiales de este concentrado: entra a Catálogo y toca “Cargar datos de los fabricantes”.'
+      ? 'Faltan los datos oficiales de este concentrado: entra a Catálogo y toca “Cargar concentrados y datos de los fabricantes”.'
       : !tiene(c.kcalKg) && !c.tablaFabricante?.filas?.length
         ? 'Este concentrado no tiene tabla ni calorías: cópialas de la etiqueta del bulto en Catálogo → Editar.'
         : metodos.map(m => m.error).filter(Boolean)[0] || 'Faltan datos para calcularla.';
@@ -1399,21 +1404,22 @@ function vistaCatalogo() {
   const filas = [...estado.catalogo].sort((a, b) => nombreConc(a).localeCompare(nombreConc(b), 'es'));
   return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">Catálogo de concentrados</h1>
       <p class="seccion-sub">${filas.length} concentrados. Es común a todos los hogares; solo los administradores lo editan.</p></div>
-      <div class="botones"><button class="btn btn-sec" data-accion="cargar-fabricantes">Cargar datos de los fabricantes</button>
+      <div class="botones"><button class="btn btn-sec" data-accion="cargar-fabricantes">Cargar concentrados y datos de los fabricantes</button>
       <button class="btn btn-primario" data-accion="nuevo-conc">${ico('mas')}Agregar concentrado</button></div></div>
+    ${faltantesCatalogo().length ? `<p class="racion-aviso">Hay ${plural(faltantesCatalogo().length, 'concentrado listo', 'concentrados listos')} para agregar (por raza y por tamaño, con su tabla oficial de ración). Toca “Cargar concentrados y datos de los fabricantes”.</p>` : ''}
     <section class="card"><div class="tabla-envoltura"><table class="tabla">
       <thead><tr><th>Concentrado</th><th>Proteína</th><th>Grasa</th><th>Bulto</th></tr></thead>
       <tbody>${filas.map(c => `<tr class="${c.descontinuado ? 'apagada' : ''}">
         <td><strong>${esc(c.marca || '')}</strong><br>${esc(c.referencia || c.nombre || '')}${c.descontinuado ? ' <span class="chip neutro">Descontinuado</span>' : ''}
-          <br><small>${[etiqueta(ESPECIES, c.especie), (c.tamanos || []).map(t => etiqueta(TAMANOS, t)).join(', '), c.etapa].filter(Boolean).map(esc).join(' · ')}</small>
+          <br><small>${[etiqueta(ESPECIES, c.especie), (c.tamanos || []).map(t => etiqueta(TAMANOS, t)).join(', '), c.etapa, c.razas?.length ? 'Raza: ' + c.razas.map(r => RAZAS[r]?.nombre || r).join(', ') : ''].filter(Boolean).map(esc).join(' · ')}</small>
           <br>${c.tablaFabricante?.filas?.length ? '<span class="chip bien">Tabla de ración</span>' : tiene(c.kcalKg) ? '<span class="chip neutro">Solo kcal/kg</span>' : '<span class="chip aviso">Sin datos de ración</span>'}
           <br><button class="enlace" data-accion="editar-conc" data-cid="${esc(c.id)}">Editar ${ico('flecha')}</button></td>
-        <td>${tiene(c.proteina) ? num(c.proteina) + ' %' : '—'}${tiene(c.proteina) && c.proteina > 25 ? '<br><span class="chip aviso">&gt; 25 %</span>' : ''}</td>
+        <td>${tiene(c.proteina) ? num(c.proteina) + ' %' : '—'}${tiene(c.proteina) && c.proteina > 25 && (c.tamanos || []).includes('gigante') ? '<br><span class="chip aviso">&gt; 25 %</span>' : ''}</td>
         <td>${tiene(c.grasa) ? num(c.grasa) + ' %' : '—'}</td>
         <td>${(c.presentaciones || []).map(k => num(k) + ' kg').join(', ') || '—'}</td>
 </tr>`).join('')}</tbody>
     </table></div>
-    <p class="ayuda">La alerta “&gt; 25 %” es el criterio de proteína de tu Excel; conviene validarlo con el veterinario.
+    <p class="ayuda">La alerta “&gt; 25 %” es el criterio de proteína de tu Excel para razas gigantes; conviene validarlo con el veterinario.
       “Tabla de ración” quiere decir que la app tiene la tabla oficial de gramos diarios del fabricante.
       Para los que dicen “Sin datos de ración”, copia la tabla de la etiqueta del bulto en “Editar”.</p></section>`;
 }
@@ -1467,9 +1473,21 @@ async function guardarConcentrado(form) {
 }
 
 // Agrega a los concentrados del catálogo los datos oficiales que falten (no reemplaza lo que ya haya).
+// Concentrados de razas y tamaños (datos-catalogo-razas.js) que todavía no están en el catálogo.
+const faltantesCatalogo = () => CATALOGO_RAZAS.filter(n => !estado.catalogo.some(c => c.id === n.id));
 async function cargarFabricantes() {
-  let n = 0;
+  let n = 0, nuevos = 0;
+  if (!estado.catalogo.length) { toast('Espera a que cargue el catálogo e intenta de nuevo'); return; }
   try {
+    for (const it of faltantesCatalogo()) {
+      const { id, url, tablaFabricante, ...campos } = it;
+      const doc = Object.fromEntries(Object.entries(campos).filter(([, v]) => v != null));
+      doc.fuente = `${it.marca}, página oficial del producto en Colombia`;
+      doc.urlFuente = url;
+      doc.presentaciones = [];
+      if (tablaFabricante) doc.tablaFabricante = tablaParaGuardar(tablaFabricante);
+      await store.guardarConcentrado(id, doc); nuevos++;
+    }
     for (const [cid, f] of Object.entries(DATOS_FABRICANTES)) {
       const c = estado.catalogo.find(x => x.id === cid);
       if (!c) continue;
@@ -1478,7 +1496,8 @@ async function cargarFabricantes() {
       if (!c.tablaFabricante?.filas?.length && f.tablaFabricante) nuevo.tablaFabricante = tablaParaGuardar(f.tablaFabricante);
       if (Object.keys(nuevo).length) { await store.guardarConcentrado(cid, nuevo); n++; }
     }
-    toast(n ? `Datos oficiales agregados a ${plural(n, 'concentrado', 'concentrados')}` : 'El catálogo ya tenía todos los datos oficiales');
+    toast(nuevos || n ? [nuevos ? `${plural(nuevos, 'concentrado nuevo', 'concentrados nuevos')} en el catálogo` : '', n ? `datos oficiales en ${plural(n, 'concentrado', 'concentrados')}` : ''].filter(Boolean).join(' y ')
+      : 'El catálogo ya tenía todos los concentrados y datos oficiales');
   } catch (e) { errorAccion(e); }
 }
 
