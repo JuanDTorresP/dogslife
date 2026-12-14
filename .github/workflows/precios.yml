@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: node robot/precios.mjs
       - name: Publicar precios
@@ -24,4 +24,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add precios/precios.json precios/historial.json
           git commit -m "Robot: precios del $(TZ=America/Bogota date +%d/%m/%Y)" || exit 0
-          git pull --rebase -q && git push
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 10; done

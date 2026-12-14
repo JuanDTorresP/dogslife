@@ -24,10 +24,6 @@
   "animals": {
    "tipo": "vtex",
    "nombre": "Animals"
-  },
-  "dido": {
-   "tipo": "vtex",
-   "nombre": "DIDO"
   }
  },
  "enlaces": [
@@ -277,46 +273,6 @@
    "concentradoId": "purina-pro-plan-large-breed-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-proplan-puppy-large-breed/p"
-  },
-  {
-   "concentradoId": "agility-gold-gran-adulto-razas-grandes",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/agility-gold-grandes-adultos-/p"
-  },
-  {
-   "concentradoId": "diamond-naturals-skin-coat-salmon",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/diamond-perro-skyn---coat-formula-/p"
-  },
-  {
-   "concentradoId": "hill-s-science-diet-adult-large-breed",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/hill-s-science-diet-adult-large-breed-comida-para-perro-razas-grandes/p"
-  },
-  {
-   "concentradoId": "nutra-nuggets-lamb-rice-adult",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/nutra-nuggets-lamb-meal-and-rice-/p"
-  },
-  {
-   "concentradoId": "nutra-nuggets-puppy",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/nutra-nuggets-puppy-/p"
-  },
-  {
-   "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/taste-of-the-wild-pacific-stream-/p"
-  },
-  {
-   "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/taste-of-the-wild-pacific-puppy-/p"
-  },
-  {
-   "concentradoId": "taste-of-the-wild-sierra-mountain-cordero",
-   "tiendaId": "dido",
-   "url": "https://www.didopet.com/taste-of-the-wild-sierra-mountain-5lb/p"
   }
  ]
 }
