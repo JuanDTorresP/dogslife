@@ -1,11 +1,11 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=19';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=19';
-import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=19';
-import { CATALOGO_RAZAS } from './datos-catalogo-razas.js?v=19';
-import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=19';
-import { RAZAS_GATO, CRIOLLOS_GATO, criolloGatoDe, VACUNAS_GATO } from './gatos.js?v=19';
-import { CATALOGO_GATOS } from './datos-catalogo-gatos.js?v=19';
-import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=19';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=20';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=20';
+import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=20';
+import { CATALOGO_RAZAS } from './datos-catalogo-razas.js?v=20';
+import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=20';
+import { RAZAS_GATO, CRIOLLOS_GATO, criolloGatoDe, VACUNAS_GATO } from './gatos.js?v=20';
+import { CATALOGO_GATOS } from './datos-catalogo-gatos.js?v=20';
+import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=20';
 
 /* =========================================================
    Definiciones
@@ -554,7 +554,7 @@ function renderSidebar() {
   const nav = [
     ['dashboard', 'casa', 'Dashboard'],
     ['perfil', 'huella', `Perfil de ${esc(nombreDe(id))}`],
-    ['raza', 'perro', 'Raza y estándar'],
+    ['raza', id && esGato(id) ? 'huella' : 'perro', 'Raza y estándar'],
     ['crecimiento', 'tendencia', 'Crecimiento'],
     ['salud', 'corazon', 'Salud'],
     ['veterinario', 'estetoscopio', 'Veterinario'],
