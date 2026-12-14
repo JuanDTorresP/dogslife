@@ -1,6 +1,6 @@
 // Service worker: permite abrir la app sin señal y que cargue rápido.
 // Cambia VERSION cada vez que subas cambios para que los teléfonos tomen la nueva versión.
-const VERSION = 'v16';
+const VERSION = 'v17';
 const CACHE = 'perros-' + VERSION;
 const BASE = [
   './', './index.html', './manifest.webmanifest',
@@ -9,7 +9,7 @@ const BASE = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -26,9 +26,11 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   // Archivos propios: primero la red (para ver cambios), y si no hay señal, la copia guardada.
+  // cache: 'no-cache' obliga a preguntarle a GitHub si hay versión nueva, en vez de usar
+  // la copia del navegador (GitHub Pages la deja guardada hasta 10 minutos).
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req, { cache: 'no-cache' }).then(res => {
         if (res.ok) { const copia = res.clone(); caches.open(CACHE).then(c => c.put(req, copia)); }
         return res;
       }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html')))
