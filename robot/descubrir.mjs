@@ -12,7 +12,7 @@ const TIENDAS = {
   animals: ['https://www.animalsveterinaria.com'],
 };
 // Concentrados secos para perro de raza pequeña o toy (no gato, no húmedos, no snacks).
-const PEQUENOS = /(mini|small|peque|toy|x[-_ ]?small|yorkshire|yorki|chihuahua|poodle|shih|minis)/i;
+const PEQUENOS = /(mini|small|peque|toy|x[-_ ]?small|yorkshire|yorki|chihuahua|poodle|shih|minis|medium|mediano|large|grande|maxi|giant|gigante|bulldog|labrador|golden|pastor|schnauzer|beagle|boxer|dachshund|salchicha|pug|french|razas?)/i;
 const NO = /(gato|cat[-_]|felin|kitten|lata|sobre|pouch|humed|wet|snack|galleta|premio|treat|arena|juguete|cama|collar|pate|pat[eé]|mousse|stew|loaf)/i;
 const MARCAS = { test: u => PEQUENOS.test(u) && !NO.test(u) && /(perro|dog|canin|adult|puppy|cachorro|alimento|concentrado|royal|pro[-_ ]?plan|hill|monge|taste|equilibrio|chunky|agility|diamond|eukanuba|brit|farmina|n[-_]?d|nulo|acana|orijen|nutra|vet|br[-_]for|max|dog[-_]?chow|pedigree|oh[-_]?maigad|natural)/i.test(u) };
 const salida = { fecha: new Date().toISOString(), tiendas: {} };
