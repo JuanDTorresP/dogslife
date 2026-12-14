@@ -1,9 +1,9 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=18';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=18';
-import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=18';
-import { CATALOGO_RAZAS } from './datos-catalogo-razas.js?v=18';
-import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=18';
-import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=18';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=19';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=19';
+import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=19';
+import { CATALOGO_RAZAS } from './datos-catalogo-razas.js?v=19';
+import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=19';
+import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=19';
 
 /* =========================================================
    Definiciones
@@ -116,7 +116,7 @@ const estado = {
   grafica: 'kg',
   hogar: null, hogarDatos: {}, miembros: [], sinHogar: false, errorHogar: null, invitado: false, invitaciones: [], creandoHogar: false,
   perfiles: {}, registros: {}, mascotasListas: false,
-  catalogo: [], tiendas: [], conteos: null, migrando: null, precios: null, preciosTodos: false,
+  catalogo: [], tiendas: [], conteos: null, migrando: null, precios: null, preciosTodos: false, catalogoDe: null,
   subs: [], subsRegs: {},
 };
 let store = null;
@@ -1400,28 +1400,44 @@ const CAMPOS_CONC = [
   { k: 'fuente', l: 'Fuente de los datos', t: 'text', ayuda: 'Ej.: etiqueta del bulto, página oficial' },
 ];
 const listaKg = v => String(v || '').split(';').map(x => Number(x.trim().replace(',', '.'))).filter(n => Number.isFinite(n) && n > 0);
+// Mascota cuyo catálogo se muestra: la elegida en el filtro, o la mascota abierta; 'todos' muestra todo.
+function catalogoDeQuien() {
+  const q = estado.catalogoDe || estado.perro || 'todos';
+  return q === 'todos' || IDS.includes(q) ? q : 'todos';
+}
+function filtroMascotas(actual, accion, total) {
+  return `<div class="botones" style="margin-bottom:14px">${IDS.map(id => `<button class="btn ${actual === id ? 'btn-primario' : 'btn-sec'} btn-mini" data-accion="${accion}" data-quien="${esc(id)}">Para ${esc(nombreDe(id))}</button>`).join('')}
+    <button class="btn ${actual === 'todos' ? 'btn-primario' : 'btn-sec'} btn-mini" data-accion="${accion}" data-quien="todos">Todos${total != null ? ` (${total})` : ''}</button></div>`;
+}
 function vistaCatalogo() {
-  const filas = [...estado.catalogo].sort((a, b) => nombreConc(a).localeCompare(nombreConc(b), 'es'));
+  const quien = catalogoDeQuien();
+  const filas = quien === 'todos' ? [...estado.catalogo].sort((a, b) => nombreConc(a).localeCompare(nombreConc(b), 'es')) : concentradosPara(quien);
+  const raza = quien !== 'todos' ? razaDe(quien) : null, tam = quien !== 'todos' ? tamanoDe(quien) : '';
+  const sub = quien === 'todos'
+    ? `${filas.length} concentrados en total. Es común a todos los hogares; solo los administradores lo editan.`
+    : `${plural(filas.length, 'concentrado sirve', 'concentrados sirven')} para ${esc(nombreDe(quien))}${raza ? ` (${esc(raza.nombre)}` : ''}${tam ? `${raza ? ', ' : ' ('}tamaño ${esc(etiqueta(TAMANOS, tam).toLowerCase())})` : raza ? ')' : ''}: primero los de su raza (★), luego los de su tamaño.`;
   return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">Catálogo de concentrados</h1>
-      <p class="seccion-sub">${filas.length} concentrados. Es común a todos los hogares; solo los administradores lo editan.</p></div>
+      <p class="seccion-sub">${sub}</p></div>
       <div class="botones"><button class="btn btn-sec" data-accion="cargar-fabricantes">Cargar concentrados y datos de los fabricantes</button>
       <button class="btn btn-primario" data-accion="nuevo-conc">${ico('mas')}Agregar concentrado</button></div></div>
     ${faltantesCatalogo().length ? `<p class="racion-aviso">Hay ${plural(faltantesCatalogo().length, 'concentrado listo', 'concentrados listos')} para agregar (por raza y por tamaño, con su tabla oficial de ración). Toca “Cargar concentrados y datos de los fabricantes”.</p>` : ''}
+    ${filtroMascotas(quien, 'catalogo-de', estado.catalogo.length)}
+    ${!filas.length ? `<section class="card"><p class="vacio">${faltantesCatalogo().length ? 'Todavía no hay concentrados para esta mascota: toca “Cargar concentrados y datos de los fabricantes”.' : 'No hay concentrados para su raza y tamaño. Revisa la raza y el tamaño en su perfil.'}</p></section>` : `
     <section class="card"><div class="tabla-envoltura"><table class="tabla">
-      <thead><tr><th>Concentrado</th><th>Proteína</th><th>Grasa</th><th>Bulto</th></tr></thead>
+      <thead><tr><th>Concentrado</th><th>Proteína</th><th>Grasa</th><th>Precio más bajo por kg</th></tr></thead>
       <tbody>${filas.map(c => `<tr class="${c.descontinuado ? 'apagada' : ''}">
-        <td><strong>${esc(c.marca || '')}</strong><br>${esc(c.referencia || c.nombre || '')}${c.descontinuado ? ' <span class="chip neutro">Descontinuado</span>' : ''}
+        <td><strong>${c.razas?.length ? '★ ' : ''}${esc(c.marca || '')}</strong><br>${esc(c.referencia || c.nombre || '')}${c.descontinuado ? ' <span class="chip neutro">Descontinuado</span>' : ''}
           <br><small>${[etiqueta(ESPECIES, c.especie), (c.tamanos || []).map(t => etiqueta(TAMANOS, t)).join(', '), c.etapa, c.razas?.length ? 'Raza: ' + c.razas.map(r => RAZAS[r]?.nombre || r).join(', ') : ''].filter(Boolean).map(esc).join(' · ')}</small>
           <br>${c.tablaFabricante?.filas?.length ? '<span class="chip bien">Tabla de ración</span>' : tiene(c.kcalKg) ? '<span class="chip neutro">Solo kcal/kg</span>' : '<span class="chip aviso">Sin datos de ración</span>'}
           <br><button class="enlace" data-accion="editar-conc" data-cid="${esc(c.id)}">Editar ${ico('flecha')}</button></td>
         <td>${tiene(c.proteina) ? num(c.proteina) + ' %' : '—'}${tiene(c.proteina) && c.proteina > 25 && (c.tamanos || []).includes('gigante') ? '<br><span class="chip aviso">&gt; 25 %</span>' : ''}</td>
         <td>${tiene(c.grasa) ? num(c.grasa) + ' %' : '—'}</td>
-        <td>${(c.presentaciones || []).map(k => num(k) + ' kg').join(', ') || '—'}</td>
+        <td>${mejorOferta(c.id) ? `${cop(mejorOferta(c.id).porKg)}<br><small>${presentacion(mejorOferta(c.id).kg)} en ${esc(nombreTienda(mejorOferta(c.id).tiendaId))}</small>${ofertasDe(c.id).some(o => o.promo && o.disponible !== false) ? '<br><span class="chip aviso">Promo</span>' : ''}` : '<small>Sin precio en línea</small>'}</td>
 </tr>`).join('')}</tbody>
     </table></div>
     <p class="ayuda">La alerta “&gt; 25 %” es el criterio de proteína de tu Excel para razas gigantes; conviene validarlo con el veterinario.
       “Tabla de ración” quiere decir que la app tiene la tabla oficial de gramos diarios del fabricante.
-      Para los que dicen “Sin datos de ración”, copia la tabla de la etiqueta del bulto en “Editar”.</p></section>`;
+      Para los que dicen “Sin datos de ración”, copia la tabla de la etiqueta del bulto en “Editar”.</p></section>`}`;
 }
 function abrirConcentrado(c = null) {
   const v = c ? { ...c, presentaciones: (c.presentaciones || []).map(k => String(k).replace('.', ',')).join('; ') } : { especie: 'perro' };
@@ -1510,6 +1526,7 @@ async function cargarPrecios() {
     if (r.ok) { estado.precios = await r.json(); render(); }
   } catch { /* sin señal: se intenta de nuevo al volver a abrir */ }
 }
+const mejorOferta = cid => ofertasDe(cid).find(o => o.disponible !== false) || null;
 const nombreTienda = tid => estado.tiendas.find(t => t.id === tid)?.nombre || tid;
 const diasDesde = f => Math.round((hoy() - aFecha(f)) / 86400000);
 // Ofertas de un concentrado, de la más barata a la más cara por kg (las agotadas al final).
@@ -1517,7 +1534,7 @@ function ofertasDe(cid) {
   return (estado.precios?.items || []).filter(i => i.concentradoId === cid)
     .sort((a, b) => (a.disponible === false) - (b.disponible === false) || a.porKg - b.porKg);
 }
-const presentacion = kgv => kgv >= 1 ? `${num(kgv)} kg` : `${num(kgv * 1000, 0)} g`;
+const presentacion = kgv => kgv >= 1 ? `${num(kgv, kgv < 10 ? 2 : 1)} kg` : `${num(kgv * 1000, 0)} g`;
 function filaOferta(o, mejor) {
   const viejo = diasDesde(o.fecha) > 3;
   return `<tr class="${o.disponible === false ? 'apagada' : ''}">
@@ -1581,18 +1598,47 @@ const CAMPOS_TIENDA = [
   { k: 'sitio', l: 'Sitio web', t: 'url', ayuda: 'https://…' },
   { k: 'notas', l: 'Notas', t: 'textarea' },
 ];
+// Por qué una tienda no tiene precios del robot (revisado el 14/12/2026).
+const SIN_ROBOT = {
+  agrocampo: 'Su sitio bloquea la consulta automática de precios.',
+  movet: 'No vende concentrados en línea (solo clínicas).',
+  'mercado-libre': 'Su consulta de precios exige una cuenta de desarrollador.',
+  rappi: 'Los precios solo se ven dentro de la app de Rappi.',
+  dido: 'Su sitio no permite leer los tamaños de bulto de forma automática.',
+};
 function vistaTiendas() {
   const filas = [...estado.tiendas].sort((a, b) => (a.nombre || '').localeCompare(b.nombre || '', 'es'));
+  const items = estado.precios?.items || [];
+  const quien = catalogoDeQuien();
+  const ids = quien === 'todos' ? null : new Set(concentradosPara(quien).map(c => c.id));
+  const delQuien = items.filter(i => !ids || ids.has(i.concentradoId));
+  const conc = cid => nombreConc(estado.catalogo.find(c => c.id === cid)) || cid;
+  const comeId = quien !== 'todos' ? estado.perfiles[quien]?.concentradoId : null;
   return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">Tiendas</h1>
-      <p class="seccion-sub">${filas.length} tiendas para comparar precios. Los precios llegan en la siguiente etapa.</p></div>
+      <p class="seccion-sub">${filas.length} tiendas. El robot revisa los precios en línea todos los días a las 6 a. m.${estado.precios ? ` Última revisión: ${fechaCorta(estado.precios.fecha)}.` : ''}</p></div>
       <button class="btn btn-primario" data-accion="nueva-tienda">${ico('mas')}Agregar tienda</button></div>
-    <section class="card"><div class="tabla-envoltura"><table class="tabla">
-      <thead><tr><th>Tienda</th><th>Tipo</th><th>Ciudades</th><th class="solo-ancho">Sitio web</th></tr></thead>
-      <tbody>${filas.map(t => `<tr><td><strong>${esc(t.nombre)}</strong><br><button class="enlace" data-accion="editar-tienda" data-tid="${esc(t.id)}">Editar ${ico('flecha')}</button></td><td>${esc(t.tipo || '—')}</td>
-        <td>${(t.ciudades || []).map(esc).join(', ') || '—'}</td>
-        <td class="solo-ancho">${/^https:\/\//.test(t.sitio || '') ? `<a href="${esc(t.sitio)}" target="_blank" rel="noopener">${esc(t.sitio.replace(/^https:\/\/(www\.)?/, ''))}</a>` : '—'}</td>
-</tr>`).join('')}</tbody>
-    </table></div></section>`;
+    ${filtroMascotas(quien, 'tiendas-de')}
+    ${!estado.precios ? '<section class="card"><p class="vacio">Cargando precios…</p></section>' : ''}
+    ${filas.map(t => {
+      const suyos = delQuien.filter(i => i.tiendaId === t.id && i.disponible !== false).sort((a, b) => a.porKg - b.porKg);
+      const todos = items.filter(i => i.tiendaId === t.id);
+      const promos = suyos.filter(i => i.promo);
+      const come = comeId ? suyos.filter(i => i.concentradoId === comeId) : [];
+      const sitio = /^https:\/\//.test(t.sitio || '') ? `<a href="${esc(t.sitio)}" target="_blank" rel="noopener">${esc(t.sitio.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>` : '';
+      let cuerpo;
+      if (!todos.length) cuerpo = `<p class="vacio">Sin precios automáticos. ${esc(SIN_ROBOT[t.id] || 'Todavía no está en la lista del robot.')}</p>`;
+      else if (!suyos.length) cuerpo = `<p class="vacio">Hoy no tiene en línea concentrados para ${esc(nombreDe(quien))}. Tiene ${plural(new Set(todos.map(i => i.concentradoId)).size, 'concentrado', 'concentrados')} con precio en total.</p>`;
+      else cuerpo = `<p class="ayuda">${plural(new Set(suyos.map(i => i.concentradoId)).size, 'concentrado', 'concentrados')}${ids ? ` para ${esc(nombreDe(quien))}` : ''} con precio hoy${promos.length ? ` · <strong>${plural(promos.length, 'promoción', 'promociones')}</strong>` : ''}.</p>
+        ${come.length ? `<p class="ayuda">Lo que come ${esc(nombreDe(quien))} (${esc(conc(comeId))}): ${come.map(o => `${presentacion(o.kg)} a ${cop(o.precio)}`).join(' · ')}</p>` : ''}
+        <div class="tabla-envoltura"><table class="tabla tabla-precios"><thead><tr><th>Concentrado</th><th>Bulto</th><th>Precio</th><th>Por kg</th></tr></thead><tbody>
+        ${suyos.slice(0, 8).map(o => `<tr><td>${esc(conc(o.concentradoId))}${o.promo ? `<br><span class="chip aviso">Promo −${o.descuento} %</span>` : ''}</td><td>${presentacion(o.kg)}</td>
+          <td>${/^https:\/\//.test(o.url || '') ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${cop(o.precio)}</a>` : cop(o.precio)}${o.promo ? `<br><small class="tachado">${cop(o.precioNormal)}</small>` : ''}</td><td>${cop(o.porKg)}</td></tr>`).join('')}
+        </tbody></table></div>${suyos.length > 8 ? `<p class="ayuda">Y ${plural(suyos.length - 8, 'precio más', 'precios más')}: los ves todos en Precios.</p>` : ''}`;
+      return `<section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('tienda')}${esc(t.nombre)}</h2>
+        <button class="enlace" data-accion="editar-tienda" data-tid="${esc(t.id)}">Editar ${ico('flecha')}</button></div>
+        ${[t.tipo, (t.ciudades || []).join(', ')].filter(Boolean).length || sitio ? `<p class="ayuda">${[...[t.tipo, (t.ciudades || []).join(', ')].filter(Boolean).map(esc), sitio].filter(Boolean).join(' · ')}</p>` : ''}${cuerpo}</section>`;
+    }).join('')}
+    ${notaPrecios()}`;
 }
 function abrirTienda(t = null) {
   dlgCtx = { tipo: 'tienda', id: t?.id || null };
@@ -1877,6 +1923,8 @@ document.addEventListener('click', async e => {
       break;
     }
     case 'nuevo-conc': abrirConcentrado(); break;
+    case 'catalogo-de': estado.catalogoDe = b.dataset.quien; render(); break;
+    case 'tiendas-de': estado.catalogoDe = b.dataset.quien; render(); break;
     case 'precios-todos': estado.preciosTodos = true; render(); break;
     case 'precios-mios': estado.preciosTodos = false; render(); break;
     case 'cargar-fabricantes': await cargarFabricantes(); break;
