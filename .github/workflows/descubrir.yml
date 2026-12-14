@@ -2,7 +2,7 @@ name: Descubrir enlaces de tiendas
 on:
   workflow_dispatch:
   push:
-    branches: [main, robot-precios]
+    branches: [main, 'robot-**']
     paths: ['robot/descubrir.mjs', 'robot/comun.mjs', '.github/workflows/descubrir.yml']
 permissions:
   contents: write
