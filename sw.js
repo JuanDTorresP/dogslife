@@ -4,7 +4,7 @@ const VERSION = 'v18';
 const CACHE = 'perros-' + VERSION;
 const BASE = [
   './', './index.html', './manifest.webmanifest',
-  './styles.css', './app.js', './store.js', './firebase-config.js', './datos-iniciales.js', './datos-fabricantes.js', './racion.js',
+  './styles.css', './app.js', './store.js', './firebase-config.js', './datos-iniciales.js', './datos-fabricantes.js', './racion.js', './razas.js',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'
 ];
 

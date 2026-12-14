@@ -1,6 +1,7 @@
 import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=17';
 import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=17';
 import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=17';
+import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=17';
 import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=17';
 
 /* =========================================================
@@ -10,7 +11,7 @@ import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, f
 let IDS = [];
 const ESPECIES = [['perro', 'Perro'], ['gato', 'Gato']];
 const TAMANOS = [['pequeno', 'Pequeño'], ['mediano', 'Mediano'], ['grande', 'Grande'], ['gigante', 'Gigante']];
-const TAMANO_RAZA = { Gigante: 'gigante', Toy: 'pequeno' };
+const TAMANO_RAZA = { Gigante: 'gigante', Grande: 'grande', Mediano: 'mediano', 'Pequeño': 'pequeno', Toy: 'pequeno' };
 const PAGINAS = ['catalogo', 'tiendas', 'hogar', 'precios'];
 const etiqueta = (lista, v) => (lista.find(([k]) => k === v) || [, ''])[1];
 const SECCIONES = ['dashboard', 'perfil', 'raza', 'crecimiento', 'salud', 'veterinario'];
@@ -207,7 +208,7 @@ function banner(html) {
    Fuentes: estándares FCI y AKC y tablas de crecimiento de uso común.
    La curva de cachorro es orientativa: cada perro crece distinto.
    ========================================================= */
-const RAZAS = {
+const RAZAS_BASE = {
   granDanes: {
     nombre: 'Gran Danés',
     alias: ['gran danes', 'grandanes', 'great dane', 'dogo aleman', 'deutsche dogge'],
@@ -280,7 +281,10 @@ const RAZAS = {
     },
   },
 };
-const OPCIONES_RAZA = [['', 'Sin definir'], ...Object.entries(RAZAS).map(([k, r]) => [k, r.nombre])];
+const RAZAS = { ...RAZAS_BASE, ...RAZAS_EXTRA, ...CRIOLLOS };
+const OPCIONES_RAZA = [['', 'Sin definir'],
+  ...Object.entries({ ...RAZAS_BASE, ...RAZAS_EXTRA }).map(([k, r]) => [k, r.nombre]).sort((a, b) => a[1].localeCompare(b[1], 'es')),
+  ...Object.entries(CRIOLLOS).map(([k, r]) => [k, r.nombre])];
 
 const normalizar = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 function razaDe(id) {
@@ -288,7 +292,13 @@ function razaDe(id) {
   if (p.razaId && RAZAS[p.razaId]) return { id: p.razaId, ...RAZAS[p.razaId] };
   const t = normalizar(p.raza);
   if (!t) return null;
-  const k = Object.keys(RAZAS).find(k => RAZAS[k].alias.some(a => t.includes(a)));
+  // Si la raza se escribió a mano, gana el alias más largo que aparezca (así "poodle toy" no cae en "poodle").
+  let k = null, largo = 0;
+  for (const [id, r] of Object.entries(RAZAS)) for (const a of r.alias) {
+    const n = normalizar(a);
+    if (n.length > largo && t.includes(n)) { k = id; largo = n.length; }
+  }
+  if (!k && ALIAS_CRIOLLO.some(a => t.includes(a))) k = CRIOLLO_POR_TAMANO[p.tamano] || null;
   return k ? { id: k, ...RAZAS[k] } : null;
 }
 // Tamaño: el elegido en la ficha o, si no hay, el de la raza.
@@ -446,7 +456,7 @@ const rangoTxt = ([a, b], u) => `${num(a)} a ${num(b)} ${u}`;
 /* =========================================================
    Consultas sobre los datos
    ========================================================= */
-const registrosDe = (id, tipos) => estado.registros[id].filter(r => tipos.includes(r.tipo));
+const registrosDe = (id, tipos) => (estado.registros[id] || []).filter(r => tipos.includes(r.tipo));
 const mediciones = (id, campo) => registrosDe(id, ['peso']).filter(r => tiene(r[campo]) && aFecha(r.fecha));
 const ultimaCita = id => registrosDe(id, ['cita']).find(r => r.fecha && diasHasta(r.fecha) <= 0);
 
@@ -1080,8 +1090,12 @@ function vistaRaza(id) {
     return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">Raza y estándar</h1>
         <p class="seccion-sub">Elige la raza de ${esc(nombreDe(id))} para compararlo con el estándar.</p></div></div>
       <section class="card"><p class="vacio">Con la raza definida verás su peso y su altura frente a lo esperado para su edad, su proporción, su ritmo de crecimiento y los riesgos de salud que conviene vigilar.</p>
-        <div class="botones" style="margin-top:12px">${Object.entries(RAZAS).map(([k, r]) =>
-          `<button class="btn btn-primario" data-accion="elegir-raza" data-raza="${k}">${ico('perro')}${r.nombre}</button>`).join('')}</div></section>`;
+        <div class="form-grid" style="margin-top:12px">
+          <div class="campo campo-ancho"><label for="sel-raza">Raza</label>
+            <select id="sel-raza">${OPCIONES_RAZA.map(([k, t]) => `<option value="${k}">${k ? esc(t) : 'Elige la raza'}</option>`).join('')}</select></div>
+          <div class="acciones campo-ancho"><button class="btn btn-primario" data-accion="elegir-raza">${ico('perro')}Usar esta raza</button></div>
+        </div>
+        <p class="ayuda">Si es criollo o mestizo, elige la opción según su tamaño. Si su raza no aparece, escríbela en el perfil y avísanos para agregarla.</p></section>`;
   }
   const sexo = sexoClave(p), et = etapaDe(id);
   const pesoUlt = mediciones(id, 'kg')[0], altUlt = mediciones(id, 'altura')[0];
@@ -1161,6 +1175,7 @@ function vistaRaza(id) {
         <dl class="datos datos-una">${datos.map(([l, v]) => `<div class="dato"><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         ${notas.map(n => `<p class="ayuda">${esc(n)}</p>`).join('')}</section>
     </div>
+    ${raza.curvaGenerica ? `<p class="ayuda">La curva de cachorro de esta raza es una estimación según su tamaño (porcentaje del peso y la altura de adulto que suele tener a cada edad), no una tabla oficial.</p>` : ''}
     <p class="ayuda">Valores de referencia aproximados, basados en los estándares FCI y AKC y en curvas de crecimiento de uso común. Cada perro es distinto: usa esta guía para conversar con su veterinario, no para reemplazarlo.</p>`;
 }
 
@@ -1861,7 +1876,8 @@ document.addEventListener('click', async e => {
       }
       break;
     case 'elegir-raza': {
-      const k = b.dataset.raza, p = estado.perfiles[id];
+      const k = b.dataset.raza || $('#sel-raza')?.value, p = estado.perfiles[id];
+      if (!k || !RAZAS[k]) { toast('Elige una raza'); break; }
       try {
         await store.guardarPerfil(id, { razaId: k, ...(p.raza ? {} : { raza: RAZAS[k].nombre }) });
         toast(`Raza: ${RAZAS[k].nombre}`);
