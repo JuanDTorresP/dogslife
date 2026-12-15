@@ -22,6 +22,15 @@ function rodear(lista, x) {
  */
 export function gramosTabla(tabla, { pesoActual, pesoAdulto, meses }) {
   if (!tabla?.filas?.length) return { error: 'Sin tabla del fabricante.' };
+  // Tabla solo por edad (gatitos): una fila de gramos, un valor por cada edad.
+  if (tabla.base === 'edad') {
+    const edades = tabla.edadesMeses || [], fila = tabla.filas[0].gramos || [];
+    if (meses == null) return { error: 'Falta la fecha de nacimiento.' };
+    const re = rodear(edades, meses);
+    if (!re) return { error: `La tabla cubre de ${edades[0]} a ${edades[edades.length - 1]} meses de edad.` };
+    const g = interp(meses, edades[re[0]], edades[re[1]], fila[re[0]], fila[re[1]]);
+    return Number.isFinite(g) ? { gramos: g } : { error: 'La tabla tiene celdas vacías en ese punto.' };
+  }
   const filas = [...tabla.filas].sort((a, b) => a.pesoKg - b.pesoKg);
   const pesos = filas.map(f => f.pesoKg);
   const base = tabla.base === 'pesoAdulto' ? 'pesoAdulto' : 'pesoActual';
@@ -46,16 +55,25 @@ export function gramosTabla(tabla, { pesoActual, pesoAdulto, meses }) {
 }
 
 /**
- * Energía diaria (kcal) con la fórmula de uso veterinario:
+ * Energía diaria (kcal) con la fórmula de uso veterinario (Pet Nutrition Alliance):
  *   RER = 70 × peso^0,75   y   MER = RER × factor
- * Factores: cachorro menor de 4 meses 3,0; cachorro de 4 meses hasta adulto 2,0;
+ * Perros: cachorro menor de 4 meses 3,0; cachorro de 4 meses hasta adulto 2,0;
  * adulto esterilizado 1,6; adulto no esterilizado 1,8.
+ * Gatos: gatito 2 a 3 (más alto cuanto más joven): menor de 4 meses 3,0 y de 4 meses a adulto 2,5;
+ * adulto esterilizado 1,2; adulto no esterilizado 1,4.
  */
-export function energiaDiaria({ pesoActual, meses, adultoMeses = 12, esterilizado }) {
+export function energiaDiaria({ pesoActual, meses, adultoMeses = 12, esterilizado, especie = 'perro' }) {
   if (!(pesoActual > 0)) return { error: 'Falta registrar su peso.' };
   if (meses == null) return { error: 'Falta la fecha de nacimiento.' };
   const rer = 70 * pesoActual ** 0.75;
   let factor, etapa;
+  if (especie === 'gato') {
+    if (meses < 4) { factor = 3; etapa = 'gatito menor de 4 meses'; }
+    else if (meses < adultoMeses) { factor = 2.5; etapa = 'gatito en crecimiento'; }
+    else if (esterilizado === 'No') { factor = 1.4; etapa = 'adulto no esterilizado'; }
+    else { factor = 1.2; etapa = esterilizado === 'Sí' ? 'adulto esterilizado' : 'adulto (se asume esterilizado)'; }
+    return { kcal: rer * factor, rer, factor, etapa };
+  }
   if (meses < 4) { factor = 3; etapa = 'cachorro menor de 4 meses'; }
   else if (meses < adultoMeses) { factor = 2; etapa = 'cachorro en crecimiento'; }
   else if (esterilizado === 'No') { factor = 1.8; etapa = 'adulto no esterilizado'; }
@@ -92,12 +110,16 @@ export function leerTablaTexto(texto, base) {
     const [izq, der] = l.split(':');
     if (der === undefined) throw new Error(`Falta “:” en la línea “${l}”.`);
     if (/^edad/i.test(izq.trim())) { edadesMeses = nums(der.replace(/,(?=\S)/g, ', ')); continue; }
-    const pesoKg = Number(izq.trim().replace(',', '.'));
+    const pesoKg = base === 'edad' && /^gramos/i.test(izq.trim()) ? 0 : Number(izq.trim().replace(',', '.'));
     const gramos = nums(der.replace(/,(?=\d{3}\b)/g, '').replace(/(\d),(\d{1,2})\b/g, '$1.$2'));
-    if (!(pesoKg > 0) || gramos.some(g => !(g > 0))) throw new Error(`Revisa la línea “${l}”.`);
+    if (!(pesoKg > 0 || (base === 'edad' && pesoKg === 0)) || gramos.some(g => !(g > 0))) throw new Error(`Revisa la línea “${l}”.`);
     filas.push({ pesoKg, gramos });
   }
-  if (base === 'pesoAdulto') {
+  if (base === 'edad') {
+    if (!edadesMeses?.length || edadesMeses.some(e => !(e >= 0))) throw new Error('Falta la línea “edades: …” con los meses.');
+    if (filas.length !== 1 || filas[0].pesoKg !== 0) throw new Error('Para tabla por edad escribe una sola línea “gramos: …”.');
+    if (filas[0].gramos.length !== edadesMeses.length) throw new Error('Debe haber un valor de gramos por cada edad.');
+  } else if (base === 'pesoAdulto') {
     if (!edadesMeses?.length || edadesMeses.some(e => !(e >= 0))) throw new Error('Falta la línea “edades: …” con los meses.');
     if (filas.some(f => f.gramos.length !== edadesMeses.length)) throw new Error('Cada fila debe tener un valor por cada edad.');
   } else if (filas.some(f => f.gramos.length !== 1)) throw new Error('Para peso actual, cada línea lleva un solo valor: “peso: gramos”.');
@@ -108,8 +130,8 @@ export function leerTablaTexto(texto, base) {
 export function tablaATexto(t) {
   if (!t?.filas?.length) return '';
   const fmt = n => String(Math.round(n * 10) / 10).replace('.', ',');
-  return [...(t.base === 'pesoAdulto' ? [`edades: ${(t.edadesMeses || []).join('; ')}`] : []),
-    ...t.filas.map(f => `${fmt(f.pesoKg)}: ${f.gramos.map(fmt).join('; ')}`)].join('\n');
+  return [...(t.base === 'pesoAdulto' || t.base === 'edad' ? [`edades: ${(t.edadesMeses || []).join('; ')}`] : []),
+    ...t.filas.map(f => `${t.base === 'edad' ? 'gramos' : fmt(f.pesoKg)}: ${f.gramos.map(fmt).join('; ')}`)].join('\n');
 }
 
 /**

@@ -1,9 +1,11 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=19';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=19';
-import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=19';
-import { CATALOGO_RAZAS } from './datos-catalogo-razas.js?v=19';
-import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=19';
-import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=19';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=20';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=20';
+import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=20';
+import { CATALOGO_RAZAS } from './datos-catalogo-razas.js?v=20';
+import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=20';
+import { RAZAS_GATO, CRIOLLOS_GATO, criolloGatoDe, VACUNAS_GATO } from './gatos.js?v=20';
+import { CATALOGO_GATOS } from './datos-catalogo-gatos.js?v=20';
+import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=20';
 
 /* =========================================================
    Definiciones
@@ -282,28 +284,38 @@ const RAZAS_BASE = {
     },
   },
 };
-const RAZAS = { ...RAZAS_BASE, ...RAZAS_EXTRA, ...CRIOLLOS };
-const OPCIONES_RAZA = [['', 'Sin definir'],
-  ...Object.entries({ ...RAZAS_BASE, ...RAZAS_EXTRA }).map(([k, r]) => [k, r.nombre]).sort((a, b) => a[1].localeCompare(b[1], 'es')),
-  ...Object.entries(CRIOLLOS).map(([k, r]) => [k, r.nombre])];
+const RAZAS = { ...RAZAS_BASE, ...RAZAS_EXTRA, ...CRIOLLOS, ...RAZAS_GATO, ...CRIOLLOS_GATO };
+const especieRaza = r => r?.especie || 'perro';
+const ordenar = obj => Object.entries(obj).map(([k, r]) => [k, r.nombre]).sort((a, b) => a[1].localeCompare(b[1], 'es'));
+// Lista de razas para elegir, según la especie (perro o gato).
+const OPCIONES_RAZA_ESP = {
+  perro: [['', 'Sin definir'], ...ordenar({ ...RAZAS_BASE, ...RAZAS_EXTRA }), ...Object.entries(CRIOLLOS).map(([k, r]) => [k, r.nombre])],
+  gato: [['', 'Sin definir'], ...ordenar(RAZAS_GATO), ...Object.entries(CRIOLLOS_GATO).map(([k, r]) => [k, r.nombre])],
+};
+const opcionesRaza = esp => OPCIONES_RAZA_ESP[esp === 'gato' ? 'gato' : 'perro'];
+const esGato = id => estado.perfiles[id]?.especie === 'gato';
+// Palabras que cambian según la especie.
+const crias = id => esGato(id) ? 'gatito' : 'cachorro';
 
 const normalizar = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 function razaDe(id) {
   const p = estado.perfiles[id] || {};
-  if (p.razaId && RAZAS[p.razaId]) return { id: p.razaId, ...RAZAS[p.razaId] };
+  const esp = p.especie === 'gato' ? 'gato' : 'perro';
+  if (p.razaId && RAZAS[p.razaId] && especieRaza(RAZAS[p.razaId]) === esp) return { id: p.razaId, ...RAZAS[p.razaId] };
   const t = normalizar(p.raza);
   if (!t) return null;
   // Si la raza se escribió a mano, gana el alias más largo que aparezca (así "poodle toy" no cae en "poodle").
+  // Solo se buscan razas de la misma especie.
   let k = null, largo = 0;
-  for (const [id, r] of Object.entries(RAZAS)) for (const a of r.alias) {
+  for (const [id, r] of Object.entries(RAZAS)) if (especieRaza(r) === esp) for (const a of r.alias) {
     const n = normalizar(a);
     if (n.length > largo && t.includes(n)) { k = id; largo = n.length; }
   }
-  if (!k && ALIAS_CRIOLLO.some(a => t.includes(a))) k = CRIOLLO_POR_TAMANO[p.tamano] || null;
+  if (!k && ALIAS_CRIOLLO.some(a => t.includes(a))) k = esp === 'gato' ? criolloGatoDe(t) : CRIOLLO_POR_TAMANO[p.tamano] || null;
   return k ? { id: k, ...RAZAS[k] } : null;
 }
 // Tamaño: el elegido en la ficha o, si no hay, el de la raza.
-const tamanoDe = id => estado.perfiles[id]?.tamano || TAMANO_RAZA[razaDe(id)?.tamano] || '';
+const tamanoDe = id => esGato(id) ? '' : estado.perfiles[id]?.tamano || TAMANO_RAZA[razaDe(id)?.tamano] || '';
 const concentradoDe = id => estado.catalogo.find(c => c.id === estado.perfiles[id]?.concentradoId) || null;
 const nombreConc = c => c ? `${c.marca || ''} ${c.referencia || c.nombre || ''}`.trim() : '';
 const textoAlimento = id => nombreConc(concentradoDe(id)) || estado.perfiles[id]?.alimento || '';
@@ -343,6 +355,7 @@ function esperado(raza, p, meses, variable = 'kg') {
   if (meses == null || meses < 0) return null;
   const curvas = variable === 'kg' ? raza.crecimiento : raza.crecimientoAltura;
   const adulto = variable === 'kg' ? raza.peso : raza.altura;
+  if (!curvas || !adulto) return null; // gatos: sin altura; criollos de gato: sin rango
   const s = sexoClave(p);
   const curvaDe = m => s ? curvas[s][m]
     : [Math.min(curvas.macho[m][0], curvas.hembra[m][0]), Math.max(curvas.macho[m][1], curvas.hembra[m][1])];
@@ -395,7 +408,7 @@ const yaAdulto = id => {
 function estadoAltura(id) {
   if (!yaAdulto(id)) return evaluarMedicion(id, 'altura');
   const raza = razaDe(id), p = estado.perfiles[id], m = mediciones(id, 'altura')[0];
-  if (!m) return null;
+  if (!m || !raza.altura) return null;
   const rango = rangoSexo(raza.altura, p), valor = Number(m.altura);
   return { ...compararRango(valor, rango), rango, valor, fecha: m.fecha, adulto: true };
 }
@@ -451,7 +464,7 @@ function indicadoresDe(id) {
 function etapaDe(id) {
   const raza = razaDe(id), m = mesesDesde(estado.perfiles[id].nacimiento);
   if (!raza || m == null) return null;
-  if (m < raza.adultoMeses) return { clave: 'cachorro', txt: 'Cachorro en crecimiento', detalle: `Alcanza su talla adulta hacia los ${raza.adultoMeses} meses.` };
+  if (m < raza.adultoMeses) return { clave: 'cachorro', txt: especieRaza(raza) === 'gato' ? 'Gatito en crecimiento' : 'Cachorro en crecimiento', detalle: `Alcanza su ${especieRaza(raza) === 'gato' ? 'tamaño' : 'talla'} adulto hacia los ${raza.adultoMeses} meses.` };
   if (m < raza.maduroMeses) return { clave: 'adulto', txt: 'Adulto joven', detalle: `Termina de desarrollarse hacia los ${raza.maduroMeses} meses.` };
   if (m / 12 >= raza.seniorAnios) return { clave: 'senior', txt: 'Senior', detalle: `En esta raza la etapa senior empieza hacia los ${raza.seniorAnios} años.` };
   return { clave: 'adulto', txt: 'Adulto', detalle: `Esperanza de vida de la raza: ${raza.vida}.` };
@@ -495,7 +508,7 @@ function campoHTML(c, valor, pref) {
   let ctl;
   if (c.t === 'textarea') ctl = `<textarea id="${id}" name="${c.k}" rows="3">${v}</textarea>`;
   else if (c.t === 'select') {
-    const ops = c.ops === 'RAZAS' ? OPCIONES_RAZA
+    const ops = c.ops === 'RAZAS' ? opcionesRaza(c.especie)
       : c.ops === 'ESPECIES' ? ESPECIES
       : c.ops === 'TAMANOS' ? [['', 'Según la raza'], ...TAMANOS]
       : c.ops === 'CATALOGO' ? opcionesCatalogo(estado.perro, valor)
@@ -510,9 +523,12 @@ function campoHTML(c, valor, pref) {
     ctl = `<input id="${id}" name="${c.k}" type="text" inputmode="${c.entero ? 'numeric' : 'decimal'}" autocomplete="off"
       pattern="${patron}" title="${titulo}" ${c.ayuda ? `placeholder="${esc(c.ayuda)}"` : ''} value="${esc(mostrado)}"${c.req ? ' required' : ''}>`;
   } else {
-    ctl = `<input id="${id}" name="${c.k}" type="${c.t}" value="${v}"${c.ayuda ? ` placeholder="${esc(c.ayuda)}"` : ''}${c.req ? ' required' : ''}>`;
+    ctl = `<input id="${id}" name="${c.k}" type="${c.t}" value="${v}"${c.ayuda ? ` placeholder="${esc(c.ayuda)}"` : ''}${c.req ? ' required' : ''}${c.lista ? ` list="${id}-lista" autocomplete="off"` : ''}>`
+      + (c.lista ? `<datalist id="${id}-lista">${c.lista.map(o => `<option value="${esc(o)}">`).join('')}</datalist>` : '');
   }
-  return `<div class="campo${c.t === 'textarea' ? ' campo-ancho' : ''}"><label for="${id}">${c.l}</label>${ctl}</div>`;
+  // El tamaño de raza solo aplica a perros: en gatos se oculta.
+  const oculto = c.k === 'tamano' && c.especie === 'gato' ? ' hidden' : '';
+  return `<div class="campo${c.t === 'textarea' ? ' campo-ancho' : ''}" data-campo="${c.k}"${oculto}><label for="${id}">${c.l}</label>${ctl}</div>`;
 }
 function leerForm(form, campos) {
   const fd = new FormData(form), out = {};
@@ -538,7 +554,7 @@ function renderSidebar() {
   const nav = [
     ['dashboard', 'casa', 'Dashboard'],
     ['perfil', 'huella', `Perfil de ${esc(nombreDe(id))}`],
-    ['raza', 'perro', 'Raza y estándar'],
+    ['raza', id && esGato(id) ? 'huella' : 'perro', 'Raza y estándar'],
     ['crecimiento', 'tendencia', 'Crecimiento'],
     ['salud', 'corazon', 'Salud'],
     ['veterinario', 'estetoscopio', 'Veterinario'],
@@ -697,13 +713,13 @@ function kpisHTML(id) {
     ${tarjeta('pesa', 'Peso actual', pesos.length
       ? `<div class="kpi-fila"><div class="kpi-valor">${num(pesos[0].kg)} <small>kg</small></div>${sparkline(pesos.slice(0, 6).reverse().map(r => Number(r.kg)))}</div><div class="kpi-nota">${delta(pesos, 'kg', kg)}</div>${chipRaza(estadoPeso(id), id)}`
       : `<div class="kpi-valor">—</div><div class="kpi-nota"><button class="enlace" data-accion="agregar" data-tipo="peso">Registrar peso</button></div>`)}
-    ${tarjeta('regla', yaAdulto(id) ? 'Talla adulta' : 'Altura actual', alturas.length
+    ${esGato(id) ? '' : tarjeta('regla', yaAdulto(id) ? 'Talla adulta' : 'Altura actual', alturas.length
       ? `<div class="kpi-fila"><div class="kpi-valor">${num(alturas[0].altura)} <small>cm</small></div>${sparkline(alturas.slice(0, 6).reverse().map(r => Number(r.altura)))}</div><div class="kpi-nota">${delta(alturas, 'altura', cm)}</div>${chipRaza(estadoAltura(id), id)}`
       : `<div class="kpi-valor">—</div><div class="kpi-nota"><button class="enlace" data-accion="agregar" data-tipo="peso">Registrar altura</button></div>`)}
     ${tarjeta('pastel', 'Edad', e
       ? `<div class="kpi-valor">${e.valor}</div><div class="kpi-nota">${e.nota ? `(${e.nota})` : ''}</div>`
       : `<div class="kpi-valor">—</div><div class="kpi-nota">Agrega su fecha de nacimiento</div>`)}
-    ${tarjeta('perro', 'Desarrollo según raza', ind.length
+    ${tarjeta(esGato(id) ? 'huella' : 'perro', 'Desarrollo según raza', ind.length
       ? `<button class="kpi-boton" data-ir="${rutaDe(id, 'raza')}"><div class="kpi-valor">${enRango} <small>de ${ind.length} en rango</small></div>
           <div class="semaforo">${ind.map(i => `<span class="semaforo-punto ${i.cls}" title="${esc(i.txt)}"></span>`).join('')}</div></button>`
       : `<div class="kpi-valor">—</div><div class="kpi-nota"><button class="enlace" data-ir="${rutaDe(id, 'raza')}">${razaDe(id) ? 'Completar datos' : 'Elegir raza'} ${ico('flecha')}</button></div>`)}
@@ -780,10 +796,10 @@ function evolucionHTML(id) {
       <h2 class="card-titulo">Evolución de ${esc(nombreDe(id))}</h2>
       <div class="pestanas" role="tablist" aria-label="Variable">
         <button role="tab" aria-selected="${estado.grafica === 'kg'}" data-accion="grafica" data-campo="kg">Peso</button>
-        <button role="tab" aria-selected="${estado.grafica === 'altura'}" data-accion="grafica" data-campo="altura">Altura</button>
+        ${esGato(id) ? '' : `<button role="tab" aria-selected="${estado.grafica === 'altura'}" data-accion="grafica" data-campo="altura">Altura</button>`}
       </div>
     </div>
-    <div id="grafica">${graficaHTML(id, estado.grafica)}</div>
+    <div id="grafica">${graficaHTML(id, esGato(id) ? 'kg' : estado.grafica)}</div>
   </section>`;
 }
 
@@ -857,7 +873,7 @@ function racionDe(id) {
   const adultoMeses = raza?.adultoMeses ?? 12;
   let pesoAdulto = null, origenAdulto = '';
   if (tiene(p.pesoAdultoEsperado)) { pesoAdulto = Number(p.pesoAdultoEsperado); origenAdulto = 'el que escribiste en el perfil'; }
-  else if (raza) { pesoAdulto = medio(rangoSexo(raza.peso, p)); origenAdulto = `la mitad del rango de ${raza.nombre}${sexoClave(p) ? ` ${p.sexo === 'Hembra' ? 'hembra' : 'macho'}` : ''}`; }
+  else if (raza?.peso) { pesoAdulto = medio(rangoSexo(raza.peso, p)); origenAdulto = `la mitad del rango de ${raza.nombre}${sexoClave(p) ? ` ${p.sexo === 'Hembra' ? 'hembra' : 'macho'}` : ''}`; }
   // Un cachorro cambia de peso muy rápido: un peso de hace más de 14 días ya no sirve para calcular.
   const pesoVencido = !!ultimo && meses != null && meses < adultoMeses && -diasHasta(ultimo.fecha) > 14;
   // Sin un peso real reciente, se usa el peso esperado para su edad según el estándar de la raza.
@@ -866,12 +882,15 @@ function racionDe(id) {
     const rango = pesoEsperado(raza, p, meses);
     if (rango) { pesoCalc = medio(rango); origenPeso = `el peso esperado para ${num(meses)} meses según el estándar de ${raza.nombre} (${kg(pesoCalc)}), porque no hay un peso real reciente`; }
   }
-  const datos = { pesoActual: pesoCalc, pesoAdulto, meses, adultoMeses, esterilizado: p.esterilizado };
+  const gato = p.especie === 'gato', cria = gato ? 'gatito' : 'cachorro';
+  const datos = { pesoActual: pesoCalc, pesoAdulto, meses, adultoMeses, esterilizado: p.esterilizado, especie: gato ? 'gato' : 'perro' };
   const metodos = [];
   if (c) {
     const t = c.tablaFabricante;
     let rt = t ? gramosTabla(t, datos) : null;
-    const fila = t ? filaPesoAdulto(t, pesoAdulto) : null;
+    const fila = !t ? null : t.base === 'edad'
+      ? (t.edadesMeses || []).map((m, i) => ({ meses: m, gramos: t.filas[0]?.gramos?.[i] }))
+      : filaPesoAdulto(t, pesoAdulto);
     if (rt?.error && fila?.length && meses != null) {
       const ini = fila[0], fin = fila[fila.length - 1];
       if (meses < ini.meses && ini.meses - meses <= 1) rt = { gramos: ini.gramos, cerca: `${nombreDe(id)} tiene ${num(meses)} meses y la tabla empieza a los ${ini.meses}: se usa esa columna, la más cercana a su edad.` };
@@ -880,15 +899,16 @@ function racionDe(id) {
     }
     if (!rt) rt = { error: 'Este concentrado no tiene tabla del fabricante en el catálogo. Cópiala de la etiqueta del bulto (Catálogo → Editar).' };
     metodos.push({ clave: 'fabricante', titulo: 'Tabla del fabricante', corto: rt.cerca ? `según la tabla del fabricante (columna de ${fila[0].meses} meses)` : 'según la tabla del fabricante', ...rt,
-      detalle: t ? (t.base === 'pesoAdulto'
-        ? `Cachorro: se cruza su edad (${num(meses ?? 0)} meses) con su peso adulto esperado (${pesoAdulto ? kg(pesoAdulto) : '—'}, ${origenAdulto || 'sin dato'}).${rt.cerca ? ' ' + rt.cerca : ''}`
+      detalle: t ? (t.base === 'edad' ? `Gatito: la tabla da los gramos según su edad (${num(meses ?? 0)} meses), sin depender del peso.${rt.cerca ? ' ' + rt.cerca : ''}`
+        : t.base === 'pesoAdulto'
+        ? `${gato ? 'Gatito' : 'Cachorro'}: se cruza su edad (${num(meses ?? 0)} meses) con su peso adulto esperado (${pesoAdulto ? kg(pesoAdulto) : '—'}, ${origenAdulto || 'sin dato'}).${rt.cerca ? ' ' + rt.cerca : ''}`
         : `Se usa ${origenPeso || 'su peso (no hay)'}.`) : '',
       fuente: t ? { txt: [t.fuente, t.consultado ? `consultada el ${fechaCorta(t.consultado)}` : ''].filter(Boolean).join(', '), url: t.url, nota: t.nota } : null });
     const re = gramosEnergia(c.kcalKg, datos);
     metodos.push({ clave: 'energia', titulo: 'Por calorías', corto: 'según las calorías que necesita', ...re,
       detalle: re.error ? '' : `Con ${origenPeso}, necesita ≈ ${num(re.kcal, 0)} kcal al día (${num(re.rer, 0)} kcal en reposo × ${num(re.factor)} por ser ${re.etapa}). El concentrado aporta ${num(c.kcalKg, 0)} kcal/kg.`,
       fuente: { txt: `Fórmula de uso veterinario (Pet Nutrition Alliance). Energía del concentrado: ${c.fuenteKcal || c.fuente || 'catálogo'}`,
-        url: 'https://petnutritionalliance.org/wp-content/uploads/2023/03/MER.RER_.PNA_.pdf', url2: c.urlKcal, nota: 'Es un promedio: cada perro puede necesitar hasta un 20 % más o menos.' + (re.factor >= 2 && !re.error ? ' En cachorros de razas grandes y gigantes suele quedar por debajo de la tabla del fabricante; cuando hay tabla, manda la tabla.' : '') } });
+        url: 'https://petnutritionalliance.org/wp-content/uploads/2023/03/MER.RER_.PNA_.pdf', url2: c.urlKcal, nota: `Es un promedio: cada ${gato ? 'gato' : 'perro'} puede necesitar hasta un 20 % más o menos.` + (!gato && re.factor >= 2 && !re.error ? ' En cachorros de razas grandes y gigantes suele quedar por debajo de la tabla del fabricante; cuando hay tabla, manda la tabla.' : '') } });
     if (c.gramosDiaPorEdadMeses && raza?.id === 'granDanes') {
       const rx = gramosExcel(c.gramosDiaPorEdadMeses, meses);
       metodos.push({ clave: 'excel', titulo: 'Tu Excel (Gran Danés)', corto: 'según tu Excel', ...rx,
@@ -918,8 +938,10 @@ function racionDe(id) {
     ? `Ojo: este concentrado está marcado para razas de tamaño ${c.tamanos.map(t => etiqueta(TAMANOS, t).toLowerCase()).join(', ')} y ${nombreDe(id)} es de tamaño ${etiqueta(TAMANOS, tam).toLowerCase()}. Revisa que sea el que come.` : '';
   // En cachorros el peso cambia rápido: se pide uno nuevo cada 14 días; en adultos, cada 30.
   const viejo = ultimo && -diasHasta(ultimo.fecha) > (meses != null && meses < adultoMeses ? 14 : 30) ? ultimo.fecha : null;
-  const tablaEdades = c?.tablaFabricante ? filaPesoAdulto(c.tablaFabricante, pesoAdulto) : null;
-  return { metodos, principal, falta, msgVencido, otroTamano, tablaEdades, pesoAdulto, origenAdulto, pesoActual, viejo, meses, raza, concentrado: c };
+  const tablaEdades = !c?.tablaFabricante ? null : c.tablaFabricante.base === 'edad'
+    ? c.tablaFabricante.edadesMeses.map((m, i) => ({ meses: m, gramos: c.tablaFabricante.filas[0].gramos[i] }))
+    : filaPesoAdulto(c.tablaFabricante, pesoAdulto);
+  return { metodos, principal, falta, msgVencido, otroTamano, tablaEdades, porEdad: c?.tablaFabricante?.base === 'edad', pesoAdulto, origenAdulto, pesoActual, viejo, meses, raza, concentrado: c, cria };
 }
 function racionHTML(id) {
   const p = estado.perfiles[id], r = racionDe(id), nombre = esc(nombreDe(id));
@@ -944,8 +966,8 @@ function racionHTML(id) {
         <div class="racion-fila"><strong>${esc(m.titulo)}</strong><span>${m.error ? '—' : `${gramosTxt(m.gramos)} g/día`}</span></div>
         <div class="ayuda">${esc(m.error || m.detalle)}</div>
         ${m.fuente && !m.error ? `<div class="ayuda">Fuente: ${esc(m.fuente.txt)}${enlace(m.fuente.url, 'ver')}${enlace(m.fuente.url2, 'ver ficha')}${m.fuente.nota ? `. ${esc(m.fuente.nota)}` : ''}</div>` : ''}</li>`).join('')}</ul>
-      ${r.tablaEdades?.length ? `<div class="racion-tabla"><strong>Tabla de ${esc(nombreConc(r.concentrado))} para un adulto de ${kg(r.pesoAdulto)}</strong>
-        <div class="ayuda">Peso adulto esperado: ${esc(r.origenAdulto)}. Gramos al día según la edad.</div>
+      ${r.tablaEdades?.length ? `<div class="racion-tabla"><strong>Tabla de ${esc(nombreConc(r.concentrado))}${r.porEdad ? ' según la edad' : ` para un adulto de ${kg(r.pesoAdulto)}`}</strong>
+        <div class="ayuda">${r.porEdad ? 'Gramos al día según la edad; no depende del peso.' : `Peso adulto esperado: ${esc(r.origenAdulto)}. Gramos al día según la edad.`}</div>
         <div class="tabla-envoltura"><table class="tabla"><thead><tr><th>Edad</th>${r.tablaEdades.map(e => `<th${actualCol(r, e) ? ' class="actual"' : ''}>${e.meses} m</th>`).join('')}</tr></thead>
         <tbody><tr><td>g/día</td>${r.tablaEdades.map(e => `<td${actualCol(r, e) ? ' class="actual"' : ''}>${gramosTxt(e.gramos)}</td>`).join('')}</tr></tbody></table></div>
         ${r.meses != null ? `<div class="ayuda">Edad hoy: ${num(r.meses)} meses${r.principal?.clave === 'fabricante' ? ` → ${gramosTxt(r.principal.gramos)} g al día (entre columnas se calcula la proporción)` : ''}.</div>` : ''}</div>` : ''}
@@ -989,7 +1011,7 @@ function vistaPerfil(id) {
   let cuerpo;
   if (estado.editando) {
     cuerpo = `<form id="form-ficha" class="card">
-      <div class="form-grid">${CAMPOS_PERFIL.map(c => campoHTML(c, p[c.k] ?? (c.k === 'especie' ? 'perro' : ''), 'p-')).join('')}</div>
+      <div class="form-grid">${CAMPOS_PERFIL.map(c => campoHTML({ ...c, especie: p.especie || 'perro' }, p[c.k] ?? (c.k === 'especie' ? 'perro' : ''), 'p-')).join('')}</div>
       <div class="acciones"><button type="button" class="btn btn-sec" data-accion="cancelar-ficha">Cancelar</button>
         <button type="submit" class="btn btn-primario">Guardar perfil</button></div></form>`;
   } else {
@@ -1048,7 +1070,7 @@ function graficaEdad(id, variable) {
   if (!raza || !p.nacimiento) return `<p class="grafica-vacia">Necesita la raza y la fecha de nacimiento.</p>`;
   const pts = mediciones(id, variable).map(r => ({ m: mesesEntre(p.nacimiento, r.fecha), v: Number(r[variable]), f: r.fecha }))
     .filter(x => x.m != null && x.m >= 0).sort((a, b) => a.m - b.m);
-  const claves = Object.keys(raza.crecimiento.macho).map(Number);
+  const claves = raza.crecimiento ? Object.keys(raza.crecimiento.macho).map(Number) : [raza.adultoMeses];
   const primero = Math.min(...claves);
   const edadHoy = mesesEntre(p.nacimiento, hoyISO()) ?? 0;
   const ultimo = Math.max(pts.length ? pts[pts.length - 1].m : 0, edadHoy);
@@ -1059,6 +1081,7 @@ function graficaEdad(id, variable) {
     const m = xMin + (xMax - xMin) * i / 40, r = esperado(raza, p, m, variable);
     if (r) ref.push({ m, min: r[0], max: r[1] });
   }
+  if (!pts.length && !ref.length) return `<p class="grafica-vacia">Aún no hay mediciones de ${nombreVar}.</p>`;
   const W = 460, H = 250, L = 38, R = 12, T = 12, B = 30;
   const vals = [...pts.map(x => x.v), ...ref.map(r => r.max), ...ref.map(r => r.min)];
   const paso = pasoBonito(Math.max(...vals) || 1);
@@ -1089,19 +1112,81 @@ function graficaEdad(id, variable) {
     <p class="ayuda">Edad en meses. ${pts.length ? '' : `Aún no hay mediciones de ${nombreVar}.`}</p>`;
 }
 
+// Gatos: solo peso (no hay estándar de altura). Antes de ser adulto no hay curva oficial por raza.
+function vistaRazaGato(id, raza, p) {
+  const sexo = sexoClave(p), et = etapaDe(id), nombre = esc(nombreDe(id));
+  const pesoUlt = mediciones(id, 'kg')[0];
+  const requisitos = [
+    [!!p.nacimiento, 'Fecha de nacimiento', `<button class="enlace" data-ir="${rutaDe(id, 'perfil')}" data-editar>Agregar</button>`],
+    [!!sexo, 'Sexo (macho o hembra)', `<button class="enlace" data-ir="${rutaDe(id, 'perfil')}" data-editar>Agregar</button>`],
+    [!!pesoUlt, 'Al menos un peso', `<button class="enlace" data-accion="agregar" data-tipo="peso">Registrar</button>`],
+    [mediciones(id, 'kg').length >= 2, 'Dos pesos con una semana o más de diferencia (para ver si se mantiene estable)', `<button class="enlace" data-accion="agregar" data-tipo="peso">Registrar</button>`],
+  ];
+  const faltan = requisitos.filter(r => !r[0]);
+  const ep = estadoPeso(id), eri = estadoRitmo(id);
+  const meses = mesesDesde(p.nacimiento);
+  const sinPeso = !raza.peso ? 'Para un criollo o mestizo no hay un rango de peso de raza.'
+    : meses != null && meses < raza.adultoMeses ? `Para gatitos no hay una curva oficial por raza: se compara desde los ${raza.adultoMeses} meses. Mientras tanto, sigue su curva en Crecimiento y su condición corporal con el veterinario.`
+    : 'Necesita fecha de nacimiento y un peso.';
+  const filas = [
+    filaComparacion('pesa', 'Peso frente a su raza', ep ? kg(ep.valor) : pesoUlt ? kg(pesoUlt.kg) : '—', ep,
+      ep ? `Rango de adulto${sexo ? ` ${sexo}` : ''}: ${rangoTxt(ep.rango, 'kg')}. Posición en el rango: ${ep.pct} % (0 % = mínimo, 100 % = máximo). Medición del ${fechaCorta(ep.fecha)}.` : sinPeso,
+      ep ? barraRango(ep.valor, ep.rango, 'kg') : ''),
+    filaComparacion('tendencia', 'Peso estable', eri ? `${eri.real >= 0 ? '+' : '−'}${num(Math.abs(eri.real) * 1000, 0)} <small>g/semana</small>` : '—', eri,
+      eri ? `Entre el ${fechaCorta(eri.desde)} y el ${fechaCorta(eri.hasta)}. En un adulto lo esperado es un peso estable.` : 'Necesita dos pesos con al menos una semana de diferencia, ya de adulto.', ''),
+    filaComparacion('pastel', 'Etapa de vida', et ? et.txt : '—', null, et ? et.detalle : 'Agrega la fecha de nacimiento.'),
+  ].join('');
+  const ind = [ep, eri].filter(Boolean), enRango = ind.filter(i => i.cls === 'bien').length;
+  const resumen = ind.length ? `<div class="semaforo">${ind.map(i => `<span class="semaforo-punto ${i.cls}" title="${esc(i.txt)}"></span>`).join('')}
+        <strong>${enRango} de ${ind.length}</strong> indicadores en rango</div>` : '';
+  const pesoTxt = !raza.peso ? 'Sin estándar (criollo o mestizo)'
+    : sexo ? `${rangoTxt(raza.peso[sexo], 'kg')} (${sexo})` : `Macho ${rangoTxt(raza.peso.macho, 'kg')}; hembra ${rangoTxt(raza.peso.hembra, 'kg')}`;
+  const datos = [['Tipo', raza.grupo], ['Peso adulto', pesoTxt], ['Esperanza de vida', raza.vida], ['Adulto', `Desde los ${raza.adultoMeses} meses`],
+    ['Carácter', raza.caracter], ['Ejercicio', raza.ejercicio], ['Pelaje y cuidados', raza.pelaje]];
+  const consejos = et ? raza.etapas[et.clave] : raza.etapas.cachorro;
+  const fuente = raza.fuentePeso;
+  return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">${esc(raza.nombre)}</h1>
+      <p class="seccion-sub">Cómo está ${nombre} frente al peso de su raza.</p></div>
+      <div class="botones">${botonAgregar('peso', 'Agregar peso')}
+      <button class="btn btn-sec" data-ir="${rutaDe(id, 'perfil')}" data-editar>${ico('lapiz')}Raza, sexo o nacimiento</button></div></div>
+    ${faltan.length ? `<section class="card requisitos"><div class="card-cabeza"><h2 class="card-titulo">${ico('check')}Para completar la comparación</h2></div>
+        <ul class="consejos">${requisitos.map(([ok, txt, accion]) => `<li class="${ok ? 'hecho' : ''}">${ok ? ico('check') : '<span class="falta"></span>'}<span>${txt}${ok ? '' : ` ${accion}`}</span></li>`).join('')}</ul></section>` : ''}
+    <div class="raza-grid">
+      <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('tendencia')}Cómo está ${nombre}</h2>${resumen}</div>
+        <div class="comparaciones">${filas}</div></section>
+      <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('corazon')}Cuidados para su etapa</h2></div>
+        <ul class="consejos">${consejos.map(c => `<li>${ico('check')}<span>${esc(c)}</span></li>`).join('')}</ul></section>
+    </div>
+    <div class="graficas-edad">
+      <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('pesa')}Peso según la edad</h2></div>${graficaEdad(id, 'kg')}</section>
+    </div>
+    <div class="raza-grid">
+      <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('estetoscopio')}Salud: qué vigilar</h2></div>
+        <ul class="riesgos">${raza.riesgos.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join('')}</ul></section>
+      <section class="card"><div class="card-cabeza"><h2 class="card-titulo">${ico('huella')}Ficha de la raza</h2></div>
+        <dl class="datos datos-una">${datos.map(([l, v]) => `<div class="dato"><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        ${raza.notaPeso ? `<p class="ayuda">${esc(raza.notaPeso)}</p>` : ''}
+        ${fuente ? `<p class="ayuda">Peso: ${esc(fuente.txt)}, consultada el ${fechaCorta(fuente.consultado)}. <a href="${esc(fuente.url)}" target="_blank" rel="noopener">ver</a></p>` : ''}</section>
+    </div>
+    <p class="ayuda">Las asociaciones de criadores de gatos (CFA, TICA, FIFe) no fijan un peso por raza; el rango es de la ficha de Purina. Las etapas de vida siguen la guía felina AAHA/AAFP. Cada gato es distinto: usa esta guía para conversar con su veterinario, no para reemplazarlo.</p>`;
+}
+
 function vistaRaza(id) {
-  const raza = razaDe(id), p = estado.perfiles[id];
+  const raza = razaDe(id), p = estado.perfiles[id], gato = esGato(id);
   if (!raza) {
     return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">Raza y estándar</h1>
         <p class="seccion-sub">Elige la raza de ${esc(nombreDe(id))} para compararlo con el estándar.</p></div></div>
-      <section class="card"><p class="vacio">Con la raza definida verás su peso y su altura frente a lo esperado para su edad, su proporción, su ritmo de crecimiento y los riesgos de salud que conviene vigilar.</p>
+      <section class="card"><p class="vacio">${gato
+        ? 'Con la raza definida verás su peso frente al de su raza, si su peso se mantiene estable y los riesgos de salud que conviene vigilar.'
+        : 'Con la raza definida verás su peso y su altura frente a lo esperado para su edad, su proporción, su ritmo de crecimiento y los riesgos de salud que conviene vigilar.'}</p>
         <div class="form-grid" style="margin-top:12px">
           <div class="campo campo-ancho"><label for="sel-raza">Raza</label>
-            <select id="sel-raza">${OPCIONES_RAZA.map(([k, t]) => `<option value="${k}">${k ? esc(t) : 'Elige la raza'}</option>`).join('')}</select></div>
-          <div class="acciones campo-ancho"><button class="btn btn-primario" data-accion="elegir-raza">${ico('perro')}Usar esta raza</button></div>
+            <select id="sel-raza">${opcionesRaza(p.especie).map(([k, t]) => `<option value="${k}">${k ? esc(t) : 'Elige la raza'}</option>`).join('')}</select></div>
+          <div class="acciones campo-ancho"><button class="btn btn-primario" data-accion="elegir-raza">${ico(gato ? 'huella' : 'perro')}Usar esta raza</button></div>
         </div>
-        <p class="ayuda">Si es criollo o mestizo, elige la opción según su tamaño. Si su raza no aparece, escríbela en el perfil y avísanos para agregarla.</p></section>`;
+        <p class="ayuda">${gato ? 'Si es criollo o mestizo, elige la opción según su pelo.' : 'Si es criollo o mestizo, elige la opción según su tamaño.'} Si su raza no aparece, escríbela en el perfil y avísanos para agregarla.</p></section>`;
   }
+  if (gato) return vistaRazaGato(id, raza, p);
   const sexo = sexoClave(p), et = etapaDe(id);
   const pesoUlt = mediciones(id, 'kg')[0], altUlt = mediciones(id, 'altura')[0];
   const conAmbos = registrosDe(id, ['peso']).some(r => tiene(r.kg) && tiene(r.altura));
@@ -1218,11 +1303,11 @@ const botonAgregar = (tipo, texto) => `<button class="btn btn-primario" data-acc
 
 function vistaCrecimiento(id) {
   return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">Crecimiento</h1>
-      <p class="seccion-sub">Peso y altura de ${esc(nombreDe(id))} a lo largo del tiempo.</p></div>
-      <div class="botones">${botonAgregar('peso', 'Agregar medición')}</div></div>
+      <p class="seccion-sub">${esGato(id) ? 'Peso' : 'Peso y altura'} de ${esc(nombreDe(id))} a lo largo del tiempo.</p></div>
+      <div class="botones">${botonAgregar('peso', esGato(id) ? 'Agregar peso' : 'Agregar medición')}</div></div>
     ${evolucionHTML(id)}
     <section class="card"><div class="card-cabeza"><h2 class="card-titulo">Mediciones</h2></div>
-      ${listaHTML(id, ['peso'], 'Registra el peso y la altura cada vez que lo midas.')}</section>`;
+      ${listaHTML(id, ['peso'], esGato(id) ? 'Registra el peso cada vez que lo midas.' : 'Registra el peso y la altura cada vez que lo midas.')}</section>`;
 }
 function vistaSalud(id) {
   return `<div class="seccion-cabeza"><div><h1 class="seccion-titulo">Salud</h1>
@@ -1255,7 +1340,7 @@ function vistaResumen() {
       <div class="dos-cuerpo">
         <div class="mini-kpis">
           <div><small>Peso</small><strong>${peso ? kg(peso.kg) : '—'}</strong>${chipRaza(estadoPeso(id), id)}</div>
-          <div><small>Altura</small><strong>${alt ? cm(alt.altura) : '—'}</strong></div>
+          ${esGato(id) ? '' : `<div><small>Altura</small><strong>${alt ? cm(alt.altura) : '—'}</strong></div>`}
           <div><small>Edad</small><strong>${esc(edad(p.nacimiento)) || '—'}</strong></div>
         </div>
         ${pend.length ? `<ul class="lista-simple">${pend.map(r => `<li>${ico(TIPOS[r.tipo].icono)}<span>${esc(nombrePendiente(r))}</span><span class="cuando">${fechaCorta(r.proxima)} ${chipPlazo(r.proxima)}</span></li>`).join('')}</ul>`
@@ -1458,7 +1543,7 @@ function vistaCatalogo() {
       <thead><tr><th>Concentrado</th><th>Proteína</th><th>Grasa</th><th>Precio más bajo por kg</th></tr></thead>
       <tbody>${filas.map(c => `<tr class="${c.descontinuado ? 'apagada' : ''}">
         <td><strong>${c.razas?.length ? '★ ' : ''}${esc(c.marca || '')}</strong><br>${esc(c.referencia || c.nombre || '')}${c.descontinuado ? ' <span class="chip neutro">Descontinuado</span>' : ''}
-          <br><small>${[etiqueta(ESPECIES, c.especie), (c.tamanos || []).map(t => etiqueta(TAMANOS, t)).join(', '), c.etapa, c.razas?.length ? 'Raza: ' + c.razas.map(r => RAZAS[r]?.nombre || r).join(', ') : ''].filter(Boolean).map(esc).join(' · ')}</small>
+          <br><small>${[etiqueta(ESPECIES, c.especie), c.especie === 'gato' ? '' : (c.tamanos || []).map(t => etiqueta(TAMANOS, t)).join(', '), c.etapa, c.razas?.length ? 'Raza: ' + c.razas.map(r => RAZAS[r]?.nombre || r).join(', ') : ''].filter(Boolean).map(esc).join(' · ')}</small>
           <br>${c.tablaFabricante?.filas?.length ? '<span class="chip bien">Tabla de ración</span>' : tiene(c.kcalKg) ? '<span class="chip neutro">Solo kcal/kg</span>' : '<span class="chip aviso">Sin datos de ración</span>'}
           <br><button class="enlace" data-accion="editar-conc" data-cid="${esc(c.id)}">Editar ${ico('flecha')}</button></td>
         <td>${tiene(c.proteina) ? num(c.proteina) + ' %' : '—'}${tiene(c.proteina) && c.proteina > 25 && (c.tamanos || []).includes('gigante') ? '<br><span class="chip aviso">&gt; 25 %</span>' : ''}</td>
@@ -1483,10 +1568,11 @@ function abrirConcentrado(c = null) {
       <fieldset class="campo campo-ancho"><legend>Tabla de ración del fabricante (gramos al día)</legend>
         <select name="tablaBase" aria-label="Tipo de tabla">
           <option value="pesoActual"${c?.tablaFabricante?.base !== 'pesoAdulto' ? ' selected' : ''}>Por peso actual (adultos)</option>
-          <option value="pesoAdulto"${c?.tablaFabricante?.base === 'pesoAdulto' ? ' selected' : ''}>Por edad y peso adulto esperado (cachorros)</option></select>
+          <option value="pesoAdulto"${c?.tablaFabricante?.base === 'pesoAdulto' ? ' selected' : ''}>Por edad y peso adulto esperado (cachorros)</option>
+          <option value="edad"${c?.tablaFabricante?.base === 'edad' ? ' selected' : ''}>Solo por edad (gatitos)</option></select>
         <textarea name="tablaTexto" rows="6" placeholder="Adultos, una línea por peso:&#10;23: 320&#10;27: 365&#10;&#10;Cachorros, primero las edades en meses:&#10;edades: 2; 3; 4&#10;45: 311; 409; 452">${esc(tablaATexto(c?.tablaFabricante))}</textarea>
         <input name="tablaFuente" type="text" placeholder="Fuente de la tabla (ej.: etiqueta del bulto, página oficial)" value="${esc(c?.tablaFabricante?.fuente || '')}">
-        <p class="ayuda">Formato: “peso en kg: gramos”. En cachorros, una columna de gramos por cada edad. Copia los números tal cual aparecen en la etiqueta.</p></fieldset>
+        <p class="ayuda">Formato: “peso en kg: gramos”. En cachorros, una columna de gramos por cada edad. Solo por edad: “edades: 2; 3; 4” y debajo “gramos: 48; 61; 66”. Copia los números tal cual aparecen en la etiqueta.</p></fieldset>
       ${gramos.length ? `<div class="campo campo-ancho"><label>Gramos diarios por edad (meses)</label>
         <p class="ayuda">${gramos.map(([e, g]) => `${esc(e)}: ${num(g, 0)} g`).join(' · ')}</p></div>` : ''}
       ${c ? `<label class="check campo-ancho"><input type="checkbox" name="descontinuado"${c.descontinuado ? ' checked' : ''}> Descontinuado (deja de aparecer en la lista de las mascotas)</label>` : ''}
@@ -1521,7 +1607,7 @@ async function guardarConcentrado(form) {
 
 // Agrega a los concentrados del catálogo los datos oficiales que falten (no reemplaza lo que ya haya).
 // Concentrados de razas y tamaños (datos-catalogo-razas.js) que todavía no están en el catálogo.
-const faltantesCatalogo = () => CATALOGO_RAZAS.filter(n => !estado.catalogo.some(c => c.id === n.id));
+const faltantesCatalogo = () => [...CATALOGO_RAZAS, ...CATALOGO_GATOS].filter(n => !estado.catalogo.some(c => c.id === n.id));
 async function cargarFabricantes() {
   let n = 0, nuevos = 0;
   if (!estado.catalogo.length) { toast('Espera a que cargue el catálogo e intenta de nuevo'); return; }
@@ -1707,8 +1793,8 @@ const CAMPOS_MASCOTA = [
 function abrirMascota() {
   dlgCtx = { tipo: 'mascota' };
   $('#dlg').innerHTML = `<form id="form-mascota"><h2>Agregar mascota</h2>
-    <div class="form-grid">${CAMPOS_MASCOTA.map(x => campoHTML(x, x.k === 'especie' ? 'perro' : '', 'm-')).join('')}</div>
-    <p class="ayuda">El tamaño define qué concentrados aparecen en su lista. Si eliges un estándar de raza, se toma de ahí.</p>
+    <div class="form-grid">${CAMPOS_MASCOTA.map(x => campoHTML({ ...x, especie: 'perro' }, x.k === 'especie' ? 'perro' : '', 'm-')).join('')}</div>
+    <p class="ayuda">En perros, el tamaño define qué concentrados aparecen en su lista. Si eliges un estándar de raza, se toma de ahí.</p>
     <div class="acciones"><button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
       <button type="submit" class="btn btn-primario">Agregar</button></div></form>`;
   $('#dlg').showModal();
@@ -1728,8 +1814,16 @@ async function guardarMascota(form) {
 /* =========================================================
    Diálogo de registros
    ========================================================= */
+// Campos de un registro según la especie: los gatos no llevan altura y tienen vacunas sugeridas.
+function camposRegistro(tipo, id) {
+  const campos = TIPOS[tipo].campos;
+  if (!esGato(id)) return campos;
+  if (tipo === 'peso') return campos.filter(c => c.k !== 'altura');
+  if (tipo === 'vacuna') return campos.map(c => c.k === 'nombre' ? { ...c, lista: VACUNAS_GATO, ayuda: 'Ej.: Triple felina' } : c);
+  return campos;
+}
 function abrirDialogo(tipo, reg = null) {
-  const t = TIPOS[tipo];
+  const t = { ...TIPOS[tipo], campos: camposRegistro(tipo, estado.perro) };
   dlgCtx = { tipo, rid: reg?.id || null, perro: estado.perro };
   const valores = reg || { fecha: hoyISO() };
   const dlg = $('#dlg');
@@ -1744,9 +1838,9 @@ function abrirDialogo(tipo, reg = null) {
 }
 async function guardarDialogo(form) {
   const { tipo, rid, perro } = dlgCtx;
-  const datos = leerForm(form, TIPOS[tipo].campos);
+  const datos = leerForm(form, camposRegistro(tipo, perro));
   if (tipo === 'peso' && !tiene(datos.kg) && !tiene(datos.altura)) {
-    toast('Escribe el peso, la altura o ambos'); $('#r-kg')?.focus(); return;
+    toast(esGato(perro) ? 'Escribe el peso' : 'Escribe el peso, la altura o ambos'); $('#r-kg')?.focus(); return;
   }
   try {
     if (rid) await store.actualizarRegistro(perro, rid, datos);
@@ -2040,6 +2134,17 @@ document.addEventListener('submit', async e => {
     const nombre = String(new FormData(e.target).get('nombre') || '').trim();
     if (nombre) await preparar(nombre);
   }
+});
+
+// Al cambiar la especie en un formulario, la lista de razas muestra solo las de esa especie
+// y el tamaño de raza se oculta para gatos.
+document.addEventListener('change', e => {
+  if (e.target.name !== 'especie' || !e.target.form) return;
+  const f = e.target.form, esp = e.target.value;
+  const sel = f.querySelector('select[name="razaId"]');
+  if (sel) sel.innerHTML = opcionesRaza(esp).map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+  const tam = f.querySelector('[data-campo="tamano"]');
+  if (tam) { tam.hidden = esp === 'gato'; if (esp === 'gato') tam.querySelector('select').value = ''; }
 });
 
 document.addEventListener('change', async e => {
