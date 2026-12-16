@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15T15:04:31.766Z",
+ "actualizado": "2026-12-16T05:17:33.431Z",
  "fecha": "2026-12-15",
  "items": [
   {
@@ -9,11 +9,13 @@
    "kg": 6.8,
    "ciudad": null,
    "etiqueta": "15 LB",
-   "precio": 257900,
-   "precioNormal": null,
+   "precio": 232110,
+   "precioNormal": 257900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 37926
+   "porKg": 34134,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
@@ -22,11 +24,13 @@
    "kg": 6.36,
    "ciudad": null,
    "etiqueta": "14 LB",
-   "precio": 264900,
-   "precioNormal": null,
+   "precio": 238410,
+   "precioNormal": 264900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 41651
+   "porKg": 37486,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
@@ -35,11 +39,13 @@
    "kg": 12.71,
    "ciudad": null,
    "etiqueta": "28 LB",
-   "precio": 433900,
-   "precioNormal": null,
+   "precio": 390510,
+   "precioNormal": 433900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 34138
+   "porKg": 30725,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
@@ -48,11 +54,13 @@
    "kg": 2.27,
    "ciudad": null,
    "etiqueta": "5 LB",
-   "precio": 106900,
-   "precioNormal": null,
+   "precio": 96210,
+   "precioNormal": 106900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 47093
+   "porKg": 42383,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
@@ -61,11 +69,13 @@
    "kg": 6.36,
    "ciudad": null,
    "etiqueta": "14 LB",
-   "precio": 268900,
-   "precioNormal": null,
+   "precio": 242010,
+   "precioNormal": 268900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 42280
+   "porKg": 38052,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
@@ -74,11 +84,13 @@
    "kg": 12.71,
    "ciudad": null,
    "etiqueta": "28 LB",
-   "precio": 447900,
-   "precioNormal": null,
+   "precio": 403110,
+   "precioNormal": 447900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 35240
+   "porKg": 31716,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
@@ -87,11 +99,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
-   "precio": 89900,
-   "precioNormal": null,
+   "precio": 80910,
+   "precioNormal": 89900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 29967
+   "porKg": 26970,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
@@ -100,11 +114,13 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 KG",
-   "precio": 193900,
-   "precioNormal": null,
+   "precio": 174510,
+   "precioNormal": 193900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 25853
+   "porKg": 23268,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
@@ -113,11 +129,13 @@
    "kg": 15,
    "ciudad": null,
    "etiqueta": "15 KG",
-   "precio": 339900,
-   "precioNormal": null,
+   "precio": 305910,
+   "precioNormal": 339900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 22660
+   "porKg": 20394,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -126,11 +144,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
-   "precio": 91900,
-   "precioNormal": null,
-   "disponible": false,
+   "precio": 82710,
+   "precioNormal": 91900,
+   "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 30633
+   "porKg": 27570,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -139,11 +159,13 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 KG",
-   "precio": 183900,
-   "precioNormal": null,
+   "precio": 165510,
+   "precioNormal": 183900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 24520
+   "porKg": 22068,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -152,11 +174,13 @@
    "kg": 15,
    "ciudad": null,
    "etiqueta": "15 KG",
-   "precio": 328900,
-   "precioNormal": null,
+   "precio": 296010,
+   "precioNormal": 328900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 21927
+   "porKg": 19734,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "agility-gold-gran-adulto-razas-grandes",
@@ -165,11 +189,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
-   "precio": 63900,
-   "precioNormal": null,
+   "precio": 60705,
+   "precioNormal": 63900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 21300
+   "porKg": 20235,
+   "promo": true,
+   "descuento": 5
   },
   {
    "concentradoId": "agility-gold-gran-adulto-razas-grandes",
@@ -178,11 +204,13 @@
    "kg": 15,
    "ciudad": null,
    "etiqueta": "15 KG",
-   "precio": 303900,
-   "precioNormal": null,
+   "precio": 288705,
+   "precioNormal": 303900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 20260
+   "porKg": 19247,
+   "promo": true,
+   "descuento": 5
   },
   {
    "concentradoId": "hill-s-science-diet-adult-large-breed",
@@ -1139,13 +1167,11 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "1 kg",
-   "precio": 31464,
-   "precioNormal": 34200,
+   "precio": 34200,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 31464,
-   "promo": true,
-   "descuento": 8
+   "porKg": 34200
   },
   {
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
@@ -1154,13 +1180,11 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 83352,
-   "precioNormal": 90600,
+   "precio": 90600,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 27784,
-   "promo": true,
-   "descuento": 8
+   "porKg": 30200
   },
   {
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
@@ -1169,13 +1193,11 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 kg",
-   "precio": 180320,
-   "precioNormal": 196000,
+   "precio": 196000,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 24043,
-   "promo": true,
-   "descuento": 8
+   "porKg": 26133
   },
   {
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
@@ -1184,13 +1206,11 @@
    "kg": 15,
    "ciudad": null,
    "etiqueta": "15 kg",
-   "precio": 316572,
-   "precioNormal": 344100,
+   "precio": 344100,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 21105,
-   "promo": true,
-   "descuento": 8
+   "porKg": 22940
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -1199,13 +1219,11 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "1 kg",
-   "precio": 31280,
-   "precioNormal": 34000,
+   "precio": 34000,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 31280,
-   "promo": true,
-   "descuento": 8
+   "porKg": 34000
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -1214,13 +1232,11 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 84916,
-   "precioNormal": 92300,
+   "precio": 92300,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 28305,
-   "promo": true,
-   "descuento": 8
+   "porKg": 30767
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -1229,13 +1245,11 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 kg",
-   "precio": 171580,
-   "precioNormal": 186500,
+   "precio": 186500,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 22877,
-   "promo": true,
-   "descuento": 8
+   "porKg": 24867
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -1244,13 +1258,11 @@
    "kg": 15,
    "ciudad": null,
    "etiqueta": "15 kg",
-   "precio": 310500,
-   "precioNormal": 337500,
+   "precio": 337500,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 20700,
-   "promo": true,
-   "descuento": 8
+   "porKg": 22500
   },
   {
    "concentradoId": "diamond-naturals-skin-coat-salmon",
@@ -1259,13 +1271,11 @@
    "kg": 0.91,
    "ciudad": null,
    "etiqueta": "2 LB",
-   "precio": 33856,
-   "precioNormal": 36800,
+   "precio": 36800,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 37204,
-   "promo": true,
-   "descuento": 8
+   "porKg": 40440
   },
   {
    "concentradoId": "diamond-naturals-skin-coat-salmon",
@@ -1274,13 +1284,11 @@
    "kg": 2.72,
    "ciudad": null,
    "etiqueta": "6 LB",
-   "precio": 82708,
-   "precioNormal": 89900,
+   "precio": 89900,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 30407,
-   "promo": true,
-   "descuento": 8
+   "porKg": 33051
   },
   {
    "concentradoId": "diamond-naturals-skin-coat-salmon",
@@ -1289,13 +1297,11 @@
    "kg": 6.8,
    "ciudad": null,
    "etiqueta": "15 LB",
-   "precio": 198168,
-   "precioNormal": 215400,
+   "precio": 215400,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 29142,
-   "promo": true,
-   "descuento": 8
+   "porKg": 31676
   },
   {
    "concentradoId": "diamond-naturals-skin-coat-salmon",
@@ -1304,13 +1310,11 @@
    "kg": 13.61,
    "ciudad": null,
    "etiqueta": "30 LB",
-   "precio": 320988,
-   "precioNormal": 348900,
+   "precio": 348900,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 23585,
-   "promo": true,
-   "descuento": 8
+   "porKg": 25636
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
@@ -1319,13 +1323,11 @@
    "kg": 2.27,
    "ciudad": null,
    "etiqueta": "5 lb",
-   "precio": 100320,
-   "precioNormal": 105600,
+   "precio": 105600,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 44194,
-   "promo": true,
-   "descuento": 5
+   "porKg": 46520
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
@@ -1334,13 +1336,11 @@
    "kg": 6.35,
    "ciudad": null,
    "etiqueta": "14 lb",
-   "precio": 253080,
-   "precioNormal": 266400,
+   "precio": 266400,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 39855,
-   "promo": true,
-   "descuento": 5
+   "porKg": 41953
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
@@ -1349,13 +1349,11 @@
    "kg": 12.7,
    "ciudad": null,
    "etiqueta": "28 lb",
-   "precio": 426170,
-   "precioNormal": 448600,
+   "precio": 448600,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 33557,
-   "promo": true,
-   "descuento": 5
+   "porKg": 35323
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
@@ -1364,13 +1362,11 @@
    "kg": 2.27,
    "ciudad": null,
    "etiqueta": "5 lb",
-   "precio": 99560,
-   "precioNormal": 104800,
+   "precio": 104800,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 43859,
-   "promo": true,
-   "descuento": 5
+   "porKg": 46167
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
@@ -1536,11 +1532,13 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "1.5 KG",
-   "precio": 101400,
-   "precioNormal": null,
+   "precio": 91260,
+   "precioNormal": 101400,
    "disponible": false,
    "fecha": "2026-12-15",
-   "porKg": 67600
+   "porKg": 60840,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-x-small-adult",
@@ -1549,13 +1547,11 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 76140,
-   "precioNormal": 84600,
+   "precio": 84600,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 50760,
-   "promo": true,
-   "descuento": 10
+   "porKg": 56400
   },
   {
    "concentradoId": "royal-canin-x-small-adult",
@@ -1564,13 +1560,11 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 143100,
-   "precioNormal": 159000,
+   "precio": 159000,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 47700,
-   "promo": true,
-   "descuento": 10
+   "porKg": 53000
   },
   {
    "concentradoId": "royal-canin-x-small-adult",
@@ -1709,11 +1703,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "2 KG",
-   "precio": 120700,
-   "precioNormal": null,
+   "precio": 108630,
+   "precioNormal": 120700,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 60350
+   "porKg": 54315,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-mini-puppy",
@@ -1722,11 +1718,13 @@
    "kg": 4,
    "ciudad": null,
    "etiqueta": "4 KG",
-   "precio": 225200,
-   "precioNormal": null,
+   "precio": 202680,
+   "precioNormal": 225200,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 56300
+   "porKg": 50670,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-mini-puppy",
@@ -1774,13 +1772,11 @@
    "kg": 8,
    "ciudad": null,
    "etiqueta": "8 kg",
-   "precio": 335880,
-   "precioNormal": 373200,
+   "precio": 373200,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 41985,
-   "promo": true,
-   "descuento": 10
+   "porKg": 46650
   },
   {
    "concentradoId": "royal-canin-mini-adult",
@@ -1841,11 +1837,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "2 KG",
-   "precio": 105500,
-   "precioNormal": null,
+   "precio": 94950,
+   "precioNormal": 105500,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 52750
+   "porKg": 47475,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-mini-adult",
@@ -1854,11 +1852,13 @@
    "kg": 8,
    "ciudad": null,
    "etiqueta": "8 KG",
-   "precio": 386600,
-   "precioNormal": null,
+   "precio": 347940,
+   "precioNormal": 386600,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 48325
+   "porKg": 43493,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-medium-puppy",
@@ -1867,13 +1867,11 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 54630,
-   "precioNormal": 60700,
+   "precio": 60700,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 54630,
-   "promo": true,
-   "descuento": 10
+   "porKg": 60700
   },
   {
    "concentradoId": "royal-canin-medium-puppy",
@@ -1921,11 +1919,13 @@
    "kg": 4,
    "ciudad": null,
    "etiqueta": "4 KG",
-   "precio": 205900,
-   "precioNormal": null,
+   "precio": 185310,
+   "precioNormal": 205900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 51475
+   "porKg": 46328,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-medium-puppy",
@@ -1934,11 +1934,13 @@
    "kg": 10,
    "ciudad": null,
    "etiqueta": "10 KG",
-   "precio": 427200,
-   "precioNormal": null,
+   "precio": 384480,
+   "precioNormal": 427200,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 42720
+   "porKg": 38448,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-medium-puppy",
@@ -2012,11 +2014,13 @@
    "kg": 4,
    "ciudad": null,
    "etiqueta": "4 KG",
-   "precio": 195800,
-   "precioNormal": null,
+   "precio": 176220,
+   "precioNormal": 195800,
    "disponible": false,
    "fecha": "2026-12-15",
-   "porKg": 48950
+   "porKg": 44055,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-medium-adult",
@@ -2025,11 +2029,13 @@
    "kg": 15,
    "ciudad": null,
    "etiqueta": "15 KG",
-   "precio": 559200,
-   "precioNormal": null,
+   "precio": 503280,
+   "precioNormal": 559200,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 37280
+   "porKg": 33552,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-medium-adult",
@@ -2103,11 +2109,13 @@
    "kg": 4,
    "ciudad": null,
    "etiqueta": "4 KG",
-   "precio": 202900,
-   "precioNormal": null,
-   "disponible": false,
+   "precio": 182610,
+   "precioNormal": 202900,
+   "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 50725
+   "porKg": 45653,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-maxi-puppy",
@@ -2116,11 +2124,13 @@
    "kg": 15,
    "ciudad": null,
    "etiqueta": "15 KG",
-   "precio": 582500,
-   "precioNormal": null,
+   "precio": 524250,
+   "precioNormal": 582500,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 38833
+   "porKg": 34950,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-maxi-puppy",
@@ -2300,11 +2310,13 @@
    "kg": 1.14,
    "ciudad": null,
    "etiqueta": "1.14 KG",
-   "precio": 81100,
-   "precioNormal": null,
+   "precio": 72990,
+   "precioNormal": 81100,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 71140
+   "porKg": 64026,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-yorkshire-adult",
@@ -2313,11 +2325,13 @@
    "kg": 4.54,
    "ciudad": null,
    "etiqueta": "4.54 KG",
-   "precio": 253600,
-   "precioNormal": null,
+   "precio": 228240,
+   "precioNormal": 253600,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 55859
+   "porKg": 50273,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-yorkshire-adult",
@@ -2562,11 +2576,13 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "1.5 KG",
-   "precio": 99400,
-   "precioNormal": null,
+   "precio": 89460,
+   "precioNormal": 99400,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 66267
+   "porKg": 59640,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-shih-tzu-adult",
@@ -2666,13 +2682,11 @@
    "kg": 10,
    "ciudad": null,
    "etiqueta": "10 kg",
-   "precio": 436140,
-   "precioNormal": 484600,
+   "precio": 484600,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 43614,
-   "promo": true,
-   "descuento": 10
+   "porKg": 48460
   },
   {
    "concentradoId": "royal-canin-french-bulldog-puppy",
@@ -2720,11 +2734,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
-   "precio": 186700,
-   "precioNormal": null,
+   "precio": 168030,
+   "precioNormal": 186700,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 62233
+   "porKg": 56010,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-french-bulldog-puppy",
@@ -2733,11 +2749,13 @@
    "kg": 10,
    "ciudad": null,
    "etiqueta": "10 KG",
-   "precio": 508400,
-   "precioNormal": null,
+   "precio": 457560,
+   "precioNormal": 508400,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 50840
+   "porKg": 45756,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-french-bulldog-puppy",
@@ -2811,11 +2829,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
-   "precio": 167400,
-   "precioNormal": null,
+   "precio": 150660,
+   "precioNormal": 167400,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 55800
+   "porKg": 50220,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-french-bulldog-adult",
@@ -2824,11 +2844,13 @@
    "kg": 9,
    "ciudad": null,
    "etiqueta": "9 KG",
-   "precio": 463800,
-   "precioNormal": null,
+   "precio": 417420,
+   "precioNormal": 463800,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 51533
+   "porKg": 46380,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-french-bulldog-adult",
@@ -2915,11 +2937,13 @@
    "kg": 1.14,
    "ciudad": null,
    "etiqueta": "1.14 KG",
-   "precio": 92300,
-   "precioNormal": null,
+   "precio": 83070,
+   "precioNormal": 92300,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 80965
+   "porKg": 72868,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-dachshund-puppy",
@@ -2954,11 +2978,13 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "1.5 KG",
-   "precio": 101400,
-   "precioNormal": null,
+   "precio": 91260,
+   "precioNormal": 101400,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 67600
+   "porKg": 60840,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-dachshund-adult",
@@ -3058,13 +3084,11 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 125205,
-   "precioNormal": 147300,
+   "precio": 147300,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 41735,
-   "promo": true,
-   "descuento": 15
+   "porKg": 49100
   },
   {
    "concentradoId": "pro-plan-adulto-razas-medianas",
@@ -3086,13 +3110,11 @@
    "kg": 17.5,
    "ciudad": null,
    "etiqueta": "17.5 Kg",
-   "precio": 524195,
-   "precioNormal": 616700,
+   "precio": 616700,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 29954,
-   "promo": true,
-   "descuento": 15
+   "porKg": 35240
   },
   {
    "concentradoId": "pro-plan-adulto-razas-medianas",
@@ -3153,11 +3175,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
-   "precio": 144900,
-   "precioNormal": null,
+   "precio": 130410,
+   "precioNormal": 144900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 48300
+   "porKg": 43470,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-adulto-razas-medianas",
@@ -3166,11 +3190,13 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 KG",
-   "precio": 264900,
-   "precioNormal": null,
+   "precio": 238410,
+   "precioNormal": 264900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 35320
+   "porKg": 31788,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-adulto-razas-medianas",
@@ -3179,11 +3205,13 @@
    "kg": 13,
    "ciudad": null,
    "etiqueta": "13 KG",
-   "precio": 450900,
-   "precioNormal": null,
+   "precio": 405810,
+   "precioNormal": 450900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 34685
+   "porKg": 31216,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-adulto-razas-medianas",
@@ -3192,11 +3220,13 @@
    "kg": 17.5,
    "ciudad": null,
    "etiqueta": "17.5 KG",
-   "precio": 604900,
-   "precioNormal": null,
+   "precio": 544410,
+   "precioNormal": 604900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 34566
+   "porKg": 31109,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-adulto-razas-medianas",
@@ -3257,13 +3287,11 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "1 kg",
-   "precio": 50150,
-   "precioNormal": 59000,
+   "precio": 59000,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 50150,
-   "promo": true,
-   "descuento": 15
+   "porKg": 59000
   },
   {
    "concentradoId": "pro-plan-exigent-razas-pequenas",
@@ -3272,13 +3300,11 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 135065,
-   "precioNormal": 158900,
+   "precio": 158900,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 45022,
-   "promo": true,
-   "descuento": 15
+   "porKg": 52967
   },
   {
    "concentradoId": "pro-plan-exigent-razas-pequenas",
@@ -3287,13 +3313,11 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 kg",
-   "precio": 271490,
-   "precioNormal": 319400,
+   "precio": 319400,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 36199,
-   "promo": true,
-   "descuento": 15
+   "porKg": 42587
   },
   {
    "concentradoId": "pro-plan-exigent-razas-pequenas",
@@ -3341,11 +3365,13 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "1 KG",
-   "precio": 57900,
-   "precioNormal": null,
+   "precio": 52110,
+   "precioNormal": 57900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 57900
+   "porKg": 52110,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-exigent-razas-pequenas",
@@ -3354,11 +3380,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
-   "precio": 156900,
-   "precioNormal": null,
+   "precio": 141210,
+   "precioNormal": 156900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 52300
+   "porKg": 47070,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-exigent-razas-pequenas",
@@ -3367,11 +3395,13 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 KG",
-   "precio": 315900,
-   "precioNormal": null,
-   "disponible": true,
+   "precio": 284310,
+   "precioNormal": 315900,
+   "disponible": false,
    "fecha": "2026-12-15",
-   "porKg": 42120
+   "porKg": 37908,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-exigent-razas-pequenas",
@@ -3419,13 +3449,11 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "1 kg",
-   "precio": 49980,
-   "precioNormal": 58800,
+   "precio": 58800,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 49980,
-   "promo": true,
-   "descuento": 15
+   "porKg": 58800
   },
   {
    "concentradoId": "pro-plan-active-mind-razas-pequenas",
@@ -3434,13 +3462,11 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 134895,
-   "precioNormal": 158700,
+   "precio": 158700,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 44965,
-   "promo": true,
-   "descuento": 15
+   "porKg": 52900
   },
   {
    "concentradoId": "pro-plan-active-mind-razas-pequenas",
@@ -3449,13 +3475,11 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 kg",
-   "precio": 271405,
-   "precioNormal": 319300,
+   "precio": 319300,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 36187,
-   "promo": true,
-   "descuento": 15
+   "porKg": 42573
   },
   {
    "concentradoId": "pro-plan-active-mind-razas-pequenas",
@@ -3464,11 +3488,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
-   "precio": 156900,
-   "precioNormal": null,
+   "precio": 141210,
+   "precioNormal": 156900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 52300
+   "porKg": 47070,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-active-mind-razas-pequenas",
@@ -3477,11 +3503,13 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 KG",
-   "precio": 314900,
-   "precioNormal": null,
+   "precio": 283410,
+   "precioNormal": 314900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 41987
+   "porKg": 37788,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-active-mind-razas-pequenas",
@@ -3516,11 +3544,13 @@
    "kg": 0.4,
    "ciudad": null,
    "etiqueta": "400 GR",
-   "precio": 31400,
-   "precioNormal": null,
+   "precio": 28260,
+   "precioNormal": 31400,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 78500
+   "porKg": 70650,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-kitten",
@@ -3529,11 +3559,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "2 KG",
-   "precio": 156200,
-   "precioNormal": null,
+   "precio": 140580,
+   "precioNormal": 156200,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 78100
+   "porKg": 70290,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-kitten",
@@ -3542,11 +3574,13 @@
    "kg": 4,
    "ciudad": null,
    "etiqueta": "4 KG",
-   "precio": 252600,
-   "precioNormal": null,
+   "precio": 227340,
+   "precioNormal": 252600,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 63150
+   "porKg": 56835,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-kitten",
@@ -3555,11 +3589,13 @@
    "kg": 10,
    "ciudad": null,
    "etiqueta": "10 KG",
-   "precio": 564200,
-   "precioNormal": null,
+   "precio": 507780,
+   "precioNormal": 564200,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 56420
+   "porKg": 50778,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-kitten-sterilised",
@@ -3568,11 +3604,13 @@
    "kg": 0.4,
    "ciudad": null,
    "etiqueta": "400 GR",
-   "precio": 33400,
-   "precioNormal": null,
+   "precio": 30060,
+   "precioNormal": 33400,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 83500
+   "porKg": 75150,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-kitten-sterilised",
@@ -3581,11 +3619,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "2 KG",
-   "precio": 160300,
-   "precioNormal": null,
+   "precio": 144270,
+   "precioNormal": 160300,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 80150
+   "porKg": 72135,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-persian-kitten",
@@ -3607,11 +3647,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "2 KG",
-   "precio": 181900,
-   "precioNormal": null,
+   "precio": 163710,
+   "precioNormal": 181900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 90950
+   "porKg": 81855,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-maine-coon-kitten",
@@ -3620,11 +3662,13 @@
    "kg": 4,
    "ciudad": null,
    "etiqueta": "4 KG",
-   "precio": 306400,
-   "precioNormal": null,
-   "disponible": true,
+   "precio": 275760,
+   "precioNormal": 306400,
+   "disponible": false,
    "fecha": "2026-12-15",
-   "porKg": 76600
+   "porKg": 68940,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-indoor-27",
@@ -3633,11 +3677,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "2 KG",
-   "precio": 139000,
-   "precioNormal": null,
+   "precio": 125100,
+   "precioNormal": 139000,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 69500
+   "porKg": 62550,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-sterilised-37",
@@ -3648,7 +3694,7 @@
    "etiqueta": "10 KG",
    "precio": 253700,
    "precioNormal": 507400,
-   "disponible": false,
+   "disponible": true,
    "fecha": "2026-12-15",
    "porKg": 25370,
    "promo": true,
@@ -3674,11 +3720,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "2 KG",
-   "precio": 154200,
-   "precioNormal": null,
+   "precio": 138780,
+   "precioNormal": 154200,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 77100
+   "porKg": 69390,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-persian-adult",
@@ -3700,11 +3748,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "2 KG",
-   "precio": 166400,
-   "precioNormal": null,
+   "precio": 149760,
+   "precioNormal": 166400,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 83200
+   "porKg": 74880,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-persian-adult",
@@ -3713,11 +3763,13 @@
    "kg": 10,
    "ciudad": null,
    "etiqueta": "10 KG",
-   "precio": 609900,
-   "precioNormal": null,
+   "precio": 548910,
+   "precioNormal": 609900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 60990
+   "porKg": 54891,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-siamese-adult",
@@ -3726,11 +3778,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "2 KG",
-   "precio": 164300,
-   "precioNormal": null,
-   "disponible": true,
+   "precio": 147870,
+   "precioNormal": 164300,
+   "disponible": false,
    "fecha": "2026-12-15",
-   "porKg": 82150
+   "porKg": 73935,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-maine-coon-adult",
@@ -3739,11 +3793,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "2 KG",
-   "precio": 160300,
-   "precioNormal": null,
+   "precio": 144270,
+   "precioNormal": 160300,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 80150
+   "porKg": 72135,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-ragdoll-adult",
@@ -3752,11 +3808,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "2 KG",
-   "precio": 160300,
-   "precioNormal": null,
+   "precio": 144270,
+   "precioNormal": 160300,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 80150
+   "porKg": 72135,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-sterilised-7-mas",
@@ -3765,11 +3823,13 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "1.5 KG",
-   "precio": 111500,
-   "precioNormal": null,
-   "disponible": false,
+   "precio": 100350,
+   "precioNormal": 111500,
+   "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 74333
+   "porKg": 66900,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-gato-kitten",
@@ -3778,11 +3838,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
-   "precio": 181900,
-   "precioNormal": null,
+   "precio": 163710,
+   "precioNormal": 181900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 60633
+   "porKg": 54570,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-gato-sterilized",
@@ -3791,11 +3853,13 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "1 KG",
-   "precio": 77900,
-   "precioNormal": null,
+   "precio": 70110,
+   "precioNormal": 77900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 77900
+   "porKg": 70110,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-gato-sterilized",
@@ -3804,11 +3868,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
-   "precio": 191900,
-   "precioNormal": null,
+   "precio": 172710,
+   "precioNormal": 191900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 63967
+   "porKg": 57570,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-gato-urinary",
@@ -3817,11 +3883,13 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "1.5 KG",
-   "precio": 120900,
-   "precioNormal": null,
+   "precio": 108810,
+   "precioNormal": 120900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 80600
+   "porKg": 72540,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "pro-plan-gato-urinary",
@@ -3830,11 +3898,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 KG",
-   "precio": 191900,
-   "precioNormal": null,
+   "precio": 172710,
+   "precioNormal": 191900,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 63967
+   "porKg": 57570,
+   "promo": true,
+   "descuento": 10
   },
   {
    "concentradoId": "royal-canin-gato-kitten",
@@ -4545,13 +4615,11 @@
    "kg": 0.4,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 26730,
-   "precioNormal": 29700,
+   "precio": 29700,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 66825,
-   "promo": true,
-   "descuento": 10
+   "porKg": 74250
   },
   {
    "concentradoId": "royal-canin-gato-sterilised-37",
@@ -4575,13 +4643,11 @@
    "kg": 0.4,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 26730,
-   "precioNormal": 29700,
+   "precio": 29700,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 66825,
-   "promo": true,
-   "descuento": 10
+   "porKg": 74250
   },
   {
    "concentradoId": "royal-canin-gato-sterilised-37",
@@ -4590,13 +4656,11 @@
    "kg": 10,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 457200,
-   "precioNormal": 508000,
+   "precio": 508000,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 45720,
-   "promo": true,
-   "descuento": 10
+   "porKg": 50800
   },
   {
    "concentradoId": "royal-canin-gato-sterilised-7-mas",
@@ -4605,13 +4669,11 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 99900,
-   "precioNormal": 111000,
+   "precio": 111000,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 66600,
-   "promo": true,
-   "descuento": 10
+   "porKg": 74000
   },
   {
    "concentradoId": "pro-plan-gato-urinary",
@@ -4620,13 +4682,11 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "1.5 kg",
-   "precio": 103785,
-   "precioNormal": 122100,
+   "precio": 122100,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 69190,
-   "promo": true,
-   "descuento": 15
+   "porKg": 81400
   },
   {
    "concentradoId": "pro-plan-gato-urinary",
@@ -4635,13 +4695,11 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 164050,
-   "precioNormal": 193000,
+   "precio": 193000,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 54683,
-   "promo": true,
-   "descuento": 15
+   "porKg": 64333
   },
   {
    "concentradoId": "pro-plan-gato-kitten",
@@ -4650,13 +4708,11 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "1,5 kg",
-   "precio": 99110,
-   "precioNormal": 116600,
+   "precio": 116600,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 66073,
-   "promo": true,
-   "descuento": 15
+   "porKg": 77733
   },
   {
    "concentradoId": "pro-plan-gato-kitten",
@@ -4665,13 +4721,11 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 156740,
-   "precioNormal": 184400,
+   "precio": 184400,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 52247,
-   "promo": true,
-   "descuento": 15
+   "porKg": 61467
   },
   {
    "concentradoId": "pro-plan-gato-kitten",
@@ -4680,13 +4734,11 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 kg",
-   "precio": 354365,
-   "precioNormal": 416900,
+   "precio": 416900,
+   "precioNormal": null,
    "disponible": true,
    "fecha": "2026-12-15",
-   "porKg": 47249,
-   "promo": true,
-   "descuento": 15
+   "porKg": 55587
   },
   {
    "concentradoId": "royal-canin-gato-fit-32",
@@ -4801,25 +4853,25 @@
    "concentradoId": "royal-canin-x-small-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-shn-xsmall-puppy-500-gr/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=22860)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=25400)"
   },
   {
    "concentradoId": "royal-canin-mini-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-mini-puppy/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=108450, Unidad=207720, Unidad=51030)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=120500, Unidad=230800, Unidad=56700)"
   },
   {
    "concentradoId": "royal-canin-medium-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-medium-puppy/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=393840, Unidad=189180)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=437600, Unidad=210200)"
   },
   {
    "concentradoId": "royal-canin-medium-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-medium-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=501480, Unidad=174240)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=557200, Unidad=193600)"
   },
   {
    "concentradoId": "royal-canin-maxi-adult",
@@ -4831,73 +4883,73 @@
    "concentradoId": "royal-canin-yorkshire-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-yorkshire-puppy/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=78840)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=87600)"
   },
   {
    "concentradoId": "royal-canin-yorkshire-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-yorkshire-terrier/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=73440, Unidad=227340)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=81600, Unidad=252600)"
   },
   {
    "concentradoId": "royal-canin-chihuahua-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-chihuahua-puppy/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=78840)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=87600)"
   },
   {
    "concentradoId": "royal-canin-chihuahua-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-chihuahua-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=73440)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=81600)"
   },
   {
    "concentradoId": "royal-canin-shih-tzu-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-shih-tzu-puppy-x-1-5-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=101160)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=112400)"
   },
   {
    "concentradoId": "royal-canin-shih-tzu-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-shih-tzu-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=156240)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=173600)"
   },
   {
    "concentradoId": "royal-canin-shih-tzu-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-shih-tzu-adult-x-1-5-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=90090)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=100100)"
   },
   {
    "concentradoId": "royal-canin-poodle-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-poodle-puppy-x-3-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=169020)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=187800)"
   },
   {
    "concentradoId": "royal-canin-poodle-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-poodle/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=90090)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=100100)"
   },
   {
    "concentradoId": "royal-canin-schnauzer-mini-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-miniature-schnawzer/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=227340)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=252600)"
   },
   {
    "concentradoId": "royal-canin-french-bulldog-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-bulldog-frances-puppy/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=84780)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=94200)"
   },
   {
    "concentradoId": "royal-canin-french-bulldog-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-bulldog-frances/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=153540)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=170600)"
   },
   {
    "concentradoId": "royal-canin-french-bulldog-adult",
@@ -4909,19 +4961,19 @@
    "concentradoId": "royal-canin-pug-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-pug-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=156240)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=173600)"
   },
   {
    "concentradoId": "royal-canin-dachshund-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-dachshund-puppy-x/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: unidad=78840)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: unidad=87600)"
   },
   {
    "concentradoId": "royal-canin-dachshund-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-dachshund/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=90090)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=100100)"
   },
   {
    "concentradoId": "royal-canin-labrador-adult",
@@ -4933,79 +4985,79 @@
    "concentradoId": "royal-canin-golden-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-golden-retriever/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=505980)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=562200)"
   },
   {
    "concentradoId": "royal-canin-gato-kitten",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-kitten/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=510480, Unidad=142560, Unidad=232200, Unidad=28530)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=567200, Unidad=158400, Unidad=258000, Unidad=31700)"
   },
   {
    "concentradoId": "royal-canin-gato-kitten-sterilised",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-royal-canin-feline-kitten-sterilised/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=28530, Unidad=142560)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=31700, Unidad=158400)"
   },
   {
    "concentradoId": "royal-canin-gato-persian-kitten",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-persian-kitten/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=164070)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=182300)"
   },
   {
    "concentradoId": "royal-canin-gato-fit-32",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-fit-32/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=120960, Unidad=457200, Unidad=26730)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=134400, Unidad=508000, Unidad=29700)"
   },
   {
    "concentradoId": "royal-canin-gato-indoor-27",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-indoor-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=120960)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=134400)"
   },
   {
    "concentradoId": "royal-canin-gato-sterilised-37",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-feline-sterilised37-x-4-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=224010)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=248900)"
   },
   {
    "concentradoId": "royal-canin-gato-hairball-care",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-royal-canin-fcn-hairball-care/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=185310)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=205900)"
   },
   {
    "concentradoId": "royal-canin-gato-persian-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-persian-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=147330, Unidad=544500)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=163700, Unidad=605000)"
   },
   {
    "concentradoId": "royal-canin-gato-siamese-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-siamese/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=147330)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=163700)"
   },
   {
    "concentradoId": "royal-canin-gato-maine-coon-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-maine-coon-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=143910)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=159900)"
   },
   {
    "concentradoId": "royal-canin-gato-british-shorthair-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-feline-british-shorthair--x-2-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=143910)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=159900)"
   },
   {
    "concentradoId": "royal-canin-gato-ragdoll-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-feline-ragdoll-x-2-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=143910)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=159900)"
   },
   {
    "concentradoId": "royal-canin-gato-sphynx-adult",
