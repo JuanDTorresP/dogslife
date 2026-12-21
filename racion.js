@@ -5,7 +5,11 @@
 //   3. Tabla del Excel de Juan (gramos por rango de edad, para Gran Danés).
 // Todas las funciones son puras: reciben datos y devuelven resultados, sin tocar la pantalla.
 
-const interp = (x, x0, x1, y0, y1) => x1 === x0 ? y0 : y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+// Las celdas vacías de una tabla (null) dan NaN, para que el resultado diga "celdas vacías" y no un número falso.
+const val = v => v == null ? NaN : v;
+const interp = (x, x0, x1, y0, y1) => x1 === x0 ? val(y0) : val(y0) + (val(y1) - val(y0)) * (x - x0) / (x1 - x0);
+// Tablas que cruzan peso y edad: por peso adulto esperado, o por peso actual (ej.: Gemon Medium Puppy).
+const CON_EDADES = ['pesoAdulto', 'pesoActualEdad'];
 
 // Busca los dos puntos que rodean a x en una lista ordenada. null si x queda fuera.
 function rodear(lista, x) {
@@ -17,7 +21,7 @@ function rodear(lista, x) {
 
 /**
  * Gramos al día según la tabla del fabricante.
- * tabla = { base: 'pesoActual' | 'pesoAdulto', edadesMeses?: number[], filas: [{ pesoKg, gramos: number[] }] }
+ * tabla = { base: 'pesoActual' | 'pesoAdulto' | 'pesoActualEdad' | 'edad', edadesMeses?: number[], filas: [{ pesoKg, gramos: number[] }] }
  * Devuelve { gramos } o { error: 'texto' }.
  */
 export function gramosTabla(tabla, { pesoActual, pesoAdulto, meses }) {
@@ -33,7 +37,7 @@ export function gramosTabla(tabla, { pesoActual, pesoAdulto, meses }) {
   }
   const filas = [...tabla.filas].sort((a, b) => a.pesoKg - b.pesoKg);
   const pesos = filas.map(f => f.pesoKg);
-  const base = tabla.base === 'pesoAdulto' ? 'pesoAdulto' : 'pesoActual';
+  const base = CON_EDADES.includes(tabla.base) ? tabla.base : 'pesoActual';
   const peso = base === 'pesoAdulto' ? pesoAdulto : pesoActual;
   if (!(peso > 0)) return { error: base === 'pesoAdulto' ? 'Falta el peso adulto esperado.' : 'Falta registrar su peso.' };
   const rp = rodear(pesos, peso);
@@ -41,14 +45,14 @@ export function gramosTabla(tabla, { pesoActual, pesoAdulto, meses }) {
 
   // Valor de una fila para la edad pedida.
   let valorFila;
-  if (base === 'pesoAdulto') {
+  if (CON_EDADES.includes(base)) {
     const edades = tabla.edadesMeses || [];
     if (meses == null) return { error: 'Falta la fecha de nacimiento.' };
     const re = rodear(edades, meses);
     if (!re) return { error: `La tabla cubre de ${edades[0]} a ${edades[edades.length - 1]} meses de edad.` };
     valorFila = f => interp(meses, edades[re[0]], edades[re[1]], f.gramos[re[0]], f.gramos[re[1]]);
   } else {
-    valorFila = f => f.gramos[0];
+    valorFila = f => val(f.gramos[0]);
   }
   const g = interp(peso, pesos[rp[0]], pesos[rp[1]], valorFila(filas[rp[0]]), valorFila(filas[rp[1]]));
   return Number.isFinite(g) ? { gramos: g } : { error: 'La tabla tiene celdas vacías en ese punto.' };
@@ -103,7 +107,8 @@ export function gramosExcel(mapa, meses) {
 export function leerTablaTexto(texto, base) {
   const lineas = String(texto || '').split('\n').map(l => l.trim()).filter(Boolean);
   if (!lineas.length) return null;
-  const nums = s => s.split(/[;,\t]| {2,}/).map(x => x.trim()).filter(Boolean).map(x => Number(x.replace(',', '.')));
+  // Un guion (-) marca una celda vacía de la etiqueta.
+  const nums = s => s.split(/[;,\t]| {2,}/).map(x => x.trim()).filter(Boolean).map(x => /^[-–—]$/.test(x) ? null : Number(x.replace(',', '.')));
   let edadesMeses;
   const filas = [];
   for (const l of lineas) {
@@ -112,14 +117,14 @@ export function leerTablaTexto(texto, base) {
     if (/^edad/i.test(izq.trim())) { edadesMeses = nums(der.replace(/,(?=\S)/g, ', ')); continue; }
     const pesoKg = base === 'edad' && /^gramos/i.test(izq.trim()) ? 0 : Number(izq.trim().replace(',', '.'));
     const gramos = nums(der.replace(/,(?=\d{3}\b)/g, '').replace(/(\d),(\d{1,2})\b/g, '$1.$2'));
-    if (!(pesoKg > 0 || (base === 'edad' && pesoKg === 0)) || gramos.some(g => !(g > 0))) throw new Error(`Revisa la línea “${l}”.`);
+    if (!(pesoKg > 0 || (base === 'edad' && pesoKg === 0)) || gramos.some(g => g !== null && !(g > 0)) || !gramos.some(g => g > 0)) throw new Error(`Revisa la línea “${l}”.`);
     filas.push({ pesoKg, gramos });
   }
   if (base === 'edad') {
     if (!edadesMeses?.length || edadesMeses.some(e => !(e >= 0))) throw new Error('Falta la línea “edades: …” con los meses.');
     if (filas.length !== 1 || filas[0].pesoKg !== 0) throw new Error('Para tabla por edad escribe una sola línea “gramos: …”.');
     if (filas[0].gramos.length !== edadesMeses.length) throw new Error('Debe haber un valor de gramos por cada edad.');
-  } else if (base === 'pesoAdulto') {
+  } else if (CON_EDADES.includes(base)) {
     if (!edadesMeses?.length || edadesMeses.some(e => !(e >= 0))) throw new Error('Falta la línea “edades: …” con los meses.');
     if (filas.some(f => f.gramos.length !== edadesMeses.length)) throw new Error('Cada fila debe tener un valor por cada edad.');
   } else if (filas.some(f => f.gramos.length !== 1)) throw new Error('Para peso actual, cada línea lleva un solo valor: “peso: gramos”.');
@@ -129,17 +134,17 @@ export function leerTablaTexto(texto, base) {
 /** Convierte la tabla en texto para editarla. */
 export function tablaATexto(t) {
   if (!t?.filas?.length) return '';
-  const fmt = n => String(Math.round(n * 10) / 10).replace('.', ',');
-  return [...(t.base === 'pesoAdulto' || t.base === 'edad' ? [`edades: ${(t.edadesMeses || []).join('; ')}`] : []),
+  const fmt = n => n == null ? '-' : String(Math.round(n * 10) / 10).replace('.', ',');
+  return [...(CON_EDADES.includes(t.base) || t.base === 'edad' ? [`edades: ${(t.edadesMeses || []).join('; ')}`] : []),
     ...t.filas.map(f => `${t.base === 'edad' ? 'gramos' : fmt(f.pesoKg)}: ${f.gramos.map(fmt).join('; ')}`)].join('\n');
 }
 
 /**
- * Fila de la tabla de cachorros para un peso adulto: gramos por cada edad de la tabla,
+ * Fila de la tabla de cachorros para un peso (adulto esperado o actual, según la tabla): gramos por cada edad,
  * interpolando entre las dos filas de peso más cercanas. null si el peso queda fuera de la tabla.
  */
 export function filaPesoAdulto(tabla, pesoAdulto) {
-  if (tabla?.base !== 'pesoAdulto' || !tabla.filas?.length || !(pesoAdulto > 0)) return null;
+  if (!CON_EDADES.includes(tabla?.base) || !tabla.filas?.length || !(pesoAdulto > 0)) return null;
   const filas = [...tabla.filas].sort((a, b) => a.pesoKg - b.pesoKg);
   const rp = rodear(filas.map(f => f.pesoKg), pesoAdulto);
   if (!rp) return null;

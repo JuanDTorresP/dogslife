@@ -1,11 +1,11 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=20';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=20';
-import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=20';
-import { CATALOGO_RAZAS } from './datos-catalogo-razas.js?v=20';
-import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=20';
-import { RAZAS_GATO, CRIOLLOS_GATO, criolloGatoDe, VACUNAS_GATO } from './gatos.js?v=20';
-import { CATALOGO_GATOS } from './datos-catalogo-gatos.js?v=20';
-import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=20';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=21';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=21';
+import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=21';
+import { CATALOGO_RAZAS } from './datos-catalogo-razas.js?v=21';
+import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=21';
+import { RAZAS_GATO, CRIOLLOS_GATO, criolloGatoDe, VACUNAS_GATO } from './gatos.js?v=21';
+import { CATALOGO_GATOS } from './datos-catalogo-gatos.js?v=21';
+import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=21';
 
 /* =========================================================
    Definiciones
@@ -890,7 +890,7 @@ function racionDe(id) {
     let rt = t ? gramosTabla(t, datos) : null;
     const fila = !t ? null : t.base === 'edad'
       ? (t.edadesMeses || []).map((m, i) => ({ meses: m, gramos: t.filas[0]?.gramos?.[i] }))
-      : filaPesoAdulto(t, pesoAdulto);
+      : filaPesoAdulto(t, t.base === 'pesoActualEdad' ? pesoCalc : pesoAdulto);
     if (rt?.error && fila?.length && meses != null) {
       const ini = fila[0], fin = fila[fila.length - 1];
       if (meses < ini.meses && ini.meses - meses <= 1) rt = { gramos: ini.gramos, cerca: `${nombreDe(id)} tiene ${num(meses)} meses y la tabla empieza a los ${ini.meses}: se usa esa columna, la más cercana a su edad.` };
@@ -900,6 +900,8 @@ function racionDe(id) {
     if (!rt) rt = { error: 'Este concentrado no tiene tabla del fabricante en el catálogo. Cópiala de la etiqueta del bulto (Catálogo → Editar).' };
     metodos.push({ clave: 'fabricante', titulo: 'Tabla del fabricante', corto: rt.cerca ? `según la tabla del fabricante (columna de ${fila[0].meses} meses)` : 'según la tabla del fabricante', ...rt,
       detalle: t ? (t.base === 'edad' ? `Gatito: la tabla da los gramos según su edad (${num(meses ?? 0)} meses), sin depender del peso.${rt.cerca ? ' ' + rt.cerca : ''}`
+        : t.base === 'pesoActualEdad'
+        ? `Cachorro: se cruza su edad (${num(meses ?? 0)} meses) con ${origenPeso || 'su peso (no hay)'}.${rt.cerca ? ' ' + rt.cerca : ''}`
         : t.base === 'pesoAdulto'
         ? `${gato ? 'Gatito' : 'Cachorro'}: se cruza su edad (${num(meses ?? 0)} meses) con su peso adulto esperado (${pesoAdulto ? kg(pesoAdulto) : '—'}, ${origenAdulto || 'sin dato'}).${rt.cerca ? ' ' + rt.cerca : ''}`
         : `Se usa ${origenPeso || 'su peso (no hay)'}.`) : '',
@@ -940,8 +942,8 @@ function racionDe(id) {
   const viejo = ultimo && -diasHasta(ultimo.fecha) > (meses != null && meses < adultoMeses ? 14 : 30) ? ultimo.fecha : null;
   const tablaEdades = !c?.tablaFabricante ? null : c.tablaFabricante.base === 'edad'
     ? c.tablaFabricante.edadesMeses.map((m, i) => ({ meses: m, gramos: c.tablaFabricante.filas[0].gramos[i] }))
-    : filaPesoAdulto(c.tablaFabricante, pesoAdulto);
-  return { metodos, principal, falta, msgVencido, otroTamano, tablaEdades, porEdad: c?.tablaFabricante?.base === 'edad', pesoAdulto, origenAdulto, pesoActual, viejo, meses, raza, concentrado: c, cria };
+    : filaPesoAdulto(c.tablaFabricante, c.tablaFabricante.base === 'pesoActualEdad' ? pesoCalc : pesoAdulto);
+  return { metodos, principal, falta, msgVencido, otroTamano, tablaEdades, porEdad: c?.tablaFabricante?.base === 'edad', porPesoActual: c?.tablaFabricante?.base === 'pesoActualEdad', pesoCalc, origenPeso, pesoAdulto, origenAdulto, pesoActual, viejo, meses, raza, concentrado: c, cria };
 }
 function racionHTML(id) {
   const p = estado.perfiles[id], r = racionDe(id), nombre = esc(nombreDe(id));
@@ -966,10 +968,10 @@ function racionHTML(id) {
         <div class="racion-fila"><strong>${esc(m.titulo)}</strong><span>${m.error ? '—' : `${gramosTxt(m.gramos)} g/día`}</span></div>
         <div class="ayuda">${esc(m.error || m.detalle)}</div>
         ${m.fuente && !m.error ? `<div class="ayuda">Fuente: ${esc(m.fuente.txt)}${enlace(m.fuente.url, 'ver')}${enlace(m.fuente.url2, 'ver ficha')}${m.fuente.nota ? `. ${esc(m.fuente.nota)}` : ''}</div>` : ''}</li>`).join('')}</ul>
-      ${r.tablaEdades?.length ? `<div class="racion-tabla"><strong>Tabla de ${esc(nombreConc(r.concentrado))}${r.porEdad ? ' según la edad' : ` para un adulto de ${kg(r.pesoAdulto)}`}</strong>
-        <div class="ayuda">${r.porEdad ? 'Gramos al día según la edad; no depende del peso.' : `Peso adulto esperado: ${esc(r.origenAdulto)}. Gramos al día según la edad.`}</div>
+      ${r.tablaEdades?.length ? `<div class="racion-tabla"><strong>Tabla de ${esc(nombreConc(r.concentrado))}${r.porEdad ? ' según la edad' : r.porPesoActual ? ` para un peso de ${kg(r.pesoCalc)}` : ` para un adulto de ${kg(r.pesoAdulto)}`}</strong>
+        <div class="ayuda">${r.porEdad ? 'Gramos al día según la edad; no depende del peso.' : r.porPesoActual ? `Peso usado: ${esc(r.origenPeso)}. Gramos al día según la edad.` : `Peso adulto esperado: ${esc(r.origenAdulto)}. Gramos al día según la edad.`}</div>
         <div class="tabla-envoltura"><table class="tabla"><thead><tr><th>Edad</th>${r.tablaEdades.map(e => `<th${actualCol(r, e) ? ' class="actual"' : ''}>${e.meses} m</th>`).join('')}</tr></thead>
-        <tbody><tr><td>g/día</td>${r.tablaEdades.map(e => `<td${actualCol(r, e) ? ' class="actual"' : ''}>${gramosTxt(e.gramos)}</td>`).join('')}</tr></tbody></table></div>
+        <tbody><tr><td>g/día</td>${r.tablaEdades.map(e => `<td${actualCol(r, e) ? ' class="actual"' : ''}>${Number.isFinite(e.gramos) ? gramosTxt(e.gramos) : '—'}</td>`).join('')}</tr></tbody></table></div>
         ${r.meses != null ? `<div class="ayuda">Edad hoy: ${num(r.meses)} meses${r.principal?.clave === 'fabricante' ? ` → ${gramosTxt(r.principal.gramos)} g al día (entre columnas se calcula la proporción)` : ''}.</div>` : ''}</div>` : ''}
       <p class="ayuda">Es una guía de partida. Ajusta según su condición corporal y lo que diga el veterinario.</p>`;
   }
@@ -1509,10 +1511,15 @@ const CAMPOS_CONC = [
   { k: 'proteina', l: 'Proteína (%)', t: 'number', ayuda: 'Ej.: 24' },
   { k: 'grasa', l: 'Grasa (%)', t: 'number', ayuda: 'Ej.: 12' },
   { k: 'calcio', l: 'Calcio (%)', t: 'number', ayuda: 'Ej.: 1,1' },
+  { k: 'fosforo', l: 'Fósforo (%)', t: 'number', ayuda: 'Ej.: 1,1' },
+  { k: 'fibra', l: 'Fibra máx. (%)', t: 'number', ayuda: 'Ej.: 2,5' },
+  { k: 'humedad', l: 'Humedad máx. (%)', t: 'number', ayuda: 'Ej.: 8' },
+  { k: 'cenizas', l: 'Cenizas máx. (%)', t: 'number', ayuda: 'Ej.: 7,5' },
   { k: 'kcalKg', l: 'Energía (kcal/kg)', t: 'number', entero: true, ayuda: 'Ej.: 3600' },
   { k: 'fuenteKcal', l: 'De dónde sale la energía', t: 'text', ayuda: 'Ej.: etiqueta del bulto' },
   { k: 'presentaciones', l: 'Presentaciones (kg, separadas por punto y coma)', t: 'text', ayuda: 'Ej.: 3; 15' },
   { k: 'enfoque', l: 'Enfoque nutricional', t: 'textarea' },
+  { k: 'ingredientes', l: 'Ingredientes', t: 'textarea' },
   { k: 'fuente', l: 'Fuente de los datos', t: 'text', ayuda: 'Ej.: etiqueta del bulto, página oficial' },
 ];
 const listaKg = v => String(v || '').split(';').map(x => Number(x.trim().replace(',', '.'))).filter(n => Number.isFinite(n) && n > 0);
@@ -1544,6 +1551,7 @@ function vistaCatalogo() {
       <tbody>${filas.map(c => `<tr class="${c.descontinuado ? 'apagada' : ''}">
         <td><strong>${c.razas?.length ? '★ ' : ''}${esc(c.marca || '')}</strong><br>${esc(c.referencia || c.nombre || '')}${c.descontinuado ? ' <span class="chip neutro">Descontinuado</span>' : ''}
           <br><small>${[etiqueta(ESPECIES, c.especie), c.especie === 'gato' ? '' : (c.tamanos || []).map(t => etiqueta(TAMANOS, t)).join(', '), c.etapa, c.razas?.length ? 'Raza: ' + c.razas.map(r => RAZAS[r]?.nombre || r).join(', ') : ''].filter(Boolean).map(esc).join(' · ')}</small>
+          ${[['fibra', 'Fibra'], ['humedad', 'Humedad'], ['calcio', 'Calcio'], ['fosforo', 'Fósforo'], ['cenizas', 'Cenizas']].some(([k]) => tiene(c[k])) ? `<br><small>${[['fibra', 'Fibra'], ['humedad', 'Humedad'], ['calcio', 'Calcio'], ['fosforo', 'Fósforo'], ['cenizas', 'Cenizas']].filter(([k]) => tiene(c[k])).map(([k, l]) => `${l} ${num(c[k])} %`).join(' · ')}</small>` : ''}
           <br>${c.tablaFabricante?.filas?.length ? '<span class="chip bien">Tabla de ración</span>' : tiene(c.kcalKg) ? '<span class="chip neutro">Solo kcal/kg</span>' : '<span class="chip aviso">Sin datos de ración</span>'}
           <br><button class="enlace" data-accion="editar-conc" data-cid="${esc(c.id)}">Editar ${ico('flecha')}</button></td>
         <td>${tiene(c.proteina) ? num(c.proteina) + ' %' : '—'}${tiene(c.proteina) && c.proteina > 25 && (c.tamanos || []).includes('gigante') ? '<br><span class="chip aviso">&gt; 25 %</span>' : ''}</td>
@@ -1567,12 +1575,13 @@ function abrirConcentrado(c = null) {
         ${TAMANOS.map(([k, t]) => `<label class="check"><input type="checkbox" name="tamanos" value="${k}"${tam.has(k) ? ' checked' : ''}> ${t}</label>`).join('')}</div></fieldset>
       <fieldset class="campo campo-ancho"><legend>Tabla de ración del fabricante (gramos al día)</legend>
         <select name="tablaBase" aria-label="Tipo de tabla">
-          <option value="pesoActual"${c?.tablaFabricante?.base !== 'pesoAdulto' ? ' selected' : ''}>Por peso actual (adultos)</option>
+          <option value="pesoActual"${!['pesoAdulto', 'pesoActualEdad', 'edad'].includes(c?.tablaFabricante?.base) ? ' selected' : ''}>Por peso actual (adultos)</option>
           <option value="pesoAdulto"${c?.tablaFabricante?.base === 'pesoAdulto' ? ' selected' : ''}>Por edad y peso adulto esperado (cachorros)</option>
+          <option value="pesoActualEdad"${c?.tablaFabricante?.base === 'pesoActualEdad' ? ' selected' : ''}>Por edad y peso actual (cachorros)</option>
           <option value="edad"${c?.tablaFabricante?.base === 'edad' ? ' selected' : ''}>Solo por edad (gatitos)</option></select>
         <textarea name="tablaTexto" rows="6" placeholder="Adultos, una línea por peso:&#10;23: 320&#10;27: 365&#10;&#10;Cachorros, primero las edades en meses:&#10;edades: 2; 3; 4&#10;45: 311; 409; 452">${esc(tablaATexto(c?.tablaFabricante))}</textarea>
         <input name="tablaFuente" type="text" placeholder="Fuente de la tabla (ej.: etiqueta del bulto, página oficial)" value="${esc(c?.tablaFabricante?.fuente || '')}">
-        <p class="ayuda">Formato: “peso en kg: gramos”. En cachorros, una columna de gramos por cada edad. Solo por edad: “edades: 2; 3; 4” y debajo “gramos: 48; 61; 66”. Copia los números tal cual aparecen en la etiqueta.</p></fieldset>
+        <p class="ayuda">Formato: “peso en kg: gramos”. En cachorros, una columna de gramos por cada edad. Solo por edad: “edades: 2; 3; 4” y debajo “gramos: 48; 61; 66”. Copia los números tal cual aparecen en la etiqueta; si una casilla está vacía, escribe un guion (-).</p></fieldset>
       ${gramos.length ? `<div class="campo campo-ancho"><label>Gramos diarios por edad (meses)</label>
         <p class="ayuda">${gramos.map(([e, g]) => `${esc(e)}: ${num(g, 0)} g`).join(' · ')}</p></div>` : ''}
       ${c ? `<label class="check campo-ancho"><input type="checkbox" name="descontinuado"${c.descontinuado ? ' checked' : ''}> Descontinuado (deja de aparecer en la lista de las mascotas)</label>` : ''}
@@ -1598,7 +1607,7 @@ async function guardarConcentrado(form) {
       d.tablaFabricante = igual ? { ...previa, fuente: fuenteT } : { ...t, fuente: fuenteT, consultado: hoyISO() };
     }
   } catch (e) { toast(e.message); return; }
-  for (const k of ['proteina', 'grasa', 'calcio']) if (tiene(d[k]) && (d[k] < 0 || d[k] > 100)) { toast('Los porcentajes van de 0 a 100'); return; }
+  for (const k of ['proteina', 'grasa', 'calcio', 'fosforo', 'fibra', 'humedad', 'cenizas']) if (tiene(d[k]) && (d[k] < 0 || d[k] > 100)) { toast('Los porcentajes van de 0 a 100'); return; }
   const dup = estado.catalogo.find(c => c.id !== dlgCtx.id && normalizar(nombreConc(c)) === normalizar(`${d.marca} ${d.referencia}`));
   if (dup) { toast('Ese concentrado ya está en el catálogo'); return; }
   try { await store.guardarConcentrado(dlgCtx.id, d); $('#dlg').close(); toast('Concentrado guardado'); }
@@ -1615,9 +1624,9 @@ async function cargarFabricantes() {
     for (const it of faltantesCatalogo()) {
       const { id, url, tablaFabricante, ...campos } = it;
       const doc = Object.fromEntries(Object.entries(campos).filter(([, v]) => v != null));
-      doc.fuente = `${it.marca}, página oficial del producto en Colombia`;
-      doc.urlFuente = url;
-      doc.presentaciones = [];
+      doc.fuente = it.fuente || `${it.marca}, página oficial del producto en Colombia`;
+      if (url) doc.urlFuente = url;
+      doc.presentaciones = it.presentaciones || [];
       if (tablaFabricante) doc.tablaFabricante = tablaParaGuardar(tablaFabricante);
       await store.guardarConcentrado(id, doc); nuevos++;
     }
