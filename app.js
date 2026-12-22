@@ -1,11 +1,11 @@
-import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=21';
-import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=21';
-import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=21';
-import { CATALOGO_RAZAS } from './datos-catalogo-razas.js?v=21';
-import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=21';
-import { RAZAS_GATO, CRIOLLOS_GATO, criolloGatoDe, VACUNAS_GATO } from './gatos.js?v=21';
-import { CATALOGO_GATOS } from './datos-catalogo-gatos.js?v=21';
-import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=21';
+import { crearStore, PERROS_ANTERIORES, administradores } from './store.js?v=22';
+import { CATALOGO_INICIAL, TIENDAS_INICIALES } from './datos-iniciales.js?v=22';
+import { DATOS_FABRICANTES, tablaParaGuardar } from './datos-fabricantes.js?v=22';
+import { CATALOGO_RAZAS } from './datos-catalogo-razas.js?v=22';
+import { RAZAS_EXTRA, CRIOLLOS, ALIAS_CRIOLLO, CRIOLLO_POR_TAMANO } from './razas.js?v=22';
+import { RAZAS_GATO, CRIOLLOS_GATO, criolloGatoDe, VACUNAS_GATO } from './gatos.js?v=22';
+import { CATALOGO_GATOS } from './datos-catalogo-gatos.js?v=22';
+import { gramosTabla, gramosEnergia, gramosExcel, leerTablaTexto, tablaATexto, filaPesoAdulto } from './racion.js?v=22';
 
 /* =========================================================
    Definiciones
@@ -478,14 +478,44 @@ const registrosDe = (id, tipos) => (estado.registros[id] || []).filter(r => tipo
 const mediciones = (id, campo) => registrosDe(id, ['peso']).filter(r => tiene(r[campo]) && aFecha(r.fecha));
 const ultimaCita = id => registrosDe(id, ['cita']).find(r => r.fecha && diasHasta(r.fecha) <= 0);
 
-// La aplicación más reciente de cada vacuna, producto o control, con su próxima fecha.
-function pendientes(id) {
-  const vistos = new Map();
-  for (const r of registrosDe(id, ['vacuna', 'desparasitacion', 'cita'])) {
-    const k = r.tipo === 'cita' ? 'cita' : r.tipo + '|' + (r.nombre || '').trim().toLowerCase();
-    if (!vistos.has(k)) vistos.set(k, r);
+// Nombre de la vacuna sin lo que cambia entre una dosis y otra ("Puppy", "2ª dosis", "refuerzo",
+// laboratorio), para reconocer que "Canigen MHA2 Puppy" y "Canigen MHA2" son la misma serie.
+// Los números que son parte del nombre (MHA2, Plus 5) se conservan.
+const LABORATORIOS = 'virbac|zoetis|msd|merck|boehringer|ingelheim|merial|elanco';
+const ORDINALES = '1ra|1era|1er|1a|2da|2a|3ra|3era|3er|3a|4ta|4a|primera?|segunda|segundo|tercera?|cuarta|cuarto';
+function serieVacuna(nombre) {
+  const base = normalizar(nombre);
+  const serie = base
+    .replace(/[ªº°]/g, 'a').replace(/[^a-z0-9ñ]+/g, ' ')
+    .replace(/\b(dosis|refuerzo) \d( de \d)?\b/g, ' ').replace(/\b\d (dosis|refuerzo)\b/g, ' ')
+    .replace(new RegExp(`\\b(${ORDINALES}|dosis|refuerzo|vacuna|puppy|cachorros?|${LABORATORIOS})\\b`, 'g'), ' ')
+    .replace(/\b(de|para|la|el)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  return serie || base;
+}
+const claveSerie = r => r.tipo === 'cita' ? 'cita'
+  : r.tipo + '|' + (r.tipo === 'vacuna' ? serieVacuna(r.nombre) : (r.nombre || '').trim().toLowerCase());
+
+// Qué registro posterior completó cada dosis o control: { id de la dosis → registro que la completa }.
+// Se reconoce por el nombre, o porque al registrar la vacuna se eligió qué dosis completa.
+function completados(regs) {
+  const salida = new Map(), siguiente = new Map();
+  for (const r of regs) { // vienen del más reciente al más antiguo
+    const k = claveSerie(r);
+    if (siguiente.has(k)) salida.set(r.id, siguiente.get(k));
+    siguiente.set(k, r);
   }
-  return [...vistos.values()].filter(r => r.proxima).sort((a, b) => a.proxima.localeCompare(b.proxima));
+  for (const r of regs) {
+    const anterior = r.completa && regs.find(x => x.id === r.completa && x.id !== r.id && x.tipo === r.tipo);
+    if (anterior && (anterior.fecha || '') <= (r.fecha || '') && !salida.has(anterior.id)) salida.set(anterior.id, r);
+  }
+  return salida;
+}
+const TIPOS_CON_PROXIMA = ['vacuna', 'desparasitacion', 'cita'];
+
+// Lo que sigue pendiente: registros con próxima fecha que ningún registro posterior ha completado.
+function pendientes(id) {
+  const regs = registrosDe(id, TIPOS_CON_PROXIMA), hechos = completados(regs);
+  return regs.filter(r => r.proxima && !hechos.has(r.id)).sort((a, b) => a.proxima.localeCompare(b.proxima));
 }
 const nombrePendiente = r => r.tipo === 'cita' ? 'Control veterinario' : `${TIPOS[r.tipo].titulo} ${r.nombre || ''}`.trim();
 const urgentes = id => pendientes(id).filter(r => diasHasta(r.proxima) <= 14).length;
@@ -1274,7 +1304,7 @@ function vistaRaza(id) {
 /* =========================================================
    Listas de registros
    ========================================================= */
-function registroHTML(r, vigentes) {
+function registroHTML(r, vigentes, hechos) {
   const t = TIPOS[r.tipo] || { titulo: r.tipo, icono: 'huella' };
   let titulo; const sub = [];
   if (r.tipo === 'peso') titulo = [tiene(r.kg) ? kg(r.kg) : '', tiene(r.altura) ? cm(r.altura) : ''].filter(Boolean).join(' · ');
@@ -1283,7 +1313,10 @@ function registroHTML(r, vigentes) {
     if (r.veterinario) sub.push(esc(r.veterinario));
     if (tiene(r.costo)) sub.push(cop(r.costo));
   } else titulo = `<span class="registro-tipo">${t.titulo}</span>${esc(r.nombre || '')}`;
-  const prox = r.proxima
+  const siguiente = r.tipo !== 'cita' && r.proxima ? hechos.get(r.id) : null;
+  const prox = siguiente
+    ? `<div class="registro-sub">Siguiente dosis: ${fechaCorta(siguiente.fecha)} <span class="chip bien">Completada</span></div>`
+    : r.proxima
     ? `<div class="registro-sub">${r.tipo === 'cita' ? 'Próximo control' : 'Próxima'}: ${fechaCorta(r.proxima)}${vigentes.has(r.id) ? ' ' + chipPlazo(r.proxima) : ''}</div>` : '';
   return `<li class="registro">
     <span class="lt-icono">${ico(t.icono)}</span>
@@ -1299,7 +1332,8 @@ function registroHTML(r, vigentes) {
 function listaHTML(id, tipos, vacio) {
   const regs = registrosDe(id, tipos);
   const vigentes = new Set(pendientes(id).map(r => r.id));
-  return regs.length ? `<ul class="registros">${regs.map(r => registroHTML(r, vigentes)).join('')}</ul>` : `<p class="vacio">${vacio}</p>`;
+  const hechos = completados(registrosDe(id, TIPOS_CON_PROXIMA));
+  return regs.length ? `<ul class="registros">${regs.map(r => registroHTML(r, vigentes, hechos)).join('')}</ul>` : `<p class="vacio">${vacio}</p>`;
 }
 const botonAgregar = (tipo, texto) => `<button class="btn btn-primario" data-accion="agregar" data-tipo="${tipo}">${ico('mas')}${texto}</button>`;
 
@@ -1831,6 +1865,15 @@ function camposRegistro(tipo, id) {
   if (tipo === 'vacuna') return campos.map(c => c.k === 'nombre' ? { ...c, lista: VACUNAS_GATO, ayuda: 'Ej.: Triple felina' } : c);
   return campos;
 }
+// Vacunas con próxima dosis pendiente que este registro podría completar (por si el nombre no coincide).
+function campoCompleta(id, reg) {
+  const otros = registrosDe(id, ['vacuna']).filter(r => r.id !== reg?.id), hechos = completados(otros);
+  const ops = otros.filter(r => r.proxima && !hechos.has(r.id) && (!reg || (r.fecha || '') <= (reg.fecha || '')));
+  if (!ops.length) return '';
+  return `<div class="campo campo-ancho" data-campo="completa"><label for="r-completa">¿Completa una dosis pendiente?</label>
+    <select id="r-completa" name="completa"><option value="">Reconocerla por el nombre</option>${ops.map(r =>
+      `<option value="${esc(r.id)}"${r.id === reg?.completa ? ' selected' : ''}>${esc(r.nombre || 'Vacuna')} del ${fechaCorta(r.fecha)}</option>`).join('')}</select></div>`;
+}
 function abrirDialogo(tipo, reg = null) {
   const t = { ...TIPOS[tipo], campos: camposRegistro(tipo, estado.perro) };
   dlgCtx = { tipo, rid: reg?.id || null, perro: estado.perro };
@@ -1838,7 +1881,7 @@ function abrirDialogo(tipo, reg = null) {
   const dlg = $('#dlg');
   dlg.innerHTML = `<form id="form-reg">
       <h2>${reg ? 'Editar' : 'Agregar'} ${t.titulo.toLowerCase()} de ${esc(nombreDe(estado.perro))}</h2>
-      <div class="form-grid">${t.campos.map(c => campoHTML(c, valores[c.k], 'r-')).join('')}</div>
+      <div class="form-grid">${t.campos.map(c => campoHTML(c, valores[c.k], 'r-')).join('')}${tipo === 'vacuna' ? campoCompleta(estado.perro, reg) : ''}</div>
       <div class="acciones"><button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
         <button type="submit" class="btn btn-primario">${reg ? 'Guardar cambios' : 'Agregar'}</button></div>
     </form>`;
@@ -1848,6 +1891,7 @@ function abrirDialogo(tipo, reg = null) {
 async function guardarDialogo(form) {
   const { tipo, rid, perro } = dlgCtx;
   const datos = leerForm(form, camposRegistro(tipo, perro));
+  if (form.elements.completa) datos.completa = form.elements.completa.value;
   if (tipo === 'peso' && !tiene(datos.kg) && !tiene(datos.altura)) {
     toast(esGato(perro) ? 'Escribe el peso' : 'Escribe el peso, la altura o ambos'); $('#r-kg')?.focus(); return;
   }
