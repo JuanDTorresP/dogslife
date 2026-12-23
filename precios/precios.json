@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-22T18:12:38.915Z",
- "fecha": "2026-12-22",
+ "actualizado": "2026-12-23T18:08:35.332Z",
+ "fecha": "2026-12-23",
  "items": [
   {
    "concentradoId": "hill-s-science-diet-adult-large-breed",
@@ -9,13 +9,11 @@
    "kg": 6.8,
    "ciudad": null,
    "etiqueta": "15 LB",
-   "precio": 219215,
-   "precioNormal": 257900,
+   "precio": 257900,
+   "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 32238,
-   "promo": true,
-   "descuento": 15
+   "fecha": "2026-12-23",
+   "porKg": 37926
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
@@ -27,7 +25,7 @@
    "precio": 264900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 41651
   },
   {
@@ -40,7 +38,7 @@
    "precio": 433900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 34138
   },
   {
@@ -53,7 +51,7 @@
    "precio": 106900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 47093
   },
   {
@@ -66,7 +64,7 @@
    "precio": 268900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 42280
   },
   {
@@ -79,7 +77,7 @@
    "precio": 447900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35240
   },
   {
@@ -92,7 +90,7 @@
    "precio": 89900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 29967
   },
   {
@@ -105,7 +103,7 @@
    "precio": 193900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 25853
   },
   {
@@ -118,7 +116,7 @@
    "precio": 339900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 22660
   },
   {
@@ -130,8 +128,8 @@
    "etiqueta": "3 KG",
    "precio": 91900,
    "precioNormal": null,
-   "disponible": false,
-   "fecha": "2026-12-22",
+   "disponible": true,
+   "fecha": "2026-12-23",
    "porKg": 30633
   },
   {
@@ -144,7 +142,7 @@
    "precio": 183900,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 24520
   },
   {
@@ -157,7 +155,7 @@
    "precio": 328900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 21927
   },
   {
@@ -170,7 +168,7 @@
    "precio": 63900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 21300
   },
   {
@@ -183,7 +181,7 @@
    "precio": 303900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 20260
   },
   {
@@ -196,7 +194,7 @@
    "precio": 263900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 38809
   },
   {
@@ -209,7 +207,7 @@
    "precio": 529900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35397
   },
   {
@@ -222,7 +220,7 @@
    "precio": 88200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 32426
   },
   {
@@ -235,7 +233,7 @@
    "precio": 340200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 24996
   },
   {
@@ -248,7 +246,7 @@
    "precio": 51500,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 51500
   },
   {
@@ -261,7 +259,7 @@
    "precio": 110100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 48502
   },
   {
@@ -274,7 +272,7 @@
    "precio": 265200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 41764
   },
   {
@@ -287,7 +285,7 @@
    "precio": 437200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 34425
   },
   {
@@ -300,7 +298,7 @@
    "precio": 47100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 47100
   },
   {
@@ -313,7 +311,7 @@
    "precio": 107200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 47225
   },
   {
@@ -326,7 +324,7 @@
    "precio": 265200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 41764
   },
   {
@@ -339,7 +337,7 @@
    "precio": 426200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 33559
   },
   {
@@ -352,7 +350,7 @@
    "precio": 52100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 52100
   },
   {
@@ -365,7 +363,7 @@
    "precio": 107200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 47225
   },
   {
@@ -378,7 +376,7 @@
    "precio": 272100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 42850
   },
   {
@@ -391,7 +389,7 @@
    "precio": 454200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35764
   },
   {
@@ -404,7 +402,7 @@
    "precio": 36500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 36500
   },
   {
@@ -417,7 +415,7 @@
    "precio": 90200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 30067
   },
   {
@@ -430,7 +428,7 @@
    "precio": 194200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 25893
   },
   {
@@ -443,7 +441,7 @@
    "precio": 339200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 22613
   },
   {
@@ -456,7 +454,7 @@
    "precio": 37500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 37500
   },
   {
@@ -469,7 +467,7 @@
    "precio": 93100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 31033
   },
   {
@@ -482,7 +480,7 @@
    "precio": 186100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 24813
   },
   {
@@ -495,7 +493,7 @@
    "precio": 335100,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 22340
   },
   {
@@ -508,7 +506,7 @@
    "precio": 33900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 22600
   },
   {
@@ -521,7 +519,7 @@
    "precio": 66900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 22300
   },
   {
@@ -534,7 +532,7 @@
    "precio": 171900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 21488
   },
   {
@@ -547,7 +545,7 @@
    "precio": 314900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 20993
   },
   {
@@ -560,7 +558,7 @@
    "precio": 562700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 37513
   },
   {
@@ -573,7 +571,7 @@
    "precio": 562700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 37513
   },
   {
@@ -586,7 +584,7 @@
    "precio": 66800,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 33400
   },
   {
@@ -599,7 +597,7 @@
    "precio": 191900,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 25587
   },
   {
@@ -612,7 +610,7 @@
    "precio": 36300,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 36300
   },
   {
@@ -625,7 +623,7 @@
    "precio": 88600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 32574
   },
   {
@@ -638,7 +636,7 @@
    "precio": 212400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 31235
   },
   {
@@ -651,7 +649,7 @@
    "precio": 344000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 25276
   },
   {
@@ -664,7 +662,7 @@
    "precio": 33600,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 33600
   },
   {
@@ -677,7 +675,7 @@
    "precio": 103300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 45507
   },
   {
@@ -690,7 +688,7 @@
    "precio": 257300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 40520
   },
   {
@@ -703,7 +701,7 @@
    "precio": 425500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 33504
   },
   {
@@ -716,7 +714,7 @@
    "precio": 103900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 45771
   },
   {
@@ -729,7 +727,7 @@
    "precio": 262500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 41339
   },
   {
@@ -742,7 +740,7 @@
    "precio": 442000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 34803
   },
   {
@@ -755,7 +753,7 @@
    "precio": 88100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 29367
   },
   {
@@ -768,7 +766,7 @@
    "precio": 188200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 25093
   },
   {
@@ -781,7 +779,7 @@
    "precio": 334700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 22313
   },
   {
@@ -794,7 +792,7 @@
    "precio": 89700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 29900
   },
   {
@@ -807,7 +805,7 @@
    "precio": 179100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 23880
   },
   {
@@ -820,7 +818,7 @@
    "precio": 328200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 21880
   },
   {
@@ -833,7 +831,7 @@
    "precio": 32700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 21800
   },
   {
@@ -846,7 +844,7 @@
    "precio": 64000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 21333
   },
   {
@@ -859,7 +857,7 @@
    "precio": 304100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 20273
   },
   {
@@ -872,7 +870,7 @@
    "precio": 542700,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 36180
   },
   {
@@ -885,7 +883,7 @@
    "precio": 542700,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 36180
   },
   {
@@ -898,7 +896,7 @@
    "precio": 99900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 44009
   },
   {
@@ -911,7 +909,7 @@
    "precio": 248900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 39197
   },
   {
@@ -924,7 +922,7 @@
    "precio": 389900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 30701
   },
   {
@@ -937,7 +935,7 @@
    "precio": 105900,
    "precioNormal": 111900,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 46652,
    "promo": true,
    "descuento": 5
@@ -952,7 +950,7 @@
    "precio": 253900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 39984
   },
   {
@@ -965,7 +963,7 @@
    "precio": 389900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 30701
   },
   {
@@ -978,7 +976,7 @@
    "precio": 99900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 44009
   },
   {
@@ -991,7 +989,7 @@
    "precio": 253900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 39984
   },
   {
@@ -1004,7 +1002,7 @@
    "precio": 389900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 30701
   },
   {
@@ -1017,7 +1015,7 @@
    "precio": 80900,
    "precioNormal": 84900,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 26967,
    "promo": true,
    "descuento": 5
@@ -1032,7 +1030,7 @@
    "precio": 173900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 23187
   },
   {
@@ -1045,7 +1043,7 @@
    "precio": 305900,
    "precioNormal": 329900,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 20393,
    "promo": true,
    "descuento": 7
@@ -1057,11 +1055,13 @@
    "kg": 15,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 571200,
-   "precioNormal": null,
+   "precio": 456960,
+   "precioNormal": 571200,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 38080
+   "fecha": "2026-12-23",
+   "porKg": 30464,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "eukanuba-adult-large-breed",
@@ -1096,11 +1096,13 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "1.5 kg",
-   "precio": 31700,
-   "precioNormal": null,
+   "precio": 25360,
+   "precioNormal": 31700,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 21133
+   "fecha": "2026-12-23",
+   "porKg": 16907,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "agility-gold-gran-adulto-razas-grandes",
@@ -1109,11 +1111,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 62100,
-   "precioNormal": null,
+   "precio": 49680,
+   "precioNormal": 62100,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 20700
+   "fecha": "2026-12-23",
+   "porKg": 16560,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "agility-gold-gran-adulto-razas-grandes",
@@ -1122,11 +1126,13 @@
    "kg": 15,
    "ciudad": null,
    "etiqueta": "15 kg",
-   "precio": 294400,
-   "precioNormal": null,
+   "precio": 235520,
+   "precioNormal": 294400,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 19627
+   "fecha": "2026-12-23",
+   "porKg": 15701,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
@@ -1135,11 +1141,13 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "1 kg",
-   "precio": 34200,
-   "precioNormal": null,
+   "precio": 29070,
+   "precioNormal": 34200,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 34200
+   "fecha": "2026-12-23",
+   "porKg": 29070,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
@@ -1148,11 +1156,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 90600,
-   "precioNormal": null,
+   "precio": 77010,
+   "precioNormal": 90600,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 30200
+   "fecha": "2026-12-23",
+   "porKg": 25670,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
@@ -1161,11 +1171,13 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 kg",
-   "precio": 196000,
-   "precioNormal": null,
+   "precio": 166600,
+   "precioNormal": 196000,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 26133
+   "fecha": "2026-12-23",
+   "porKg": 22213,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "nutra-nuggets-lamb-rice-adult",
@@ -1174,11 +1186,13 @@
    "kg": 15,
    "ciudad": null,
    "etiqueta": "15 kg",
-   "precio": 344100,
-   "precioNormal": null,
+   "precio": 292485,
+   "precioNormal": 344100,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 22940
+   "fecha": "2026-12-23",
+   "porKg": 19499,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -1187,11 +1201,13 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "1 kg",
-   "precio": 34000,
-   "precioNormal": null,
+   "precio": 28900,
+   "precioNormal": 34000,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 34000
+   "fecha": "2026-12-23",
+   "porKg": 28900,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -1200,11 +1216,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 92300,
-   "precioNormal": null,
+   "precio": 78455,
+   "precioNormal": 92300,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 30767
+   "fecha": "2026-12-23",
+   "porKg": 26152,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -1213,11 +1231,13 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 kg",
-   "precio": 186500,
-   "precioNormal": null,
+   "precio": 158525,
+   "precioNormal": 186500,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 24867
+   "fecha": "2026-12-23",
+   "porKg": 21137,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "nutra-nuggets-puppy",
@@ -1226,11 +1246,13 @@
    "kg": 15,
    "ciudad": null,
    "etiqueta": "15 kg",
-   "precio": 337500,
-   "precioNormal": null,
+   "precio": 286875,
+   "precioNormal": 337500,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 22500
+   "fecha": "2026-12-23",
+   "porKg": 19125,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "diamond-naturals-skin-coat-salmon",
@@ -1330,11 +1352,13 @@
    "kg": 2.27,
    "ciudad": null,
    "etiqueta": "5 lb",
-   "precio": 104800,
-   "precioNormal": null,
+   "precio": 83840,
+   "precioNormal": 104800,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 46167
+   "fecha": "2026-12-23",
+   "porKg": 36934,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
@@ -1343,11 +1367,13 @@
    "kg": 6.35,
    "ciudad": null,
    "etiqueta": "14 lb",
-   "precio": 261200,
-   "precioNormal": null,
+   "precio": 208960,
+   "precioNormal": 261200,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 41134
+   "fecha": "2026-12-23",
+   "porKg": 32907,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
@@ -1356,11 +1382,13 @@
    "kg": 12.7,
    "ciudad": null,
    "etiqueta": "28 lb",
-   "precio": 432000,
-   "precioNormal": null,
+   "precio": 345600,
+   "precioNormal": 432000,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 34016
+   "fecha": "2026-12-23",
+   "porKg": 27213,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "taste-of-the-wild-pacific-stream-salmon",
@@ -1369,11 +1397,13 @@
    "kg": 18.14,
    "ciudad": null,
    "etiqueta": "40 LB",
-   "precio": 598000,
-   "precioNormal": null,
+   "precio": 478400,
+   "precioNormal": 598000,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 32966
+   "fecha": "2026-12-23",
+   "porKg": 26373,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "taste-of-the-wild-sierra-mountain-cordero",
@@ -1382,11 +1412,13 @@
    "kg": 2.27,
    "ciudad": null,
    "etiqueta": "5 lb",
-   "precio": 104800,
-   "precioNormal": null,
+   "precio": 83840,
+   "precioNormal": 104800,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 46167
+   "fecha": "2026-12-23",
+   "porKg": 36934,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "taste-of-the-wild-sierra-mountain-cordero",
@@ -1395,11 +1427,13 @@
    "kg": 6.35,
    "ciudad": null,
    "etiqueta": "14 lb",
-   "precio": 261200,
-   "precioNormal": null,
+   "precio": 208960,
+   "precioNormal": 261200,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 41134
+   "fecha": "2026-12-23",
+   "porKg": 32907,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "taste-of-the-wild-sierra-mountain-cordero",
@@ -1408,11 +1442,13 @@
    "kg": 12.7,
    "ciudad": null,
    "etiqueta": "28 lb",
-   "precio": 432000,
-   "precioNormal": null,
+   "precio": 345600,
+   "precioNormal": 432000,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 34016
+   "fecha": "2026-12-23",
+   "porKg": 27213,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "purina-pro-plan-large-breed-puppy",
@@ -1424,7 +1460,7 @@
    "precio": 109300,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 36433
   },
   {
@@ -1434,11 +1470,13 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 100700,
-   "precioNormal": null,
+   "precio": 80560,
+   "precioNormal": 100700,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 67133
+   "fecha": "2026-12-23",
+   "porKg": 53707,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "royal-canin-x-small-puppy",
@@ -1450,7 +1488,7 @@
    "precio": 33100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 66200
   },
   {
@@ -1463,7 +1501,7 @@
    "precio": 95700,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 63800
   },
   {
@@ -1476,7 +1514,7 @@
    "precio": 34400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 68800
   },
   {
@@ -1489,7 +1527,7 @@
    "precio": 101400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 67600
   },
   {
@@ -1499,11 +1537,13 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 84600,
-   "precioNormal": null,
+   "precio": 67680,
+   "precioNormal": 84600,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 56400
+   "fecha": "2026-12-23",
+   "porKg": 45120,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "royal-canin-x-small-adult",
@@ -1512,11 +1552,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 159000,
-   "precioNormal": null,
+   "precio": 127200,
+   "precioNormal": 159000,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 53000
+   "fecha": "2026-12-23",
+   "porKg": 42400,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "royal-canin-x-small-adult",
@@ -1528,7 +1570,7 @@
    "precio": 82300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 54867
   },
   {
@@ -1541,7 +1583,7 @@
    "precio": 28400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 56800
   },
   {
@@ -1554,7 +1596,7 @@
    "precio": 80300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 53533
   },
   {
@@ -1567,7 +1609,7 @@
    "precio": 151000,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 50333
   },
   {
@@ -1580,7 +1622,7 @@
    "precio": 29500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 59000
   },
   {
@@ -1593,7 +1635,7 @@
    "precio": 83300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 55533
   },
   {
@@ -1606,7 +1648,7 @@
    "precio": 156600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 52200
   },
   {
@@ -1619,7 +1661,7 @@
    "precio": 53900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 67375
   },
   {
@@ -1632,7 +1674,7 @@
    "precio": 114400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 57200
   },
   {
@@ -1645,7 +1687,7 @@
    "precio": 219200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 54800
   },
   {
@@ -1658,7 +1700,7 @@
    "precio": 120700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 60350
   },
   {
@@ -1671,7 +1713,7 @@
    "precio": 225200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 56300
   },
   {
@@ -1684,7 +1726,7 @@
    "precio": 55800,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 69750
   },
   {
@@ -1697,7 +1739,7 @@
    "precio": 118700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 59350
   },
   {
@@ -1710,7 +1752,7 @@
    "precio": 227300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 56825
   },
   {
@@ -1736,7 +1778,7 @@
    "precio": 43400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 54250
   },
   {
@@ -1749,7 +1791,7 @@
    "precio": 98400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 49200
   },
   {
@@ -1762,7 +1804,7 @@
    "precio": 183100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 45775
   },
   {
@@ -1774,8 +1816,8 @@
    "etiqueta": "8 Kg · Bogotá",
    "precio": 354500,
    "precioNormal": null,
-   "disponible": false,
-   "fecha": "2026-12-22",
+   "disponible": true,
+   "fecha": "2026-12-23",
    "porKg": 44313
   },
   {
@@ -1788,7 +1830,7 @@
    "precio": 105500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 52750
   },
   {
@@ -1801,7 +1843,7 @@
    "precio": 386600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 48325
   },
   {
@@ -1811,11 +1853,13 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 60700,
-   "precioNormal": null,
+   "precio": 48560,
+   "precioNormal": 60700,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 60700
+   "fecha": "2026-12-23",
+   "porKg": 48560,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "royal-canin-medium-puppy",
@@ -1827,7 +1871,7 @@
    "precio": 57700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 57700
   },
   {
@@ -1840,7 +1884,7 @@
    "precio": 199600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 49900
   },
   {
@@ -1853,7 +1897,7 @@
    "precio": 415800,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 41580
   },
   {
@@ -1866,7 +1910,7 @@
    "precio": 205900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 51475
   },
   {
@@ -1879,7 +1923,7 @@
    "precio": 427200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 42720
   },
   {
@@ -1892,7 +1936,7 @@
    "precio": 59800,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 59800
   },
   {
@@ -1905,7 +1949,7 @@
    "precio": 207000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 51750
   },
   {
@@ -1918,7 +1962,7 @@
    "precio": 431100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 43110
   },
   {
@@ -1931,7 +1975,7 @@
    "precio": 184000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 46000
   },
   {
@@ -1944,7 +1988,7 @@
    "precio": 529400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35293
   },
   {
@@ -1957,7 +2001,7 @@
    "precio": 195800,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 48950
   },
   {
@@ -1970,7 +2014,7 @@
    "precio": 559200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 37280
   },
   {
@@ -1983,7 +2027,7 @@
    "precio": 190700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 47675
   },
   {
@@ -1996,7 +2040,7 @@
    "precio": 548900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 36593
   },
   {
@@ -2009,7 +2053,7 @@
    "precio": 57700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 57700
   },
   {
@@ -2022,7 +2066,7 @@
    "precio": 199600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 49900
   },
   {
@@ -2034,8 +2078,8 @@
    "etiqueta": "15 Kg · Bogotá",
    "precio": 568300,
    "precioNormal": null,
-   "disponible": true,
-   "fecha": "2026-12-22",
+   "disponible": false,
+   "fecha": "2026-12-23",
    "porKg": 37887
   },
   {
@@ -2048,7 +2092,7 @@
    "precio": 202900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 50725
   },
   {
@@ -2061,7 +2105,7 @@
    "precio": 582500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 38833
   },
   {
@@ -2074,7 +2118,7 @@
    "precio": 207000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 51750
   },
   {
@@ -2087,7 +2131,7 @@
    "precio": 589300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 39287
   },
   {
@@ -2100,7 +2144,7 @@
    "precio": 184000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 46000
   },
   {
@@ -2113,7 +2157,7 @@
    "precio": 529400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35293
   },
   {
@@ -2126,7 +2170,7 @@
    "precio": 190700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 47675
   },
   {
@@ -2139,7 +2183,7 @@
    "precio": 548900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 36593
   },
   {
@@ -2165,7 +2209,7 @@
    "precio": 506400,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 33760
   },
   {
@@ -2178,7 +2222,7 @@
    "precio": 83200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 73628
   },
   {
@@ -2191,7 +2235,7 @@
    "precio": 86300,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 76372
   },
   {
@@ -2204,7 +2248,7 @@
    "precio": 94000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 81739
   },
   {
@@ -2217,7 +2261,7 @@
    "precio": 77500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 68584
   },
   {
@@ -2230,7 +2274,7 @@
    "precio": 240000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 52863
   },
   {
@@ -2243,7 +2287,7 @@
    "precio": 81100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 71140
   },
   {
@@ -2256,7 +2300,7 @@
    "precio": 253600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 55859
   },
   {
@@ -2269,7 +2313,7 @@
    "precio": 79900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 70708
   },
   {
@@ -2282,7 +2326,7 @@
    "precio": 80300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 71062
   },
   {
@@ -2295,7 +2339,7 @@
    "precio": 248800,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 54802
   },
   {
@@ -2308,7 +2352,7 @@
    "precio": 83200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 73628
   },
   {
@@ -2320,8 +2364,8 @@
    "etiqueta": "1,13 kg",
    "precio": 86300,
    "precioNormal": null,
-   "disponible": false,
-   "fecha": "2026-12-22",
+   "disponible": true,
+   "fecha": "2026-12-23",
    "porKg": 76372
   },
   {
@@ -2334,7 +2378,7 @@
    "precio": 77500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 68584
   },
   {
@@ -2347,7 +2391,7 @@
    "precio": 79900,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 70708
   },
   {
@@ -2359,8 +2403,8 @@
    "etiqueta": "1,3 kg",
    "precio": 80300,
    "precioNormal": null,
-   "disponible": false,
-   "fecha": "2026-12-22",
+   "disponible": true,
+   "fecha": "2026-12-23",
    "porKg": 61769
   },
   {
@@ -2373,7 +2417,7 @@
    "precio": 36800,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 73600
   },
   {
@@ -2386,7 +2430,7 @@
    "precio": 106700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 71133
   },
   {
@@ -2399,7 +2443,7 @@
    "precio": 37500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 75000
   },
   {
@@ -2412,7 +2456,7 @@
    "precio": 110700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 73800
   },
   {
@@ -2425,7 +2469,7 @@
    "precio": 72700,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 64336
   },
   {
@@ -2438,7 +2482,7 @@
    "precio": 226200,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 49934
   },
   {
@@ -2451,7 +2495,7 @@
    "precio": 33600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 67200
   },
   {
@@ -2464,7 +2508,7 @@
    "precio": 95100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 63400
   },
   {
@@ -2477,7 +2521,7 @@
    "precio": 164900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 54967
   },
   {
@@ -2490,7 +2534,7 @@
    "precio": 34900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 69800
   },
   {
@@ -2503,7 +2547,7 @@
    "precio": 99400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 66267
   },
   {
@@ -2516,7 +2560,7 @@
    "precio": 34900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 69800
   },
   {
@@ -2529,7 +2573,7 @@
    "precio": 98600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 65733
   },
   {
@@ -2542,7 +2586,7 @@
    "precio": 171000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 57000
   },
   {
@@ -2555,7 +2599,7 @@
    "precio": 95100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 63400
   },
   {
@@ -2568,7 +2612,7 @@
    "precio": 98600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 65733
   },
   {
@@ -2581,7 +2625,7 @@
    "precio": 83800,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 83800
   },
   {
@@ -2594,7 +2638,7 @@
    "precio": 240000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 53333
   },
   {
@@ -2604,11 +2648,13 @@
    "kg": 10,
    "ciudad": null,
    "etiqueta": "10 kg",
-   "precio": 484600,
-   "precioNormal": null,
+   "precio": 387680,
+   "precioNormal": 484600,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 48460
+   "fecha": "2026-12-23",
+   "porKg": 38768,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "royal-canin-french-bulldog-puppy",
@@ -2620,7 +2666,7 @@
    "precio": 89500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 68846
   },
   {
@@ -2633,7 +2679,7 @@
    "precio": 178400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 59467
   },
   {
@@ -2646,7 +2692,7 @@
    "precio": 460500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 46050
   },
   {
@@ -2658,8 +2704,8 @@
    "etiqueta": "3 KG",
    "precio": 186700,
    "precioNormal": null,
-   "disponible": true,
-   "fecha": "2026-12-22",
+   "disponible": false,
+   "fecha": "2026-12-23",
    "porKg": 62233
   },
   {
@@ -2672,7 +2718,7 @@
    "precio": 508400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 50840
   },
   {
@@ -2685,7 +2731,7 @@
    "precio": 92800,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 71385
   },
   {
@@ -2698,7 +2744,7 @@
    "precio": 185000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 61667
   },
   {
@@ -2711,7 +2757,7 @@
    "precio": 477400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 47740
   },
   {
@@ -2724,7 +2770,7 @@
    "precio": 162000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 54000
   },
   {
@@ -2737,7 +2783,7 @@
    "precio": 440300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 48922
   },
   {
@@ -2750,7 +2796,7 @@
    "precio": 167400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 55800
   },
   {
@@ -2763,7 +2809,7 @@
    "precio": 463800,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 51533
   },
   {
@@ -2776,7 +2822,7 @@
    "precio": 168000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 56000
   },
   {
@@ -2789,7 +2835,7 @@
    "precio": 456500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 50722
   },
   {
@@ -2802,7 +2848,7 @@
    "precio": 80800,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 71504
   },
   {
@@ -2815,7 +2861,7 @@
    "precio": 164900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 54967
   },
   {
@@ -2828,7 +2874,7 @@
    "precio": 171000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 57000
   },
   {
@@ -2841,7 +2887,7 @@
    "precio": 83200,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 73628
   },
   {
@@ -2854,7 +2900,7 @@
    "precio": 92300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 80965
   },
   {
@@ -2867,7 +2913,7 @@
    "precio": 86300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 76372
   },
   {
@@ -2880,7 +2926,7 @@
    "precio": 95100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 63400
   },
   {
@@ -2893,7 +2939,7 @@
    "precio": 101400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 67600
   },
   {
@@ -2906,7 +2952,7 @@
    "precio": 98600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 65733
   },
   {
@@ -2919,7 +2965,7 @@
    "precio": 534100,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 39272
   },
   {
@@ -2932,7 +2978,7 @@
    "precio": 154900,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 51633
   },
   {
@@ -2945,7 +2991,7 @@
    "precio": 538800,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 44900
   },
   {
@@ -2958,7 +3004,7 @@
    "precio": 558700,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 46558
   },
   {
@@ -2971,7 +3017,7 @@
    "precio": 534100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 39272
   },
   {
@@ -2984,7 +3030,7 @@
    "precio": 553800,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 40721
   },
   {
@@ -2994,11 +3040,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 147300,
-   "precioNormal": null,
+   "precio": 125205,
+   "precioNormal": 147300,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 49100
+   "fecha": "2026-12-23",
+   "porKg": 41735,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-adulto-razas-medianas",
@@ -3010,7 +3058,7 @@
    "precio": 387600,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 25840
   },
   {
@@ -3020,11 +3068,13 @@
    "kg": 17.5,
    "ciudad": null,
    "etiqueta": "17.5 Kg",
-   "precio": 616700,
-   "precioNormal": null,
+   "precio": 524195,
+   "precioNormal": 616700,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 35240
+   "fecha": "2026-12-23",
+   "porKg": 29954,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-adulto-razas-medianas",
@@ -3036,7 +3086,7 @@
    "precio": 147600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 49200
   },
   {
@@ -3049,7 +3099,7 @@
    "precio": 268900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35853
   },
   {
@@ -3062,7 +3112,7 @@
    "precio": 457200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35169
   },
   {
@@ -3075,7 +3125,7 @@
    "precio": 615500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35171
   },
   {
@@ -3088,7 +3138,7 @@
    "precio": 144900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 48300
   },
   {
@@ -3101,7 +3151,7 @@
    "precio": 264900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35320
   },
   {
@@ -3114,7 +3164,7 @@
    "precio": 450900,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 34685
   },
   {
@@ -3127,7 +3177,7 @@
    "precio": 604900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 34566
   },
   {
@@ -3140,7 +3190,7 @@
    "precio": 147500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 49167
   },
   {
@@ -3153,7 +3203,7 @@
    "precio": 269500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35933
   },
   {
@@ -3166,7 +3216,7 @@
    "precio": 457900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35223
   },
   {
@@ -3179,7 +3229,7 @@
    "precio": 616500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 35229
   },
   {
@@ -3189,11 +3239,13 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "1 kg",
-   "precio": 59000,
-   "precioNormal": null,
+   "precio": 50150,
+   "precioNormal": 59000,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 59000
+   "fecha": "2026-12-23",
+   "porKg": 50150,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-exigent-razas-pequenas",
@@ -3202,11 +3254,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 158900,
-   "precioNormal": null,
+   "precio": 135065,
+   "precioNormal": 158900,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 52967
+   "fecha": "2026-12-23",
+   "porKg": 45022,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-exigent-razas-pequenas",
@@ -3215,11 +3269,13 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 kg",
-   "precio": 319400,
-   "precioNormal": null,
+   "precio": 271490,
+   "precioNormal": 319400,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 42587
+   "fecha": "2026-12-23",
+   "porKg": 36199,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-exigent-razas-pequenas",
@@ -3231,7 +3287,7 @@
    "precio": 59100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 59100
   },
   {
@@ -3244,7 +3300,7 @@
    "precio": 159100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 53033
   },
   {
@@ -3257,7 +3313,7 @@
    "precio": 318800,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 42507
   },
   {
@@ -3270,7 +3326,7 @@
    "precio": 57900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 57900
   },
   {
@@ -3283,7 +3339,7 @@
    "precio": 156900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 52300
   },
   {
@@ -3295,8 +3351,8 @@
    "etiqueta": "7.5 KG",
    "precio": 315900,
    "precioNormal": null,
-   "disponible": false,
-   "fecha": "2026-12-22",
+   "disponible": true,
+   "fecha": "2026-12-23",
    "porKg": 42120
   },
   {
@@ -3309,7 +3365,7 @@
    "precio": 58900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 58900
   },
   {
@@ -3322,7 +3378,7 @@
    "precio": 158900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 52967
   },
   {
@@ -3335,7 +3391,7 @@
    "precio": 319500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 42600
   },
   {
@@ -3345,11 +3401,13 @@
    "kg": 1,
    "ciudad": null,
    "etiqueta": "1 kg",
-   "precio": 58800,
-   "precioNormal": null,
+   "precio": 49980,
+   "precioNormal": 58800,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 58800
+   "fecha": "2026-12-23",
+   "porKg": 49980,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-active-mind-razas-pequenas",
@@ -3358,11 +3416,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 158700,
-   "precioNormal": null,
+   "precio": 134895,
+   "precioNormal": 158700,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 52900
+   "fecha": "2026-12-23",
+   "porKg": 44965,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-active-mind-razas-pequenas",
@@ -3371,11 +3431,13 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 kg",
-   "precio": 319300,
-   "precioNormal": null,
+   "precio": 271405,
+   "precioNormal": 319300,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 42573
+   "fecha": "2026-12-23",
+   "porKg": 36187,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-active-mind-razas-pequenas",
@@ -3387,7 +3449,7 @@
    "precio": 156900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 52300
   },
   {
@@ -3400,7 +3462,7 @@
    "precio": 314900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 41987
   },
   {
@@ -3413,7 +3475,7 @@
    "precio": 58900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 58900
   },
   {
@@ -3426,7 +3488,7 @@
    "precio": 158500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 52833
   },
   {
@@ -3439,7 +3501,7 @@
    "precio": 31400,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78500
   },
   {
@@ -3452,7 +3514,7 @@
    "precio": 156200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78100
   },
   {
@@ -3465,7 +3527,7 @@
    "precio": 252600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 63150
   },
   {
@@ -3478,7 +3540,7 @@
    "precio": 564200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 56420
   },
   {
@@ -3491,7 +3553,7 @@
    "precio": 33400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 83500
   },
   {
@@ -3504,7 +3566,7 @@
    "precio": 160300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 80150
   },
   {
@@ -3517,7 +3579,7 @@
    "precio": 36900,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 92250
   },
   {
@@ -3530,7 +3592,7 @@
    "precio": 181900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 90950
   },
   {
@@ -3543,7 +3605,7 @@
    "precio": 306400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 76600
   },
   {
@@ -3556,7 +3618,7 @@
    "precio": 139000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 69500
   },
   {
@@ -3569,7 +3631,7 @@
    "precio": 253700,
    "precioNormal": 507400,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 25370,
    "promo": true,
    "descuento": 50
@@ -3583,8 +3645,8 @@
    "etiqueta": "400 GR",
    "precio": 32900,
    "precioNormal": null,
-   "disponible": false,
-   "fecha": "2026-12-22",
+   "disponible": true,
+   "fecha": "2026-12-23",
    "porKg": 82250
   },
   {
@@ -3597,7 +3659,7 @@
    "precio": 154200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 77100
   },
   {
@@ -3610,7 +3672,7 @@
    "precio": 34400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 86000
   },
   {
@@ -3623,7 +3685,7 @@
    "precio": 166400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 83200
   },
   {
@@ -3636,7 +3698,7 @@
    "precio": 609900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 60990
   },
   {
@@ -3649,7 +3711,7 @@
    "precio": 164300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 82150
   },
   {
@@ -3662,7 +3724,7 @@
    "precio": 160300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 80150
   },
   {
@@ -3675,7 +3737,7 @@
    "precio": 160300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 80150
   },
   {
@@ -3688,7 +3750,7 @@
    "precio": 111500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 74333
   },
   {
@@ -3701,7 +3763,7 @@
    "precio": 181900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 60633
   },
   {
@@ -3714,7 +3776,7 @@
    "precio": 77900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 77900
   },
   {
@@ -3727,7 +3789,7 @@
    "precio": 191900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 63967
   },
   {
@@ -3740,7 +3802,7 @@
    "precio": 120900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 80600
   },
   {
@@ -3753,7 +3815,7 @@
    "precio": 191900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 63967
   },
   {
@@ -3766,7 +3828,7 @@
    "precio": 31200,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78000
   },
   {
@@ -3779,7 +3841,7 @@
    "precio": 156000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78000
   },
   {
@@ -3792,7 +3854,7 @@
    "precio": 254100,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 63525
   },
   {
@@ -3805,7 +3867,7 @@
    "precio": 558800,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 55880
   },
   {
@@ -3818,7 +3880,7 @@
    "precio": 156000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78000
   },
   {
@@ -3831,7 +3893,7 @@
    "precio": 34000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 85000
   },
   {
@@ -3844,7 +3906,7 @@
    "precio": 179600,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 89800
   },
   {
@@ -3857,7 +3919,7 @@
    "precio": 29200,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 73000
   },
   {
@@ -3870,7 +3932,7 @@
    "precio": 132400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 66200
   },
   {
@@ -3883,7 +3945,7 @@
    "precio": 245200,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 61300
   },
   {
@@ -3896,7 +3958,7 @@
    "precio": 500400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 50040
   },
   {
@@ -3909,7 +3971,7 @@
    "precio": 132400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 66200
   },
   {
@@ -3922,7 +3984,7 @@
    "precio": 29200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 73000
   },
   {
@@ -3935,7 +3997,7 @@
    "precio": 132400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 66200
   },
   {
@@ -3948,7 +4010,7 @@
    "precio": 245200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 61300
   },
   {
@@ -3961,7 +4023,7 @@
    "precio": 32500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 81250
   },
   {
@@ -3974,7 +4036,7 @@
    "precio": 156500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78250
   },
   {
@@ -3987,7 +4049,7 @@
    "precio": 202800,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 74559
   },
   {
@@ -4000,7 +4062,7 @@
    "precio": 32500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 81250
   },
   {
@@ -4013,7 +4075,7 @@
    "precio": 156500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78250
   },
   {
@@ -4026,7 +4088,7 @@
    "precio": 32000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 80000
   },
   {
@@ -4039,7 +4101,7 @@
    "precio": 161200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 80600
   },
   {
@@ -4052,7 +4114,7 @@
    "precio": 596000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 59600
   },
   {
@@ -4065,7 +4127,7 @@
    "precio": 161200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 80600
   },
   {
@@ -4078,7 +4140,7 @@
    "precio": 157500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78750
   },
   {
@@ -4091,7 +4153,7 @@
    "precio": 294200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 73550
   },
   {
@@ -4104,7 +4166,7 @@
    "precio": 157500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78750
   },
   {
@@ -4117,7 +4179,7 @@
    "precio": 157500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78750
   },
   {
@@ -4130,7 +4192,7 @@
    "precio": 157500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78750
   },
   {
@@ -4143,7 +4205,7 @@
    "precio": 161200,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 80600
   },
   {
@@ -4156,7 +4218,7 @@
    "precio": 85800,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 75929
   },
   {
@@ -4169,7 +4231,7 @@
    "precio": 109300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 72867
   },
   {
@@ -4182,7 +4244,7 @@
    "precio": 175500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 58500
   },
   {
@@ -4195,7 +4257,7 @@
    "precio": 394900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 52653
   },
   {
@@ -4208,7 +4270,7 @@
    "precio": 184500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 61500
   },
   {
@@ -4221,7 +4283,7 @@
    "precio": 192900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 64300
   },
   {
@@ -4234,7 +4296,7 @@
    "precio": 81500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 81500
   },
   {
@@ -4247,7 +4309,7 @@
    "precio": 192900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 64300
   },
   {
@@ -4260,7 +4322,7 @@
    "precio": 192900,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 64300
   },
   {
@@ -4273,7 +4335,7 @@
    "precio": 193300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 64433
   },
   {
@@ -4286,7 +4348,7 @@
    "precio": 122300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 81533
   },
   {
@@ -4299,7 +4361,7 @@
    "precio": 193300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 64433
   },
   {
@@ -4312,7 +4374,7 @@
    "precio": 81500,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 81500
   },
   {
@@ -4325,7 +4387,7 @@
    "precio": 193300,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 64433
   },
   {
@@ -4338,7 +4400,7 @@
    "precio": 116800,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 77867
   },
   {
@@ -4351,7 +4413,7 @@
    "precio": 184700,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 61567
   },
   {
@@ -4364,7 +4426,7 @@
    "precio": 404500,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 53933
   },
   {
@@ -4377,7 +4439,7 @@
    "precio": 111300,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 74200
   },
   {
@@ -4390,7 +4452,7 @@
    "precio": 176000,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 58667
   },
   {
@@ -4403,7 +4465,7 @@
    "precio": 383400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 51120
   },
   {
@@ -4416,7 +4478,7 @@
    "precio": 31400,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 78500
   },
   {
@@ -4429,7 +4491,7 @@
    "precio": 150900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 75450
   },
   {
@@ -4442,7 +4504,7 @@
    "precio": 150800,
    "precioNormal": null,
    "disponible": false,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 75400
   },
   {
@@ -4455,7 +4517,7 @@
    "precio": 138900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 69450
   },
   {
@@ -4480,11 +4542,13 @@
    "kg": 2,
    "ciudad": null,
    "etiqueta": "Unidad",
-   "precio": 134400,
-   "precioNormal": null,
+   "precio": 107520,
+   "precioNormal": 134400,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 67200
+   "fecha": "2026-12-23",
+   "porKg": 53760,
+   "promo": true,
+   "descuento": 20
   },
   {
    "concentradoId": "royal-canin-gato-sterilised-37",
@@ -4532,11 +4596,13 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "1.5 kg",
-   "precio": 122100,
-   "precioNormal": null,
+   "precio": 103785,
+   "precioNormal": 122100,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 81400
+   "fecha": "2026-12-23",
+   "porKg": 69190,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-gato-urinary",
@@ -4545,11 +4611,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 193000,
-   "precioNormal": null,
+   "precio": 164050,
+   "precioNormal": 193000,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 64333
+   "fecha": "2026-12-23",
+   "porKg": 54683,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-gato-kitten",
@@ -4558,11 +4626,13 @@
    "kg": 1.5,
    "ciudad": null,
    "etiqueta": "1,5 kg",
-   "precio": 116600,
-   "precioNormal": null,
+   "precio": 99110,
+   "precioNormal": 116600,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 77733
+   "fecha": "2026-12-23",
+   "porKg": 66073,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-gato-kitten",
@@ -4571,11 +4641,13 @@
    "kg": 3,
    "ciudad": null,
    "etiqueta": "3 kg",
-   "precio": 184400,
-   "precioNormal": null,
+   "precio": 156740,
+   "precioNormal": 184400,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 61467
+   "fecha": "2026-12-23",
+   "porKg": 52247,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "pro-plan-gato-kitten",
@@ -4584,11 +4656,13 @@
    "kg": 7.5,
    "ciudad": null,
    "etiqueta": "7.5 kg",
-   "precio": 416900,
-   "precioNormal": null,
+   "precio": 354365,
+   "precioNormal": 416900,
    "disponible": true,
-   "fecha": "2026-12-22",
-   "porKg": 55587
+   "fecha": "2026-12-23",
+   "porKg": 47249,
+   "promo": true,
+   "descuento": 15
   },
   {
    "concentradoId": "royal-canin-gato-fit-32",
@@ -4600,7 +4674,7 @@
    "precio": 131900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 65950
   },
   {
@@ -4613,7 +4687,7 @@
    "precio": 179900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 89950
   },
   {
@@ -4626,7 +4700,7 @@
    "precio": 154900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 77450
   },
   {
@@ -4639,7 +4713,7 @@
    "precio": 251900,
    "precioNormal": 254900,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 62975,
    "promo": true,
    "descuento": 1
@@ -4654,7 +4728,7 @@
    "precio": 111900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 74600
   },
   {
@@ -4667,7 +4741,7 @@
    "precio": 105900,
    "precioNormal": null,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 70600
   },
   {
@@ -4680,13 +4754,31 @@
    "precio": 76900,
    "precioNormal": 77900,
    "disponible": true,
-   "fecha": "2026-12-22",
+   "fecha": "2026-12-23",
    "porKg": 76900,
    "promo": true,
    "descuento": 1
   }
  ],
  "problemas": [
+  {
+   "concentradoId": "eukanuba-adult-large-breed",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-avanzada-perro-eukanuba-large-breed-adulto/p",
+   "error": "No se encontraron precios con tamaño en kg"
+  },
+  {
+   "concentradoId": "diamond-naturals-skin-coat-salmon",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-natural-diamond-naturals-alimento-para-perro-diamond-adult-dog-skin-coat-salmon-patata-/p",
+   "error": "No se encontraron precios con tamaño en kg"
+  },
+  {
+   "concentradoId": "taste-of-the-wild-pacific-stream-puppy-salmon",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/nutricion-natural-perro-taste-of-the-wild-pacific-stream-puppy-salmon-ahumado-/p",
+   "error": "No se encontraron precios con tamaño en kg"
+  },
   {
    "concentradoId": "purina-pro-plan-large-breed-puppy",
    "tiendaId": "animals",
@@ -4703,7 +4795,13 @@
    "concentradoId": "royal-canin-mini-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-mini-puppy/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=120500, Unidad=230800, Unidad=56700)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=96400, Unidad=184640, Unidad=45360)"
+  },
+  {
+   "concentradoId": "royal-canin-mini-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-mini-adult/p",
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-medium-puppy",
@@ -4715,67 +4813,73 @@
    "concentradoId": "royal-canin-medium-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-medium-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=557200, Unidad=193600)"
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-maxi-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-maxi-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=557200)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=445760)"
+  },
+  {
+   "concentradoId": "royal-canin-giant-adult",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-giant-adulto/p",
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-yorkshire-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-yorkshire-puppy/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=87600)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=70080)"
   },
   {
    "concentradoId": "royal-canin-yorkshire-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-yorkshire-terrier/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=81600, Unidad=252600)"
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-chihuahua-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-chihuahua-puppy/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=87600)"
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-chihuahua-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-chihuahua-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=81600)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=65280)"
   },
   {
    "concentradoId": "royal-canin-shih-tzu-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-shih-tzu-puppy-x-1-5-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=112400)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=89920)"
   },
   {
    "concentradoId": "royal-canin-shih-tzu-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-shih-tzu-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=173600)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=138880)"
   },
   {
    "concentradoId": "royal-canin-shih-tzu-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-shih-tzu-adult-x-1-5-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=100100)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=80080)"
   },
   {
    "concentradoId": "royal-canin-poodle-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-poodle-puppy-x-3-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=187800)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=150240)"
   },
   {
    "concentradoId": "royal-canin-poodle-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-poodle/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=100100)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=80080)"
   },
   {
    "concentradoId": "royal-canin-schnauzer-mini-adult",
@@ -4787,37 +4891,37 @@
    "concentradoId": "royal-canin-french-bulldog-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-bulldog-frances-puppy/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=94200)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=75360)"
   },
   {
    "concentradoId": "royal-canin-french-bulldog-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-bulldog-frances/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=170600)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=136480)"
   },
   {
    "concentradoId": "royal-canin-french-bulldog-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-bulldog-frances-x-9-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=463400)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=370720)"
   },
   {
    "concentradoId": "royal-canin-pug-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-pug-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=173600)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=138880)"
   },
   {
    "concentradoId": "royal-canin-dachshund-puppy",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-dachshund-puppy-x/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: unidad=87600)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: unidad=70080)"
   },
   {
    "concentradoId": "royal-canin-dachshund-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-dachshund/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=100100)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=80080)"
   },
   {
    "concentradoId": "royal-canin-labrador-adult",
@@ -4829,43 +4933,61 @@
    "concentradoId": "royal-canin-golden-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-perro-royal-canin-golden-retriever/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=562200)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=449760)"
   },
   {
    "concentradoId": "royal-canin-gato-kitten",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-kitten/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=567200, Unidad=158400, Unidad=258000, Unidad=31700)"
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-gato-kitten-sterilised",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-royal-canin-feline-kitten-sterilised/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=31700, Unidad=158400)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=25360, Unidad=126720)"
   },
   {
    "concentradoId": "royal-canin-gato-persian-kitten",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-persian-kitten/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=182300)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=145840)"
   },
   {
    "concentradoId": "royal-canin-gato-fit-32",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-fit-32/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=134400, Unidad=508000, Unidad=29700)"
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-gato-indoor-27",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-indoor-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=134400)"
+   "error": "No se encontraron precios con tamaño en kg"
+  },
+  {
+   "concentradoId": "royal-canin-gato-indoor-27",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-feline-indoor-adult--x-400-gr/p",
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-gato-sterilised-37",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-feline-sterilised37-x-4-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=248900)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=199120)"
+  },
+  {
+   "concentradoId": "royal-canin-gato-sterilised-37",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-feline-sterilised37-x-400-gr/p",
+   "error": "No se encontraron precios con tamaño en kg"
+  },
+  {
+   "concentradoId": "royal-canin-gato-sterilised-37",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/royal-canin-fhn-regular-sterilised37-x-10kg/p",
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-gato-hairball-care",
@@ -4877,37 +4999,43 @@
    "concentradoId": "royal-canin-gato-persian-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-persian-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=163700, Unidad=605000)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=130960, Unidad=484000)"
   },
   {
    "concentradoId": "royal-canin-gato-siamese-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-siamese/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=163700)"
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-gato-maine-coon-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/alimento-gato-royal-canin-feline-maine-coon-adult/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=159900)"
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-gato-british-shorthair-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-feline-british-shorthair--x-2-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=159900)"
+   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=127920)"
   },
   {
    "concentradoId": "royal-canin-gato-ragdoll-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-feline-ragdoll-x-2-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=159900)"
+   "error": "No se encontraron precios con tamaño en kg"
   },
   {
    "concentradoId": "royal-canin-gato-sphynx-adult",
    "tiendaId": "animals",
    "url": "https://www.animalsveterinaria.com/royal-canin-feline-sphynx--x-2-kl/p",
-   "error": "No se encontraron precios con tamaño en kg (leídas: Unidad=163700)"
+   "error": "No se encontraron precios con tamaño en kg"
+  },
+  {
+   "concentradoId": "royal-canin-gato-sterilised-7-mas",
+   "tiendaId": "animals",
+   "url": "https://www.animalsveterinaria.com/alimento-royal-canin-feline-sterilised-7-x-1-5kg/p",
+   "error": "No se encontraron precios con tamaño en kg"
   }
  ]
 }
